@@ -106,7 +106,7 @@ Scripts:
 
 ## Deploy (Vercel) and Claude Code setup
 
-**Not deployed yet (Dec 2026).** The site goes to its **own** Vercel project `dmc-caribbean` (Tokyo region `hnd1` in `vercel.json`, next to the Supabase database). The local git `origin` still points at Caribbean Incentive's repo `upadhyay02nitesh/caribbeans_Incentive`, which auto-deploys that client's live site: **never push or deploy there.** Use a new GitHub repo, or the Vercel CLI with a newly linked project.
+**Code lives in GitHub `upadhyay02nitesh/DMC-Incentive`** (`origin`, branch `main`, pushed Dec 2026). Vercel deploy pending: import that repo as its **own** Vercel project (Tokyo region `hnd1` in `vercel.json`, next to the Supabase database). The old Caribbean Incentive repo is kept as the remote `caribbean-incentive` (`upadhyay02nitesh/caribbeans_Incentive`); it auto-deploys that client's live site: **never push or deploy there.**
 
 - `.env.vercel` (gitignored, vercelignored, and denied to Claude in `.claude/settings.json`) holds the 24 production variables: production `FLASK_SECRET_KEY`, `FLASK_DEBUG=0`, `SITE_URL=https://www.dmccaribbean.com`, a strong `ADMIN_PASSWORD`, the Supabase pooler + storage keys, Zoho SMTP and the Zoho Bookings link. Push it with `python services/scripts/vercel_env_push.py` (never prints values; refuses unless `.vercel/project.json` names a DMC project), or drag the file into Vercel → Settings → Environment Variables.
 - Slash commands in `.claude/commands/`: `/setup` (venv, packages, `.env` and database check), `/run` (start locally on :5000 and smoke-test), `/deploy` (Vercel CLI login/link checks, env push, `npx vercel --prod`, domain steps). `npx vercel login` and `npx vercel link` are interactive: the user runs them.
