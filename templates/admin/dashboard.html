@@ -88,9 +88,9 @@
 {% set ch = workspace.charts %}
 <div class="ws-head rise" style="--i:5">
   <span class="eyebrow">Across your workspace</span>
-  <p class="panel__sub">Visitors, every inbox and the Sellsy pipeline — click a card to open its tab.</p>
+  <p class="panel__sub">Visitors and every inbox — click a card to open its tab.</p>
 </div>
-<div class="grid grid--5">
+<div class="grid grid--4">
   <a class="panel ws-card rise" style="--i:5" href="{{ url_for('admin.visitors') }}">
     <span class="ws-card__top"><span class="kpi__icon"><i class="bi bi-people"></i></span><span class="ws-card__label">Visitors</span><i class="bi bi-arrow-up-right ws-card__go"></i></span>
     {% set v_total = ch.visitors|sum(attribute='value') %}<span class="ws-card__value" data-count="{{ v_total }}">{{ v_total }}</span>
@@ -105,18 +105,6 @@
     {{ split(ch[kind]) }}
   </a>
   {% endfor %}
-  <a class="panel ws-card ws-card--sellsy rise" style="--i:9" href="{{ url_for('admin.sellsy_pipeline') }}">
-    <span class="ws-card__top"><span class="kpi__icon"><i class="bi bi-kanban"></i></span><span class="ws-card__label">Sellsy</span><i class="bi bi-arrow-up-right ws-card__go"></i></span>
-    {% if sellsy_data %}
-      <span class="ws-card__value">{{ sellsy_data.open_value|eur }}</span>
-      <span class="ws-card__note">{{ sellsy_data.open_count }} open · {{ sellsy_data.won_count }} won · {{ sellsy_data.website_count }} from site</span>
-      {{ split(ch.sellsy) }}
-    {% else %}
-      <span class="ws-card__value ws-card__value--muted">—</span>
-      <span class="ws-card__note">{{ "Couldn't reach Sellsy" if sellsy_error else 'Syncing with Sellsy…' }}</span>
-      {{ split([]) }}
-    {% endif %}
-  </a>
 </div>
 
 <div class="grid grid--3">
@@ -141,42 +129,6 @@
   </section>
 </div>
 
-<div class="grid grid--5-7">
-  <section class="panel rise" style="--i:13">
-    <div class="panel__head">
-      <div><h2 class="panel__title">Sellsy deals</h2><p class="panel__sub">{{ sellsy_data.pipeline if sellsy_data else 'CRM pipeline' }} · by status</p></div>
-      <a class="panel__link" href="{{ url_for('admin.sellsy_pipeline') }}">Sellsy <i class="bi bi-arrow-right"></i></a>
-    </div>
-    {% if sellsy_data and ch.sellsy %}
-      {{ donut(ch.sellsy, 'deals', 'Sellsy deals by status') }}
-    {% else %}
-      <p class="panel__sub"><i class="bi bi-{{ 'exclamation-triangle' if sellsy_error else 'hourglass-split' }}"></i> {{ "Couldn't reach Sellsy: " ~ sellsy_error if sellsy_error else ('No opportunities yet.' if sellsy_data else 'Syncing with Sellsy — refresh in a moment.') }}</p>
-    {% endif %}
-  </section>
-  <section class="panel rise" style="--i:14">
-    <div class="panel__head">
-      <div><h2 class="panel__title">Sellsy open pipeline</h2><p class="panel__sub">Open and late opportunities by stage, in EUR</p></div>
-    </div>
-    {% if sellsy_data %}
-      {% set sellsy_colors = ['var(--a-lagoon-2)', 'var(--a-gold)', 'var(--a-sky)', 'var(--s4)', 'var(--s5)', 'var(--a-good)'] %}
-      <div class="ws-money">
-        <div><div class="big-number">{{ sellsy_data.open_value|eur }}</div><p>open pipeline</p></div>
-        <div><div class="ws-money__alt">{{ sellsy_data.weighted_value|eur }}</div><p>weighted by stage</p></div>
-        <div><div class="ws-money__alt ws-money__alt--won">{{ sellsy_data.won_value|eur }}</div><p>won</p></div>
-      </div>
-      <div class="stack" role="img" aria-label="Open pipeline value split by stage">
-        {% for s in sellsy_data.stages %}{% if s.value %}<i style="--v:{{ s.value }};--c:{{ sellsy_colors[loop.index0 % sellsy_colors|length] }}" title="{{ s.name }} · {{ s.value|eur }}"></i>{% endif %}{% endfor %}
-      </div>
-      <ul class="stage-list">
-        {% for s in sellsy_data.stages %}
-        <li><i style="--c:{{ sellsy_colors[loop.index0 % sellsy_colors|length] }}"></i> {{ s.name }} <b>{{ s.value|eur if s.value else '—' }}</b><em>{{ s.count }}</em></li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p class="panel__sub">The pipeline appears here once Sellsy has synced.</p>
-    {% endif %}
-  </section>
-</div>
 
 {# -------------------------------------------------- traffic + pipeline #}
 <div class="grid grid--2-1">
@@ -302,7 +254,7 @@
     <ul class="feed">
       {% for a in activity %}
       {% set is_brief = 'Brief' in a.event %}
-      {% set icon = 'send-check' if is_brief else 'calculator' if 'Estimator' in a.event else 'map' if 'Map' in a.event else 'calendar-week' if 'Itinerary' in a.event else 'arrow-return-right' if 'Returned' in a.event else 'box-arrow-left' if 'Exited' in a.event else 'cursor' %}
+      {% set icon = 'send-check' if is_brief else 'stars' if 'Signature' in a.event else 'map' if 'Map' in a.event else 'calendar-week' if 'Itinerary' in a.event else 'arrow-return-right' if 'Returned' in a.event else 'box-arrow-left' if 'Exited' in a.event else 'cursor' %}
       <li>
         <span class="feed__icon {{ 'feed__icon--gold' if is_brief }}"><i class="bi bi-{{ icon }}"></i></span>
         <a href="{{ url_for('admin.visitor_detail', visitor_id=a.visitor_id) }}" style="min-width:0">

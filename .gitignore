@@ -16,3 +16,10 @@ server.log
 /New Website Instructions.pdf
 /Pres Caribbean I  direct client.pdf
 /pricing_for_client.csv
+/The_DMC_Caribbean_*.pdf
+
+# Old Caribbean Incentive leftovers and archives: never commit
+*.zip
+/client-website/
+/image.png
+.vercel/

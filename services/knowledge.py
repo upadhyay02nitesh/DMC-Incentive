@@ -1,4 +1,4 @@
-"""Knowledge corpus + retrieval for "Ask Caraïbes".
+"""Knowledge corpus + retrieval for "Ask The DMC".
 
 Two sources, both plain text by the time they reach the index:
 
@@ -147,7 +147,7 @@ def _documents():
     """Site knowledge first, then every supported file in the knowledge folder."""
     from services.chatbot import KNOWLEDGE  # rendered from content/ at import time
 
-    docs = _chunks(KNOWLEDGE, "Caribbean Incentive website")
+    docs = _chunks(KNOWLEDGE, "The DMC Caribbean website")
 
     folder = document_dir()
     if not os.path.isdir(folder):

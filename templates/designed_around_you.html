@@ -13,7 +13,7 @@
 
 <section class="services">
   <div class="shell">
-    {% set service_images = ['experience.the-art-of-execution.1', 'experience.quiet-island-moments.2'] %}
+    {% set service_images = ['signature.scent-atelier', 'experience.the-art-of-execution.1'] %}
     {% for name, items in service_categories %}
       {% set outer = loop %}
       <article class="service-cat {{ 'service-cat--flip' if loop.index is even }}">
@@ -34,7 +34,11 @@
             {% for item in items %}
               <li class="service-list__item" data-reveal style="--rd: {{ loop.index0 * 0.04 }}s">
                 <span class="service-list__num">{{ outer.index }}.{{ loop.index }}</span>
-                <span class="service-list__name">{{ item }}</span>
+                {% if item is string %}
+                  <span class="service-list__name">{{ item }}</span>
+                {% else %}
+                  <span class="service-list__name">{{ item[0] }}<span class="service-list__desc">{{ item[1] }}</span></span>
+                {% endif %}
               </li>
             {% endfor %}
           </ol>

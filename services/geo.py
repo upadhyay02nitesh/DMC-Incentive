@@ -154,7 +154,7 @@ def reverse_geocode(lat, lon):
     contact = current_app.config.get("INQUIRY_RECIPIENT", "") or "website"
     try:
         info = _get_json(url.format(lat=lat, lon=lon),
-                         headers={"User-Agent": f"CaribbeanIncentiveWebsite/1.0 ({contact})", "Accept-Language": "en"})
+                         headers={"User-Agent": f"DMCCaribbeanWebsite/1.0 ({contact})", "Accept-Language": "en"})
     except Exception:
         logger.warning("Reverse geocoding failed.", exc_info=True)
         return None

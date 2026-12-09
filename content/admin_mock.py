@@ -21,10 +21,11 @@ def engagement_level(visitor):
 # Planning midpoint (USD) for each budget band on the brief form — used to
 # value the pipeline. "Not sure yet" carries no value until qualified.
 BUDGET_MIDPOINTS = {
-    "Under $100k": 75_000,
+    "Under $25k": 15_000,
+    "$25k–50k": 37_500,
+    "$50k–100k": 75_000,
     "$100k–250k": 175_000,
-    "$250k–500k": 375_000,
-    "$500k+": 500_000,
+    "$250k+": 250_000,
     "Not sure yet": 0,
 }
 

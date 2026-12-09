@@ -3,9 +3,9 @@
 Three tables, one per tab, all prefixed so they group together in the Supabase
 table editor:
 
-    caribbean_incentive_event_briefs    Submit an Event Brief
-    caribbean_incentive_rfp_uploads     Upload an RFP
-    caribbean_incentive_callbacks       Schedule a Call
+    dmc_caribbean_event_briefs    Submit an Event Brief
+    dmc_caribbean_rfp_uploads     Upload an RFP
+    dmc_caribbean_callbacks       Schedule a Call
 
 Each keeps the tab's own fields as real columns (so they can be filtered and
 sorted in the dashboard), plus `fields` as JSONB holding the raw submission —
@@ -41,7 +41,7 @@ AST = timezone(timedelta(hours=-4), name="AST")
 
 logger = logging.getLogger(__name__)
 
-PREFIX = "caribbean_incentive"
+PREFIX = "dmc_caribbean"
 
 TABLES = {
     "brief": f"{PREFIX}_event_briefs",
@@ -58,6 +58,7 @@ COLUMNS = {
         "phone": ("phone",),
         "country": ("country",),
         "request_type": ("type of request",),
+        "island": ("preferred island",),
         "group_size": ("group size",),
         "preferred_dates": ("preferred dates",),
         "budget": ("average budget",),
@@ -101,6 +102,7 @@ CREATE TABLE IF NOT EXISTS {TABLES['brief']} (
     phone           TEXT,
     country         TEXT,
     request_type    TEXT,
+    island          TEXT,
     group_size      INTEGER,
     preferred_dates TEXT,
     budget          TEXT,
@@ -138,6 +140,7 @@ CREATE INDEX IF NOT EXISTS {TABLES['brief']}_email_idx ON {TABLES['brief']} (ema
 ALTER TABLE {TABLES['brief']}    ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'New';
 ALTER TABLE {TABLES['rfp']}      ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'New';
 ALTER TABLE {TABLES['callback']} ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'New';
+ALTER TABLE {TABLES['brief']}    ADD COLUMN IF NOT EXISTS island TEXT;
 ALTER TABLE {TABLES['rfp']}      ADD COLUMN IF NOT EXISTS file_type TEXT;
 ALTER TABLE {TABLES['rfp']}      ADD COLUMN IF NOT EXISTS file_size INTEGER;
 ALTER TABLE {TABLES['rfp']}      ADD COLUMN IF NOT EXISTS file_url TEXT;
@@ -428,6 +431,7 @@ def shape_briefs(rows):
             "email": r.get("email") or "",
             "country": r.get("country") or "—",
             "request_type": r.get("request_type") or "—",
+            "island": r.get("island") or "",
             "group_size": r.get("group_size") or 0,
             "budget": r.get("budget") or "",
             "submitted_at": submitted.astimezone(AST).strftime("%Y-%m-%d %H:%M") + " AST" if submitted else "",
@@ -453,7 +457,7 @@ def shape_inquiries(rows):
 # status and a search term on the server (ride the page's query_batch).
 # ---------------------------------------------------------------------------
 SEARCH_COLUMNS = {
-    "brief": ("reference", "company", "contact_name", "email", "country", "request_type"),
+    "brief": ("reference", "company", "contact_name", "email", "country", "request_type", "island"),
     "rfp": ("reference", "company", "name", "email", "file_name"),
     "callback": ("reference", "company", "name", "email", "phone"),
 }

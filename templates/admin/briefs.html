@@ -44,7 +44,7 @@
             </div>
           </td>
           <td>{{ b.contact_name }}<div class="who__meta"><a href="mailto:{{ b.email }}">{{ b.email }}</a></div></td>
-          <td>{{ b.request_type }}{% if b.preferred_dates %}<div class="who__meta">{{ b.preferred_dates }}</div>{% endif %}{% if b.message %}<div class="brief-note" title="{{ b.message }}">“{{ b.message|truncate(70) }}”</div>{% endif %}</td>
+          <td>{{ b.request_type }}{% if b.island %} · {{ b.island }}{% endif %}{% if b.preferred_dates %}<div class="who__meta">{{ b.preferred_dates }}</div>{% endif %}{% if b.message %}<div class="brief-note" title="{{ b.message }}">“{{ b.message|truncate(70) }}”</div>{% endif %}</td>
           <td class="num">{{ b.group_size }}</td>
           <td class="muted">{{ b.budget }}</td>
           <td class="num"><strong>{{ brief_value(b)|money if brief_value(b) else '—' }}</strong></td>

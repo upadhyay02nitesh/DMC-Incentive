@@ -6,7 +6,7 @@
 {{ page_hero('island.british-virgin-islands.hero', 'CONNECTED TO THE CARIBBEAN', 'Effortless connections\nacross the region', index='III') }}
 
 <section class="facts facts--light" aria-label="Access at a glance">
-  <div class="shell facts__grid">
+  <div class="shell facts__grid" style="--facts: {{ facts|length }}">
     {% for f in facts %}
       <div class="fact" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
         <span class="fact__value" data-count="{{ f.value }}">{{ '%02d' % f.value }}</span>

@@ -36,13 +36,13 @@
   const MODES = {
     ask: {
       greeting:
-        "Hello! I'm the Caribbean Incentive assistant. Ask me about our islands, services, getting there — or give me a group size and nights for a quick planning estimate.",
+        "Hello! I'm The DMC Caribbean assistant. Ask me about our nine islands, our services, signature experiences or getting there.",
       placeholder: "Write a message…",
-      note: "Estimates are indicative and exclude airfare.",
+      note: "Every programme is quoted individually by our team.",
     },
     project: {
       greeting:
-        "Let's shape your project. Tell me what kind of event you have in mind, roughly how many people and when — I'll ask for the rest, then you can send the brief to our team.",
+        "Let's shape your project. Tell me who you're bringing together, roughly how many people and when — I'll ask for the rest, then you can send the brief to our team.",
       placeholder: "Describe your project…",
       note: "Nothing is sent until you confirm the summary.",
     },
@@ -112,7 +112,7 @@
       av.setAttribute("aria-hidden", "true");
       const face = document.querySelector(".chat__avatar img");
       if (face) { const im = document.createElement("img"); im.src = face.src; im.alt = ""; av.appendChild(im); }
-      else av.textContent = "CI";
+      else av.textContent = "DMC";
       row.appendChild(av);
     }
     const el = document.createElement("div");
@@ -237,7 +237,7 @@
     panel.hidden = !open;
     root.classList.toggle("is-open", open);
     launcher.setAttribute("aria-expanded", String(open));
-    launcher.setAttribute("aria-label", open ? "Close the assistant" : "Open the Caribbean Incentive assistant");
+    launcher.setAttribute("aria-label", open ? "Close the assistant" : "Open The DMC Caribbean assistant");
     if (open) show(view);
   };
 

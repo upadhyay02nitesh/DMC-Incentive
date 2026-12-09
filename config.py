@@ -13,7 +13,7 @@ class Config:
     DEBUG = os.environ.get("FLASK_DEBUG", "0") == "1"
 
     # Production origin for canonical URLs, og:url, sitemap.xml and robots.txt.
-    SITE_URL = os.environ.get("SITE_URL", "https://www.caribbean-incentive.com").strip().rstrip("/")
+    SITE_URL = os.environ.get("SITE_URL", "https://www.dmccaribbean.com").strip().rstrip("/")
 
     # Session cookie (admin sign-in). Secure follows the host: HTTPS-only on
     # Vercel, plain HTTP still works for `python app.py` on localhost.
@@ -27,20 +27,6 @@ class Config:
     ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "")
     ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
 
-    # Sellsy
-    SELLSY_CLIENT_ID = os.environ.get("SELLSY_CLIENT_ID", "")
-    SELLSY_CLIENT_SECRET = os.environ.get("SELLSY_CLIENT_SECRET", "")
-    # Where website briefs land, in Sellsy account 207533 (SAS CARAIBES INCENTIVE TRAVEL):
-    # pipeline "Enquiries pipeline", step "Incoming enquiry", source "Site Internet".
-    # IDs are per account; switching accounts means changing all three.
-    SELLSY_PIPELINE_ID = os.environ.get("SELLSY_PIPELINE_ID", "34")
-    SELLSY_STEP_ID = os.environ.get("SELLSY_STEP_ID", "34")
-    SELLSY_SOURCE_ID = os.environ.get("SELLSY_SOURCE_ID", "6")
-    # Label on the tasks created for briefs and callbacks ("Aucun" in account 207533).
-    SELLSY_TASK_LABEL_ID = os.environ.get("SELLSY_TASK_LABEL_ID", "11")
-    # Sellsy staff id that owns (and is assigned) new website leads. Blank = the API key's user.
-    SELLSY_OWNER_ID = os.environ.get("SELLSY_OWNER_ID", "")
-
     # Mail
     MAIL_SERVER = os.environ.get("MAIL_SERVER", "smtp.gmail.com")
     MAIL_PORT = int(os.environ.get("MAIL_PORT", 587))
@@ -49,7 +35,7 @@ class Config:
     MAIL_PASSWORD = os.environ.get("MAIL_PASSWORD", "")
     MAIL_DEFAULT_SENDER = os.environ.get("MAIL_DEFAULT_SENDER", "")
     # Where every /lets-connect submission is delivered.
-    INQUIRY_RECIPIENT = os.environ.get("INQUIRY_RECIPIENT", "niteshupa6@gmail.com")
+    INQUIRY_RECIPIENT = os.environ.get("INQUIRY_RECIPIENT", "karishmasingh@dmccaribbean.com")
 
     # Scheduling / messaging
     TEAMS_BOOKING_URL = os.environ.get("TEAMS_BOOKING_URL", "")

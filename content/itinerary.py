@@ -1,9 +1,9 @@
-"""5-day sample program — MODULE 4."""
+"""5-day sample programme — MODULE 4."""
 
 ITINERARY_KICKER = "INSPIRATION, NOT A FIXED PACKAGE"
 
 ITINERARY_NOTE = (
-    "This is a sample structure only, every program is built from scratch around your "
+    "This is a sample structure only, every programme is built from scratch around your "
     "group's goals, dates and destinations."
 )
 
@@ -11,7 +11,7 @@ ITINERARY = [
     (
         "Day 1",
         "Arrival & welcome reception",
-        "Private terminal welcome, transfers to accommodation, and an evening welcome reception to open the program.",
+        "Private terminal welcome, transfers to accommodation, and an evening welcome reception to open the programme.",
     ),
     (
         "Day 2",
@@ -26,7 +26,7 @@ ITINERARY = [
     (
         "Day 4",
         "Catamaran experience & gala evening",
-        "A full-day catamaran excursion along the coast, followed by a gala evening to close the program.",
+        "A full-day catamaran excursion along the coast, followed by a gala evening to close the programme.",
     ),
     (
         "Day 5",

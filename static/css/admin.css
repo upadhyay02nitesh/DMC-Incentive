@@ -866,6 +866,9 @@ button { font: inherit; color: inherit; }
    Dashboard — "Across your workspace" (one card per tab + donuts)
    --------------------------------------------------------------------------- */
 .grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .grid--4 { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1320px) { .grid--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 820px) { .grid--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .grid--5 { grid-template-columns: minmax(0, 1fr); } }
@@ -881,7 +884,6 @@ button { font: inherit; color: inherit; }
 .ws-card:hover .ws-card__go { color: var(--a-gold); transform: translate(2px, -2px); }
 .ws-card__value { margin-top: 10px; font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 2.6vw, 42px); line-height: 1; letter-spacing: -.02em; font-variant-numeric: lining-nums tabular-nums; }
 .ws-card__value--muted { color: var(--a-faint); }
-.ws-card--sellsy .ws-card__value { background: var(--grad-gold); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; align-self: flex-start; padding-right: .05em; }
 .ws-card__note { font-size: 12px; color: var(--a-muted); min-height: 1.5em; }
 .ws-hot { color: #FFC2B3; font-weight: 600; }
 .ws-split { display: flex; gap: 2px; height: 6px; margin-top: auto; border-radius: 999px; overflow: hidden; }

@@ -2,7 +2,7 @@
 
 Two modes, chosen by the widget:
 
-* ``ask``     — Ask Caraïbes, grounded Q&A (services/ask.py)
+* ``ask``     — Ask The DMC, grounded Q&A (services/ask.py)
 * ``project`` — Project Assistant, brief building (services/project_assistant.py)
 
 The browser sends only the transcript; every API key stays on the server, and

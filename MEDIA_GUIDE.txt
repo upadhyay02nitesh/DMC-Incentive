@@ -1,6 +1,6 @@
 =====================================================================
    HOW TO CHANGE THE PHOTOS AND VIDEOS ON THE WEBSITE
-   Caribbean Incentive · simple guide, no technical knowledge needed
+   The DMC Caribbean · simple guide, no technical knowledge needed
 =====================================================================
 
 With this guide you received two folders:
@@ -353,7 +353,8 @@ them). Static files are cached by browsers for 7 days (vercel.json), so
 a replaced file under the same name can show the old version to returning
 visitors; rename the file and update content/media.py if it must change
 for everyone at once. Any static/video/hero*.mp4 is picked up for the
-home hero automatically. A new brochure goes in both static/docs/
-(caribbean-incentive-brochure.pdf) and knowledge/ (for the assistant).
+home hero automatically. No brochure is linked yet: a web-sized PDF of
+the catalogue would go in static/docs/ (then link it from the templates),
+and its text in knowledge/ (for the assistant).
 Before uploading, check each photo is under ~400 KB and each video
 under ~10 MB.

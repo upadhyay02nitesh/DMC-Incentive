@@ -1,7 +1,7 @@
 """Overwrite every demo image slot in content/media.py with a hand-curated,
 on-theme Unsplash photo (same file paths, so no template changes).
 
-Supersedes the hashed pool in fetch_placeholders.py, which produced repeats and
+Supersedes an earlier hashed pool (since deleted), which produced repeats and
 off-brand shots. Run from the project root:
 
     python scripts/fetch_curated_images.py

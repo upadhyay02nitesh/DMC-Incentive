@@ -135,7 +135,9 @@
   </div>
 </section>
 
-{% include "partials/testimonials.html" %}
+{% include "partials/signature.html" %}
+
+{% if testimonials.quotes %}{% include "partials/testimonials.html" %}{% endif %}
 
 {% include "partials/map_region.html" %}
 {% endblock %}

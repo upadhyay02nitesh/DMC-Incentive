@@ -1,27 +1,29 @@
-"""Two service groupings, plus the immersive 12-step arrival-to-departure journey."""
+"""Service lines (from the catalogue), plus the immersive 12-step arrival-to-departure journey."""
 
+# The four service lines from the catalogue ("What we do"). Items may be a
+# plain name or a (name, description) pair; designed_around_you.html renders both.
 SERVICE_CATEGORIES = [
     (
-        "Corporate & MICE Excellence",
+        "Private Groups & Destination Events",
         [
-            "Corporate Meetings",
-            "Incentive Travel Programs",
-            "International Conferences",
-            "Product Launches & Brand Activations",
-            "Executive Retreats",
-            "Gala Dinners & Private Events",
-            "Complete Event Production & Logistics",
+            ("Meetings & Incentives", "From leadership meetings to reward trips, we pair the right hotel or venue with time to explore and a dinner worth dressing up for."),
+            ("Retreats", "Villa takeovers, working sessions, guided time outdoors and quiet moments built in for the group."),
+            ("Destination Weddings", "Welcome drinks, ceremony settings, reception production and the transfers that get everyone there together."),
+            ("Social Celebrations", "Birthdays, anniversaries and reunions shaped around the people you want at the table."),
         ],
     ),
     (
-        "Curated Luxury Travel",
+        "What We Handle",
         [
-            "Tailor-Made Itineraries",
-            "Exclusive Villa & 5-Star Hotel Stays",
-            "Private Transfers",
-            "Curated Experiences & Local Experts",
-            "Gastronomic Journeys",
-            "Wellness & Cultural Immersions",
+            "Itinerary Design",
+            "Hotels & Villas",
+            "Transfers",
+            "Dining & Activities",
+            "Supplier Coordination",
+            "Event Production & Décor",
+            "Entertainment & Audiovisual",
+            "Branding & Signage",
+            "On-site Coordination",
         ],
     ),
 ]
@@ -36,7 +38,7 @@ JOURNEY = [
     ("07", "Audiovisual & Production", "Technical delivery for meetings and events."),
     ("08", "Restaurants & Private Dining", "From casual island fare to private chef dinners."),
     ("09", "Entertainment", "Live music, local performers, and evening programming."),
-    ("10", "Corporate Gifting", "Locally sourced gifts and amenities."),
+    ("10", "Gifting", "Locally sourced gifts and amenities, from island chocolate to hand-painted keepsakes."),
     ("11", "On-site Management", "Our team present throughout, start to finish."),
     ("12", "Departure Assistance", "Smooth transfers and send-off for every traveller."),
 ]
@@ -44,5 +46,5 @@ JOURNEY = [
 JOURNEY_SECTION = {
     "kicker": "WHAT WE HANDLE",
     "h2": "A journey from arrival to departure",
-    "lede": "Scroll to see every service woven into the program, in the order your group experiences it.",
+    "lede": "Scroll to see every service woven into the programme, in the order your group experiences it.",
 }

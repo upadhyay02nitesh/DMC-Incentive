@@ -1,30 +1,47 @@
-"""Global site copy: nav, hero, footer, contact, CTAs. All copy is client-final — verbatim."""
+"""Global site copy: nav, hero, footer, contact, CTAs.
 
-BRAND = "Caribbean Incentive"
-TAGLINE = "Your People, Our Home, Caribbean Connection"
-DOMAIN = "caribbean-incentive.com"
-RFP_EMAIL = "karishma.singh@caribbean-incentive.com"
+Brand copy is drawn from the client's catalogue, "The Caribbean Edit"
+(The DMC Caribbean, 2026) — keep its voice and British spelling.
+"""
+
+BRAND = "The DMC Caribbean"
+TAGLINE = "Come Together in the Caribbean"
+DOMAIN = "dmccaribbean.com"
+RFP_EMAIL = "karishmasingh@dmccaribbean.com"
 
 CONTACT = {
     "email": RFP_EMAIL,
-    "phone": "+590 690 66 22 88",
-    "hours": [
-        ("North America & Caribbean", "6:00 AM – 6:00 PM AST"),
-        ("Europe (France)", "12:00 PM – 8:00 PM"),
-    ],
+    # The catalogue lists one number, on WhatsApp.
+    "phone": "+351 967 141 622",
+    "whatsapp": "351967141622",
+    "instagram": {"handle": "@the_dmc_caribbean", "url": "https://www.instagram.com/the_dmc_caribbean/"},
+    # Office hours: none published yet. Add ("Label", "window") pairs to show them.
+    "hours": [],
     # Portrait card under the contact list on /lets-connect.
     "partner": {
         "image": "team.portrait",
-        "eyebrow": "Your Caribbean partner",
-        "line": "Personal attention from the first conversation to the final farewell.",
+        "name": "Karishma Singh",
+        "eyebrow": "Founder",
+        "line": "One dedicated point of contact who knows your programme and takes care of the details on the ground.",
     },
-    "offices": [
-        # "map" is the Google Maps search used by the office map on /lets-connect.
-        {"name": "St. Martin / St. Maarten", "lines": ["Rue Général de Gaulle, Marigot", "97150 SAINT-MARTIN"],
-         "map": "Rue General de Gaulle, Marigot, 97150 Saint-Martin"},
+    # No street address is published yet. Add an office ({"name", "lines", "map"})
+    # to bring back the address row, the footer column and the office map.
+    "offices": [],
+}
+CONTACT["address"] = ", ".join(CONTACT["offices"][0]["lines"]) if CONTACT["offices"] else ""
+
+# Karishma's e-mail signature (client-supplied), used under every acknowledgement
+# e-mail (services/mailer.py). Rows render as "label  value"; "url" makes a link.
+EMAIL_SIGNATURE = {
+    "name": "Karishma S",
+    "title": "Destination Specialist",
+    "rows": [
+        {"label": "T", "value": "+351 967141622", "url": "tel:+351967141622"},
+        {"label": "E", "value": RFP_EMAIL, "url": f"mailto:{RFP_EMAIL}"},
+        {"label": "W", "value": "www.dmccaribbean.com", "url": "https://www.dmccaribbean.com", "accent": True},
+        {"label": "L", "value": "Caribbean"},
     ],
 }
-CONTACT["address"] = ", ".join(CONTACT["offices"][0]["lines"])
 
 
 # ---------------------------------------------------------------------------
@@ -33,11 +50,9 @@ CONTACT["address"] = ", ".join(CONTACT["offices"][0]["lines"])
 # so each brand's traffic reaches its own account; anything else (localhost,
 # preview deployments) gets no script, keeping test traffic out of the client's
 # analytics. Set TRACKING_HOST in .env to force one while testing.
+# Empty until The DMC Caribbean has its own tracker account.
 # ---------------------------------------------------------------------------
-TRACKING_SCRIPTS = {
-    "caraibes-incentive.com": "https://coldiq.websitevisitors.ai/s/lBJOm_lR6PHkkr5ErR-p_A.js",
-    "caribbean-incentive.com": "https://coldiq.websitevisitors.ai/s/uzPJU1-AeqhCB8A3Xqz7-A.js",
-}
+TRACKING_SCRIPTS = {}
 
 
 def tracking_script_for(host):
@@ -52,51 +67,50 @@ def tracking_script_for(host):
 # content/media.py key previewed when the item is hovered.
 NAV = [
     {"label": "WHERE IT ALL BEGINS", "title": "Where It All Begins", "endpoint": "main.where_it_all_begins", "short": "OUR STORY", "image": "island.saint-martin.the-island"},
-    {"label": "DESIGNED AROUND YOU", "title": "Designed Around You", "endpoint": "main.designed_around_you", "short": "WHAT WE DO", "image": "island.barbados.the-island"},
+    {"label": "WHAT WE DO", "title": "What We Do", "endpoint": "main.designed_around_you", "short": "WHAT WE DO", "image": "island.barbados.the-island"},
     {"label": "CONNECTED TO THE CARIBBEAN", "title": "Connected to the Caribbean", "endpoint": "main.connected", "short": "CONNECTED", "image": "island.british-virgin-islands.hero"},
     {"label": "EXPLORE OUR ISLANDS", "title": "Explore Our Islands", "endpoint": "main.islands_index", "short": "ISLANDS", "has_dropdown": True, "image": "island.st-barth.hero"},
-    {"label": "YOUR CARIBBEAN JOURNEY", "title": "Your Caribbean Journey", "endpoint": "main.journey", "short": "EXPERIENCES", "image": "experience.across-sand-and-sea.1"},
+    {"label": "YOUR CARIBBEAN JOURNEY", "title": "Your Caribbean Journey", "endpoint": "main.journey", "short": "EXPERIENCES", "image": "signature.treasure-hunt"},
     {"label": "ENDLESS CREATIONS", "title": "Endless Creations", "endpoint": "main.endless_creations", "short": "WHY CARIBBEAN", "image": "island.grenada.experiences"},
     {"label": "ENVISION YOUR EXPERIENCE", "title": "Envision Your Experience", "endpoint": "main.envision", "short": "ENVISION", "image": "itinerary.day4"},
 ]
 
 NAV_CTA = {"label": "LET'S CONNECT", "endpoint": "main.connect"}
 
-DESCRIPTOR = "Boutique Caribbean DMC"
+DESCRIPTOR = "Destination Specialists"
 
-# Service lines scrolled in the marquee bands (drawn from SERVICE_CATEGORIES).
+# Service lines scrolled in the marquee bands (drawn from SERVICE_LINES).
 MARQUEE = [
-    "Incentive Travel Programs",
-    "Corporate Meetings",
-    "Executive Retreats",
-    "International Conferences",
-    "Gala Dinners & Private Events",
-    "Multi-island Programs",
+    "Meetings & Incentives",
+    "Retreats",
+    "Destination Weddings",
+    "Social Celebrations",
+    "Villa Takeovers",
+    "Multi-island Programmes",
 ]
 
 # Labels for the homepage figures row — the numbers are counted from content
 # data in routes/main.py so they can never drift out of sync.
 FACT_LABELS = {
-    "destinations": ("Destinations", "Full island programs"),
-    "islands": ("Islands served", "Across the Eastern Caribbean"),
-    "origins": ("Gateway cities", "Direct access from the Americas"),
+    "destinations": ("Destinations", "Nine places to begin"),
+    "gateways": ("Nonstop gateways", "Cities with direct flights to the islands"),
     "services": ("Touchpoints", "From arrival to departure"),
 }
 
 CTA_BANDS = {
-    "home": "Bring your people, we'll bring the Caribbean.",
-    "island": "Let's Create Your Caribbean Experience",
+    "home": "You bring your people. We'll take care of them.",
+    "island": "Let's find the right island and make it feel like yours",
 }
 
 HERO = {
-    "headline": "Your People, Our Home, Caribbean Connection",
-    "lines": ["Your People.", "Our Home.", "Caribbean Connection."],
+    "headline": "Come Together in the Caribbean",
+    "lines": ["Come together", "in the", "Caribbean."],
     "primary_cta": ("Explore Our Islands", "main.islands_index"),
     "secondary_cta": ("Submit an Event Brief", "main.connect"),
     "scenes": [
-        ("arrival", "Arrival at SXM: private terminal welcome"),
-        ("meeting", "Off-site meetings, island-side"),
-        ("gala", "Gala dinner under the stars"),
+        ("arrival", "Arrival on the islands: a private welcome"),
+        ("meeting", "Meetings and working sessions, island-side"),
+        ("gala", "A dinner worth dressing up for"),
         ("island", "The islands themselves, the reason we do this"),
     ],
 }
@@ -105,13 +119,13 @@ HERO = {
 # Homepage intro
 # ---------------------------------------------------------------------------
 HOME_INTRO = {
-    "h2": "Inspired experiences and flawless execution for remarkable events across the Caribbean",
+    "h2": "The Caribbean we call home, and the people who will take care of yours",
     "paragraphs": [
-        "Welcome to Caribbean Incentive, where every experience is thoughtfully designed to bring people together, spark emotion, and leave a lasting impression.",
-        "Born in the Caribbean and guided by deep local expertise, we create seamless incentive programs, corporate events, conferences, and group journeys across some of the region's most captivating islands.",
-        "Whether you are planning an unforgettable incentive escape, a meaningful executive retreat, or a multi-island experience, our team brings every detail to life with warmth, creativity, and care.",
+        "We're The DMC Caribbean, a boutique destination management company. We plan incentive trips, corporate gatherings, retreats, weddings and celebrations across nine Caribbean destinations.",
+        "You'll work with one dedicated point of contact who knows your programme, knows who to call and takes care of the details on the ground.",
+        "We work with local hosts, captains, chefs and makers to bring you into the places they love to share.",
     ],
-    "pull_quote": "Your people. Our home. One unforgettable Caribbean experience.",
+    "pull_quote": "You bring your people. We'll take care of them.",
 }
 
 # ---------------------------------------------------------------------------
@@ -119,55 +133,54 @@ HOME_INTRO = {
 # ---------------------------------------------------------------------------
 WHERE_IT_ALL_BEGINS = {
     "kicker": "WHERE IT ALL BEGINS",
-    "h2": "The Essence of Caribbean Incentive",
+    "h2": "Your people on the islands",
     "teaser_paragraphs": [
-        "At Caribbean Incentive, we believe the most memorable events begin with a genuine connection to the destination, to its people, and to one another.",
-        "As a boutique Caribbean DMC, we combine personal attention and creative flexibility with extensive destination knowledge and a trusted network of local partners.",
-        "From the first idea to the final farewell, we become an extension of your team managing every detail with precision while making the entire experience feel effortless.",
+        "We're The DMC Caribbean, a boutique destination management company in the heart of the islands. We plan incentive trips, corporate gatherings, retreats, weddings and celebrations across nine Caribbean destinations.",
+        "You'll work with one dedicated point of contact who knows your programme, knows who to call and takes care of the details on the ground.",
+        "We work with local hosts, captains, chefs and makers to bring you into the places they love to share.",
     ],
-    "full_h2": "Your vision, brought to life with Caribbean warmth",
+    "full_h2": "The people behind your programme",
     "full_paragraphs": [
-        "At **Caribbean Incentive**, we create meaningful MICE programs and unforgettable group experiences across the Caribbean's most captivating islands.",
-        "Our dedicated team combines international standards with genuine local insight. We understand the importance of culture, communication, and personal connection, allowing us to work seamlessly with clients and guests from around the world.",
-        "From inspiring incentive journeys and executive retreats to conferences, celebrations, and multi-island programs, every experience is thoughtfully shaped around your people, your objectives, and the memories you want to create.",
-        "With creativity, precision, and trusted relationships throughout the region, we take care of every detail, transforming ambitious ideas into beautifully executed Caribbean experiences.",
+        "At **The DMC Caribbean**, we plan incentive trips, corporate gatherings, retreats, weddings and celebrations across nine Caribbean destinations.",
+        "You'll work with **one dedicated point of contact** who knows your programme, knows who to call and takes care of the details on the ground. We work with local hosts, captains, chefs and makers to bring you into the places they love to share.",
+        "From a leadership meeting to a wedding weekend, every programme is shaped around your people, the island that suits them and the moments you want them to remember.",
     ],
     "value_props": [
         {
             "title": "Exceptional Care",
-            "body": "We approach every program with warmth and attention, delivering thoughtful service from the first conversation to the final farewell.",
+            "body": "We approach every programme with warmth and attention, from the first conversation to the final farewell.",
         },
         {
-            "title": "Creative Spirit",
-            "body": "Every experience is individually designed, bringing together fresh ideas, authentic island character, and moments of genuine discovery.",
+            "title": "Local Hands",
+            "body": "Hosts, captains, chefs and makers who know their island and love to share it with your group.",
         },
         {
-            "title": "Trusted Partnership",
-            "body": "Transparency, reliability, and mutual respect are at the heart of every relationship we build.",
+            "title": "One Point of Contact",
+            "body": "One person who knows your programme, knows who to call and takes care of the details on the ground.",
         },
         {
-            "title": "Seamless Collaboration",
-            "body": "We work as an extension of your team, bringing people, partners, and destinations together around one shared vision.",
+            "title": "Made Yours",
+            "body": "We find the right island for your people and shape every day around them, so it feels like yours.",
         },
     ],
     "strengths": [
-        "Deep, firsthand knowledge of the Caribbean and the distinctive character of each island we represent.",
-        "A trusted network of exceptional local partners, unique venues, and memorable experiences across the region.",
-        "One dedicated team coordinating every element of your program, from creative concept and logistics to production and on-site delivery.",
-        "A flexible, personal approach shaped around your guests, your culture, and your objectives.",
-        "The ability to create seamless single-island and multi-destination programs throughout the Caribbean.",
+        "Firsthand knowledge of nine Caribbean destinations, from Saint Martin and St. Barth to Guadeloupe and Martinique.",
+        "One dedicated point of contact for your whole programme, before you arrive and on the ground.",
+        "A trusted circle of local hosts, captains, chefs and makers across the islands.",
+        "Itinerary design, hotels and villas, transfers, dining and activities, coordinated by one team.",
+        "Event production, décor, entertainment, audiovisual, branding and signage, delivered on site.",
     ],
-    "closer": "Where Caribbean warmth meets flawless execution, and every experience is made personally yours.",
+    "closer": "You bring your people. We'll take care of them.",
 }
 
 # ---------------------------------------------------------------------------
 # Explore Our Caribbean (homepage destination section)
 # ---------------------------------------------------------------------------
 EXPLORE_OUR_CARIBBEAN = {
-    "h2": "Explore Our Caribbean",
-    "lede": "Our reach extends across the Caribbean, from its iconic island destinations to its most secluded and authentic shores.",
-    "pull_quote": "Rooted in the islands and guided by a genuine spirit of hospitality, we create exceptional Caribbean experiences that feel personal, seamless, and entirely your own.",
-    "note": "Across every region, our unparalleled local knowledge and trusted partnerships transform your ambitions into unforgettable realities.",
+    "h2": "Nine places to begin",
+    "lede": "From the two sides of Saint Martin to the volcanic horizons of Martinique, each island brings its own pace, flavour and setting for your group.",
+    "pull_quote": "We'll find the right island and make it feel like yours.",
+    "note": "Our local hosts, captains, chefs and makers bring you into the places they love to share.",
     "closer": "Wherever the journey takes you, your guests will be welcomed with genuine Caribbean warmth.",
 }
 
@@ -176,13 +189,12 @@ EXPLORE_OUR_CARIBBEAN = {
 # ---------------------------------------------------------------------------
 DESIGNED_AROUND_YOU = {
     "kicker": "WHAT WE DO",
-    "h3": "Thoughtfully Created Around You",
-    "teaser": "From seamless corporate gatherings to indulgent luxury escapes, our end-to-end destination management services across the Caribbean blend local authenticity with international sophistication.",
-    "full_h2": "Crafted Exclusively for You",
+    "h3": "Private groups and destination events",
+    "teaser": "Meetings and incentives, retreats, destination weddings and social celebrations: we pair the right hotel or venue with time to explore and a dinner worth dressing up for.",
+    "full_h2": "What we do",
     "full_paragraphs": [
-        "Every experience we create begins with you: your vision, your objectives, and the way you want your guests to feel.",
-        "From inspiring incentive journeys and executive retreats to conferences, corporate celebrations, and multi-island programs, our complete destination management services combine authentic Caribbean warmth with international standards of excellence.",
-        "We listen carefully, think creatively, and manage every detail with precision. Accommodation, transportation, dining, activities, entertainment, production, and on-site coordination are thoughtfully brought together to create one seamless and memorable experience.",
+        "From leadership meetings to reward trips, villa retreats to wedding weekends, we plan private groups and destination events across nine Caribbean islands.",
+        "We handle itinerary design, hotels and villas, transfers, dining, activities and supplier coordination, along with event production, décor, entertainment, audiovisual, branding, signage and on-site coordination.",
     ],
 }
 
@@ -196,40 +208,25 @@ ENDLESS_CREATIONS = {
     "story_h3": "Your Caribbean Story",
     "story_paragraphs": [
         "Sail between hidden coves. Dine beneath the stars. Discover vibrant island traditions. Celebrate beside the sea. Connect with local communities. Share moments that your guests will remember long after they return home.",
-        "Every Caribbean Incentive experience is shaped around your people, your purpose, and the feeling you want to create, bringing together authentic island character and refined execution.",
+        "Every programme we plan is shaped around your people, your purpose and the feeling you want to create, bringing together authentic island character and refined execution.",
     ],
     "region_h2": "One Region. Endless Possibilities.",
     "region_paragraphs": [
-        "The Caribbean is more than a collection of beautiful islands. It is a world of contrasts, where cultures meet, landscapes transform, and every journey carries its own rhythm.",
-        "With direct air access from the United States, Canada, and Latin America, and effortless connections between neighboring islands by boat, the region offers extraordinary possibilities for incentive travel, corporate gatherings, and multi-destination programs.",
+        "The Caribbean is more than a collection of beautiful islands. It is a world of contrasts, where French, Dutch, British and Creole influences meet, landscapes transform, and every journey carries its own rhythm.",
+        "With direct air access from North America and Europe, and easy connections between neighbouring islands by boat, the region offers extraordinary possibilities for incentives, retreats, weddings and multi-island programmes.",
         "Here, business feels more human, celebrations feel more meaningful, and every shared experience brings people closer together.",
     ],
 }
 
 # ---------------------------------------------------------------------------
-# TESTIMONIALS (homepage carousel) — demo placeholders pending real client
-# quotes; swap freely, same shape: quote / name / role.
+# TESTIMONIALS (homepage carousel) — empty until The DMC Caribbean supplies
+# real client quotes; the section is hidden while the list is empty.
+# Shape: {"quote", "name", "role"}.
 # ---------------------------------------------------------------------------
 TESTIMONIALS = {
     "kicker": "WHAT OUR CLIENTS SAY",
     "h2": "Trusted to Deliver, Time After Time",
-    "quotes": [
-        {
-            "quote": "From the first call to the final farewell dinner, Caribbean Incentive handled every detail as if it were their own event. Our executive retreat in Saint Martin felt effortless from our side, and unforgettable for our team.",
-            "name": "Jordan Reyes",
-            "role": "VP Events, Northwind Events Group",
-        },
-        {
-            "quote": "We've run incentive programs across a dozen destinations, and this was the most seamless. Local knowledge, honest communication, and a team that genuinely cares how the week feels for our people.",
-            "name": "Sade Okafor",
-            "role": "Head of Corporate Retreats, Meridian Capital Partners",
-        },
-        {
-            "quote": "They turned a fairly standard sales conference into something our team is still talking about. The gala on the beach in Grenada was the highlight of the year.",
-            "name": "Priya Nair",
-            "role": "Director of Marketing, Brightfield Logistics",
-        },
-    ],
+    "quotes": [],
 }
 
 # ---------------------------------------------------------------------------
@@ -238,33 +235,30 @@ TESTIMONIALS = {
 ENVISION = {
     "h2": "Your Vision, Brought to Life",
     "paragraphs": [
-        "Every Caribbean program begins with an idea, a moment of connection, a sense of discovery, or an experience your guests will remember long after they return home.",
-        "From the first arrival to the final farewell, explore how your vision could unfold through an inspiring sample itinerary, then create an initial planning estimate shaped around your destination, group and ambitions.",
+        "Every Caribbean programme begins with an idea: who you're bringing together, and what you're dreaming up.",
+        "From the first arrival to the final farewell, explore how a few days on the islands could unfold, then tell us about your group and we'll find the right island for it.",
     ],
-    "itinerary_subhead": "What a five-day Caribbean incentive could look like",
-    "estimator_subhead": "Create your planning estimate",
+    "itinerary_subhead": "What a five-day Caribbean programme could look like",
 }
 
 # ---------------------------------------------------------------------------
 # LET'S CONNECT
 # ---------------------------------------------------------------------------
 CONNECT = {
-    "h2": "Step beyond the expected. Beyond the familiar. Beyond the ordinary. Bring your people, we'll bring the Caribbean.",
+    "h2": "See you on the islands",
     "paragraphs": [
-        "Whether you envision an inspiring corporate event, an unforgettable incentive journey or an intimate executive retreat that reveals the true spirit of the Caribbean, we are here to bring your vision to life. Share your ambitions with us, and we will thoughtfully tailor every detail to reflect your objectives, your people and your unique idea of extraordinary.",
-        "Let's create moments that remain long after the journey ends. Bring your people, we'll bring the Caribbean and make it happen!",
+        "Thank you for spending a little time in our corner of the Caribbean. I'd love to hear who you're bringing together and what you're dreaming up.",
+        "Drop me a note when you're ready. We'll find the right island and make it feel like yours.",
     ],
-    "form_intro": "Please fill out the form below to share your inquiry with us. Whether it's MICE, luxury travel, or something uniquely yours, we are ready to create exceptional experiences together.",
+    "form_intro": "Tell us who you're bringing together and what you're dreaming up. Whether it's an incentive, a retreat, a wedding or a celebration, we'll find the right island and make it feel like yours.",
 }
 
-# Social profiles — URLs TBC, client to supply. Drop an entry to hide its icon.
+# Social profiles. Drop an entry to hide its icon.
 SOCIALS = [
-    {"name": "Facebook", "url": "#", "icon": "facebook"},
-    {"name": "Instagram", "url": "#", "icon": "instagram"},
-    {"name": "LinkedIn", "url": "#", "icon": "linkedin"},
+    {"name": "Instagram", "url": CONTACT["instagram"]["url"], "icon": "instagram"},
 ]
 
 FOOTER = {
     "tagline": TAGLINE,
-    "invite": "Bring your people, we'll bring the Caribbean.",
+    "invite": "You bring your people. We'll take care of them.",
 }

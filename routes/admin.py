@@ -12,7 +12,7 @@ from flask import (Blueprint, abort, current_app, flash, g, redirect, render_tem
                    url_for)
 
 from content import admin_mock
-from services import analytics, sellsy, visitors as live_visitors
+from services import analytics, visitors as live_visitors
 from services.storage import signed_url
 from services.store import (AST, STATUSES, brief_value_query, counts_from, counts_query, find_inquiry,
                             inquiries_count_query, inquiries_page_query, inquiry_status_counts_query, inquiries_query,
@@ -55,15 +55,7 @@ def money(value):
     return f"${value:,.0f}"
 
 
-@admin.app_template_filter("eur")
-def eur(value):
-    """Compact EUR for Sellsy amounts: 175000 -> €175k, 1300000 -> €1.3M."""
-    value = value or 0
-    if value >= 1_000_000:
-        return f"€{value / 1_000_000:.1f}M".replace(".0M", "M")
-    if value >= 1_000:
-        return f"€{value / 1_000:.0f}k"
-    return f"€{value:,.0f}"
+
 
 
 @admin.app_template_filter("initials")
@@ -146,13 +138,6 @@ def inject_admin():
     hour = datetime.now().hour
     if session.get("admin_logged_in") and "nav_counts" not in g:
         _load()
-    # Sellsy warming used to run on every admin page via run_background(), which
-    # is a real background thread on a long-lived server but runs INLINE on
-    # Vercel (services/runtime.py) - so it was blocking every admin page on a
-    # Sellsy API round trip whenever the snapshot went stale, even pages that
-    # never show Sellsy data. The dashboard and Sellsy-tab routes already call
-    # pipeline_snapshot() directly when they need it, so this was pure latency
-    # tax on everything else.
     counts = g.get("nav_counts", {})
     return {
         "db_error": last_read_error() if session.get("admin_logged_in") else None,
@@ -232,7 +217,6 @@ def dashboard():
         # every request across the three inboxes, by status
         "requests": [(s, sum(dict(rows).get(s, 0) for rows in inboxes.values())) for s in STATUSES],
     }
-    sellsy_data, _age, sellsy_error = sellsy.pipeline_snapshot()  # in-memory, never waits on Sellsy
 
     # Ready-to-draw series for the workspace cards and donuts ({label, value, color}).
     def items(rows, colors):
@@ -251,13 +235,6 @@ def dashboard():
                            ("Callbacks", workspace["totals"]["callback"])],
                           {"Event briefs": "var(--s2)", "RFP uploads": "var(--s3)", "Callbacks": "var(--s1)"}),
     }
-    if sellsy_data:
-        labels = {"open": "Open", "late": "Late", "won": "Won", "lost": "Lost", "closed": "Closed"}
-        opps = sellsy_data["opportunities"]
-        charts["sellsy"] = items([(label, sum(1 for o in opps if o["status"] == key)) for key, label in labels.items()],
-                                 {"Open": "var(--a-lagoon-2)", "Late": "var(--a-gold)", "Won": "var(--a-good)",
-                                  "Lost": "#F29A86", "Closed": "var(--a-sky)"})
-        charts["sellsy"] = [c for c in charts["sellsy"] if c["value"]]
     workspace["charts"] = charts
     chart_data = {
         "days": live["days"],
@@ -275,7 +252,6 @@ def dashboard():
         activity=live["activity"],
         chart_json=json.dumps(chart_data),
         workspace=workspace,
-        sellsy_data=sellsy_data, sellsy_error=sellsy_error,
         active_nav="dashboard",
     )
 
@@ -292,17 +268,15 @@ def export_report():
     brief_list = shape_briefs(data["brief_rows"])
     visitor_list = live_visitors.shape_visitors(data["visitor_rows"])
     live = analytics.build(brief_list, visitor_list, data)
-    sellsy_data, _age, _error = sellsy.pipeline_snapshot()
     xlsx = report.build_workbook({
         **live,
         "briefs": brief_list,
         "rfps": shape_inquiries(data["rfp_rows"]),
         "callbacks": shape_inquiries(data["callback_rows"]),
         "visitors": visitor_list,
-        "sellsy": sellsy_data,
     })
     return send_file(BytesIO(xlsx), as_attachment=True,
-                     download_name=f"caribbean-incentive-report-{datetime.now(AST):%Y-%m-%d}.xlsx",
+                     download_name=f"dmc-caribbean-report-{datetime.now(AST):%Y-%m-%d}.xlsx",
                      mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 
@@ -374,34 +348,6 @@ def analytics_page():
     )
 
 
-@admin.route("/sellsy")
-@login_required
-def sellsy_pipeline():
-    data, age, error = sellsy.pipeline_snapshot(refresh=request.args.get("refresh") == "1")
-    if request.args.get("refresh") == "1":
-        return redirect(url_for("admin.sellsy_pipeline"))
-    page, per, status, q = _list_args()
-    rows, chips, chip_total, p = [], [], 0, _paginate(0, 1, per)
-    if data:
-        labels = {"open": "Open", "late": "Late", "won": "Won", "lost": "Lost", "closed": "Closed"}
-        needle = q.lower()
-        fields = ("number", "name", "company", "contact", "email", "step", "source")
-        matched = [o for o in data["opportunities"]
-                   if not needle or needle in " ".join(str(o[k]) for k in fields).lower()]
-        chips = [(label, sum(1 for o in matched if o["status"] == key)) for key, label in labels.items()]
-        chips = [c for c in chips if c[1]]
-        chip_total = len(matched)
-        if status:
-            matched = [o for o in matched if labels.get(o["status"]) == status]
-        p = _paginate(len(matched), page, per)
-        if page > p["pages"]:
-            return redirect(_page_url(page=p["pages"]))
-        rows = matched[p["start"]:p["end"]]
-    return render_template("admin/sellsy.html", data=data, age=age, error=error,
-                           rows=rows, chips=chips, chips_total=chip_total, p=p, status=status, q=q,
-                           stage_colors=["var(--a-lagoon-2)", "var(--a-gold)", "var(--a-sky)", "var(--s4)",
-                                         "var(--s5)", "var(--a-good)"],
-                           active_nav="sellsy")
 
 
 @admin.route("/briefs")

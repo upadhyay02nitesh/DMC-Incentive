@@ -9,7 +9,7 @@
     ["#region-map", "Regional Map"],
     ["#getting-there", "Getting There"],
     ["#itinerary", "Itinerary"],
-    ["#estimator", "Estimator"],
+    ["#signature", "Signature Experiences"],
     ["#island-intro", "Island Detail"],
   ];
   var MIN_MS = 2000; // ignore modules merely scrolled past

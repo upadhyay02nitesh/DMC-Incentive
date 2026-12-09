@@ -1,6 +1,6 @@
-# Caribbean Incentive — caribbean-incentive.com
+# The DMC Caribbean — dmccaribbean.com
 
-Flask + Bootstrap 5 build for Caribbean Incentive, a boutique Caribbean DMC.
+Flask build for The DMC Caribbean, a boutique Caribbean DMC ("Destination Specialists"). Brand and content come from the client catalogue "The Caribbean Edit" and its colour palette; rebranded from the Caribbean Incentive build (git tag `caribbean-incentive-final`).
 See `CLAUDE_CODE_BUILD_PROMPT.md` for the full build spec.
 
 ## Setup
@@ -21,7 +21,6 @@ App runs at http://127.0.0.1:5000
 |---|---|---|
 | `FLASK_SECRET_KEY` | Session / CSRF signing | insecure dev key |
 | `FLASK_DEBUG` | Debug mode (`1`/`0`) | off |
-| `SELLSY_CLIENT_ID` / `SELLSY_CLIENT_SECRET` | Sellsy CRM for event briefs | logs + writes to `instance/submissions.jsonl` |
 | `MAIL_SERVER` / `MAIL_PORT` / `MAIL_USE_TLS` / `MAIL_USERNAME` / `MAIL_PASSWORD` / `MAIL_DEFAULT_SENDER` | RFP email delivery | saves upload to `instance/rfps/` |
 | `TEAMS_BOOKING_URL` | Microsoft Bookings iframe on Let's Connect | shows a styled placeholder card |
 | `WHATSAPP_NUMBER` | WhatsApp CTA on Let's Connect | button is hidden |
@@ -32,8 +31,9 @@ Everything image- and video-related is registered in one place: `content/media.p
 Replace the paths in the `MEDIA` dict (and drop matching files under `static/img` /
 `static/video`) — no template changes required.
 
-For demo purposes, `scripts/fetch_placeholders.py` can pull free Caribbean stock
-photography from Pexels to populate `static/img` before a client walkthrough.
+Stock placeholders come from `services/scripts/fetch_curated_images.py` (Unsplash) and
+`services/scripts/fetch_hero_videos.py` (Coverr); client photography from the catalogue
+is already in place for the island cards and signature experiences.
 
 **For the real build, the client will need to supply ~95 images:**
 54 experience gallery images (9 categories × 6), 21 destination panel images

@@ -30,6 +30,32 @@
   </div>
 </section>
 
+{% if island.plan %}
+<section class="island-plan" aria-labelledby="plan-title">
+  <div class="shell island-plan__grid">
+    <div class="island-plan__head">
+      <span class="eyebrow" data-reveal>What we can plan here</span>
+      <h2 class="display-3" id="plan-title" data-split>{{ island.name }}, made yours</h2>
+      {% if island.detail %}
+        <p class="island-plan__detail" data-reveal><span class="island-plan__label">Island detail</span>{{ island.detail }}</p>
+      {% endif %}
+    </div>
+    <ul class="island-plan__list">
+      {% for title, body in island.plan %}
+        <li class="island-plan__item" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+          <span class="island-plan__num">{{ '%02d' % loop.index }}</span>
+          <h3 class="island-plan__title">{{ title }}</h3>
+          <p>{{ body }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if island.planning_note %}
+      <p class="island-plan__note" data-reveal><span class="island-plan__label">Planning note</span>{{ island.planning_note }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
 <nav class="island-subnav" id="island-subnav" aria-label="{{ island.name }} sections">
   <div class="shell island-subnav__inner">
     <span class="island-subnav__name">{{ island.name }}</span>

@@ -16,8 +16,8 @@ with ``confirm=True`` — an explicit click in the widget, never an inferred yes
 On confirmation the values are validated with the same EventBriefForm the
 website form uses, then dispatched through services/leads.py.
 
-No prices are quoted here: the site already has an estimator (Envision Your
-Experience), and Ask Caraïbes can run it.
+No prices are quoted here: the site publishes none, and every programme is
+quoted individually by the team.
 """
 
 import logging
@@ -26,7 +26,7 @@ from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
-from forms import BUDGET_RANGES, REQUEST_TYPES, EventBriefForm
+from forms import BUDGET_RANGES, ISLAND_CHOICES, REQUEST_TYPES, EventBriefForm
 from services import gemini
 from services.chatbot import clean_history
 from services.leads import dispatch_brief, reference_id
@@ -70,7 +70,7 @@ REQUIRED = [
     ("phone", "your phone number", "votre numéro de téléphone"),
 ]
 
-EXTRACT_SYSTEM = """Read the conversation between a visitor and the Caribbean Incentive \
+EXTRACT_SYSTEM = """Read the conversation between a visitor and The DMC Caribbean \
 assistant and return the project brief exactly as stated.
 
 Rules:
@@ -80,29 +80,32 @@ Rules:
 - Keep dates, budget and requirements in the visitor's own words.
 - language: 'fr' if the visitor writes in French, otherwise 'en'."""
 
-ASK_SYSTEM = """You are the Caribbean Incentive project assistant, helping a corporate client \
-put together a brief for an event in the Caribbean.
+ASK_SYSTEM = """You are The DMC Caribbean project assistant, helping a client put together a \
+brief for a group trip or event in the Caribbean: an incentive, retreat, wedding or celebration.
 
 - Reply in {language_name}.
 - Warm, concise, professional: two or three sentences maximum, plain text, no markdown.
 - Acknowledge briefly what they just told you, then ask for {ask_for}.
 - Ask for at most two things in one message.
 - Never invent or promise services, prices, availability or dates. Never quote a cost; if they \
-ask, point them to the Envision Your Experience estimator or the Ask tab.
+ask, explain that every programme is quoted individually once the brief is in.
 - Do not repeat questions already answered. Already collected: {collected}."""
 
 REQUEST_TYPE_HINTS = [
-    ("Corporate Incentive", ("incentive", "reward", "séminaire de motivation", "récompense")),
-    ("Corporate Retreat", ("retreat", "offsite", "off-site", "retraite", "séminaire")),
-    ("Meeting or Summit", ("meeting", "summit", "conference", "congrès", "convention", "réunion")),
-    ("Brand Activation", ("activation", "launch", "lancement", "brand", "marque")),
+    ("Destination Wedding", ("wedding", "marriage", "mariage", "elopement", "vow renewal")),
+    ("Social Celebration", ("birthday", "anniversary", "reunion", "celebration", "anniversaire", "fête", "célébration")),
+    ("Retreat", ("retreat", "offsite", "off-site", "retraite", "wellness", "villa takeover")),
+    ("Meetings & Incentives", ("incentive", "reward", "meeting", "summit", "conference", "congrès",
+                               "convention", "réunion", "séminaire", "récompense")),
+    ("Corporate Event", ("activation", "launch", "lancement", "gala", "corporate", "brand", "marque")),
 ]
 
 BUDGET_BANDS = [
-    ("Under $100k", 0, 100_000),
+    ("Under $25k", 0, 25_000),
+    ("$25k–50k", 25_000, 50_000),
+    ("$50k–100k", 50_000, 100_000),
     ("$100k–250k", 100_000, 250_000),
-    ("$250k–500k", 250_000, 500_000),
-    ("$500k+", 500_000, float("inf")),
+    ("$250k+", 250_000, float("inf")),
 ]
 
 
@@ -114,7 +117,7 @@ def _request_type(event_type):
     for label, words in REQUEST_TYPE_HINTS:
         if any(w in text for w in words):
             return label
-    return REQUEST_TYPES[1][0]  # Corporate Incentive
+    return "Something else"
 
 
 def _budget_band(budget):
@@ -164,6 +167,26 @@ def _message(brief):
     return " ".join(parts)[:MAX_SUBMISSION_CHARS]
 
 
+ISLAND_ALIASES = {
+    "Saint Martin": ("saint martin", "st martin", "st. martin", "sint maarten", "sxm"),
+    "St. Barth": ("st barth", "st. barth", "saint barth", "st barts", "st barths", "saint-barth"),
+    "British Virgin Islands": ("british virgin", "bvi", "tortola", "virgin gorda"),
+}
+
+
+def _island(destination):
+    """Free text -> one of the form's island choices. Unknown stays 'Not sure yet'."""
+    text = (destination or "").lower()
+    if not text:
+        return "Not sure yet"
+    hits = [name for name, _ in ISLAND_CHOICES
+            if name.lower() in text or any(a in text for a in ISLAND_ALIASES.get(name, ()))]
+    hits = [h for h in hits if h not in ("More than one island", "Not sure yet")]
+    if len(hits) > 1:
+        return "More than one island"
+    return hits[0] if hits else "Not sure yet"
+
+
 def to_values(brief):
     """ProjectBrief -> the dict services/leads.py and EventBriefForm expect."""
     return {
@@ -173,6 +196,7 @@ def to_values(brief):
         "phone": (brief.phone or "").strip(),
         "country": (brief.country or brief.departure_location or "Not specified").strip(),
         "request_type": _request_type(brief.event_type),
+        "island": _island(brief.destination),
         "group_size": brief.participants,
         "preferred_dates": (brief.dates or "").strip()[:100],
         "budget": _budget_band(brief.budget),
@@ -210,13 +234,13 @@ SUMMARY_LABELS = {
            ("Société", "company"), ("Contact", "contact_name"), ("E-mail", "email"), ("Téléphone", "phone")],
 }
 CONFIRM_QUESTION = {
-    "en": "Here is your project brief. Would you like me to submit it to Caraïbes Incentive?",
-    "fr": "Voici votre brief de projet. Souhaitez-vous que je l'envoie à Caraïbes Incentive ?",
+    "en": "Here is your project brief. Would you like me to submit it to The DMC Caribbean?",
+    "fr": "Voici votre brief de projet. Souhaitez-vous que je l'envoie à The DMC Caribbean ?",
 }
 SUBMITTED = {
-    "en": ("Your brief is with the Caraïbes Incentive team — reference {ref}. "
+    "en": ("Your brief is with The DMC Caribbean team — reference {ref}. "
            "A confirmation is on its way to {email}, and we will come back to you personally within one business day."),
-    "fr": ("Votre brief a bien été transmis à l'équipe Caraïbes Incentive — référence {ref}. "
+    "fr": ("Votre brief a bien été transmis à l'équipe The DMC Caribbean — référence {ref}. "
            "Une confirmation part vers {email}, et nous revenons vers vous personnellement sous un jour ouvré."),
 }
 FIX = {

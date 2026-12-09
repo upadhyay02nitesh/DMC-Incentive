@@ -1,4 +1,4 @@
-/* Caribbean Incentive — motion engine.
+/* The DMC Caribbean — motion engine.
    Order matters: text is split first, THEN html.reveal-init is added (which is
    what hides pending elements), THEN observers start. If this file never runs,
    nothing is ever hidden. GSAP / Lenis are optional enhancements: every effect

@@ -1,5 +1,6 @@
-"""7 destination pages + 10-row access table. Order on page: Saint Martin, St. Barth,
-Anguilla, British Virgin Islands, Dominica, Grenada, Barbados."""
+"""9 destination pages + access tables. Order on page follows the catalogue
+("The Caribbean Edit"): Saint Martin, St. Barth, Anguilla, Dominica, British Virgin
+Islands, Barbados, Grenada, Guadeloupe, Martinique."""
 
 # Visual centre of the regional map (rings, glow) — a fixed point, not an island.
 # No island is labelled a "hub" on this site.
@@ -10,22 +11,25 @@ ISLANDS = [
         "slug": "saint-martin",
         "name": "Saint Martin",
         "full_name": "Saint Martin / Sint Maarten",
-        "headline": "An island where two cultures meet, and every experience feels effortlessly Caribbean.",
+        "headline": "Two sides, one extraordinary table.",
         "intro": (
-            "French charm, Dutch energy, elegant beachfront venues and private villas create an "
-            "inspiring setting for incentive programs, executive retreats and unforgettable gala "
-            "dinners. From private sailing and island-hopping to culinary discoveries, team-building "
-            "adventures and vibrant cultural encounters, Saint Martin combines sophistication, "
-            "diversity and genuine Caribbean warmth."
+            "Start with a market morning in Marigot, linger over lunch in Grand Case, then watch the light fade from a beach on the Dutch side. The island's French, Dutch and Caribbean influences give groups plenty to discover in a single stay."
         ),
         "access": "International Direct Flights & Inter-Island Connection",
-        "suited_to": "Incentive Trips, Corporate Retreats, Leisure Groups",
+        "suited_to": "Meetings & Incentives, Weddings & Celebrations",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "One island is shared by France and the Kingdom of the Netherlands.",
+        "plan": [
+            ("Meetings & incentives", "Pair a resort meeting with a French-side culinary afternoon or a private sailing day."),
+            ("Weddings & celebrations", "Bring everyone together for a Grand Case welcome dinner, then stage a beachfront ceremony and reception."),
+        ],
+        "planning_note": "Keep guests on one side for back-to-back events and allow extra time for cross-island transfers.",
         "map": {"x": 455, "y": 190, "label": "left", "land": [(0, 0, 9, 6.5, -10)]},
         "panels": {
             "the-island": [
                 "Two nations, one island: French elegance on one side, Dutch energy on the other, and a shared spirit of hospitality throughout.",
-                "Saint Martin is where most programs begin: private terminal welcomes, easy access, and venues suited to everything from an intimate retreat to a full-scale conference.",
+                "Saint Martin is where most programmes begin: private terminal welcomes, easy access, and venues suited to everything from an intimate retreat to a full-scale conference.",
             ],
             "gastronomy": [
                 "From beachfront grills to refined French tables, dining here moves easily between casual and elevated.",
@@ -50,7 +54,7 @@ ISLANDS = [
                 {"label": "Culinary", "title": "Rum & Cocktail Terraces", "body": "Sunset terraces pour rum flights and island-inflected cocktails with a view over the lagoon or the Caribbean Sea. A natural close to a day of meetings or an easy start to an evening gala."},
             ],
             "experiences": [
-                {"label": "Adventure", "title": "Catamaran Day Sail", "body": "A full-day sail with snorkeling stops and a sunset return into the lagoon. Crewed charters can host anywhere from a small executive group to a full incentive program."},
+                {"label": "Adventure", "title": "Catamaran Day Sail", "body": "A full-day sail with snorkeling stops and a sunset return into the lagoon. Crewed charters can host anywhere from a small executive group to a full incentive programme."},
                 {"label": "Adventure", "title": "Sunset Sailing & Nightlife", "body": "Evening cruises time their return to catch the sky turning gold over the water, before groups head ashore to Simpson Bay's bars and live-music venues."},
                 {"label": "Leisure", "title": "Orient Bay Beach Day", "body": "A dedicated beach day with water sports and beachfront group dining. Kayaks, paddleboards, and jet skis are all on hand for teams who want an active afternoon."},
                 {"label": "Adventure", "title": "Water Sports Adventure", "body": "Kite surfing, parasailing, and jet-ski tours cluster around the island's calmer bays, an easy way to add an adrenaline element to an otherwise relaxed itinerary."},
@@ -61,17 +65,20 @@ ISLANDS = [
         "slug": "st-barth",
         "name": "St. Barth",
         "full_name": "St. Barth",
-        "headline": "An island where understated elegance, exclusivity and Caribbean beauty come naturally.",
+        "headline": "Harbourside energy, hillside privacy.",
         "intro": (
-            "Iconic hotels, private villas and exceptional beachfront venues create an inspiring "
-            "setting for executive retreats, luxury incentives and intimate celebrations. From private "
-            "yacht journeys and refined dining to exclusive island experiences and sunset events, St "
-            "Barth brings sophistication, impeccable service and unforgettable Caribbean moments to "
-            "every program."
+            "Red roofs gather around Gustavia's harbour, while hillside villas and quiet coves make it easy to slip away. St. Barth suits groups that want impeccable hospitality, a little glamour and room to make the destination their own."
         ),
         "access": "International Direct Flight & Inter-Island Connection (flight & boat via SXM)",
-        "suited_to": "Executive Retreats, Luxury Incentive Trips, Social Events",
+        "suited_to": "Executive Retreats, Weddings & Celebrations",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "Gustavia takes its name from Sweden's King Gustav III, a reminder of the island's Swedish period.",
+        "plan": [
+            ("Executive retreats", "Take over a villa for strategy sessions, a chef's dinner and an evening of stargazing."),
+            ("Weddings & celebrations", "Build a weekend around a harbour welcome, a villa reception and a farewell beach lunch."),
+        ],
+        "planning_note": "Match the villa, venue and arrival windows early, especially when guests are connecting via Saint Martin.",
         "map": {"x": 525, "y": 222, "label": "right", "land": [(0, 0, 6.5, 3.2, -15)]},
         "panels": {
             "the-island": [
@@ -83,15 +90,15 @@ ISLANDS = [
                 "Expect refined tasting menus, quiet beach clubs, and dinners that feel personally curated for your group.",
             ],
             "experiences": [
-                "Charter a yacht for the day, discover secluded coves, or close the evening with a sunset gathering above the harbor.",
+                "Charter a yacht for the day, discover secluded coves, or close the evening with a sunset gathering above the harbour.",
                 "Every experience here is scaled for intimacy: St Barth is where smaller groups feel exceptionally looked after.",
             ],
         },
         "cards": {
             "the-island": [
-                {"label": "Culture", "title": "Gustavia Harbor", "body": "The island's chic capital, with designer boutiques, cafes, and superyachts at anchor. Red-roofed buildings and a duty-free waterfront give the harbor an unmistakably French Riviera feel."},
+                {"label": "Culture", "title": "Gustavia Harbour", "body": "The island's chic capital, with designer boutiques, cafes, and superyachts at anchor. Red-roofed buildings and a duty-free waterfront give the harbour an unmistakably French Riviera feel."},
                 {"label": "Leisure", "title": "Private Villas", "body": "Some of the Caribbean's most exclusive rental estates, built for total privacy. Infinity pools and hilltop views make villas here a venue in their own right, not just accommodation."},
-                {"label": "Nature", "title": "Shell Beach", "body": "A quiet cove just steps from town, ideal for an easy afternoon break. Shallow, calm water and a beachfront bar make it a favorite for a low-key group gathering."},
+                {"label": "Nature", "title": "Shell Beach", "body": "A quiet cove just steps from town, ideal for an easy afternoon break. Shallow, calm water and a beachfront bar make it a favourite for a low-key group gathering."},
                 {"label": "Leisure", "title": "St. Jean Bay", "body": "The island's most photographed stretch of sand, framed by boutique hotels and the small-plane runway that skims just above the beach."},
             ],
             "gastronomy": [
@@ -101,10 +108,10 @@ ISLANDS = [
                 {"label": "Culinary", "title": "Wine Cellar Tastings", "body": "Several of the island's top restaurants keep serious wine cellars, and private tastings can be arranged for groups who want a quieter, seated evening."},
             ],
             "experiences": [
-                {"label": "Adventure", "title": "Yacht Charters", "body": "Full or half-day charters exploring the island's coves and neighboring cays. Crewed sailing or motor yachts scale easily from an executive pair to a full incentive group."},
-                {"label": "Leisure", "title": "Sunset Cocktails", "body": "Harborside gatherings timed to the island's famous sunsets, with Gustavia's hillside bars offering some of the best vantage points in the Caribbean."},
+                {"label": "Adventure", "title": "Yacht Charters", "body": "Full or half-day charters exploring the island's coves and neighbouring cays. Crewed sailing or motor yachts scale easily from an executive pair to a full incentive group."},
+                {"label": "Leisure", "title": "Sunset Cocktails", "body": "Harbourside gatherings timed to the island's famous sunsets, with Gustavia's hillside bars offering some of the best vantage points in the Caribbean."},
                 {"label": "Culture", "title": "Boutique Shopping Tour", "body": "A guided walk through Gustavia's designer storefronts, pairing retail therapy with the island's laid-back luxury atmosphere."},
-                {"label": "Wellness", "title": "Spa & Wellness Retreats", "body": "Hilltop spas and hotel wellness centers offer private group sessions, a quiet counterpoint to a program built around sailing and sun."},
+                {"label": "Wellness", "title": "Spa & Wellness Retreats", "body": "Hilltop spas and hotel wellness centres offer private group sessions, a quiet counterpoint to a programme built around sailing and sun."},
             ],
         },
     },
@@ -112,17 +119,20 @@ ISLANDS = [
         "slug": "anguilla",
         "name": "Anguilla",
         "full_name": "Anguilla",
-        "headline": "An island where barefoot elegance, pristine beauty and genuine Caribbean warmth come together.",
+        "headline": "White sand and a slower rhythm.",
         "intro": (
-            "Exceptional beachfront resorts, private villas and secluded venues create an inspiring "
-            "setting for executive retreats, incentive programs and elegant celebrations. From private "
-            "sailing and island-hopping to culinary experiences, wellness activities and barefoot gala "
-            "dinners, Anguilla offers effortless sophistication, warm hospitality and unforgettable "
-            "moments for every program."
+            "Long, pale beaches and low-key hospitality make Anguilla feel instantly familiar. Spend an afternoon on Shoal Bay, take a boat out to a sandy cay or end the day with live music on Rendezvous Bay."
         ),
         "access": "International Direct Flight & Inter-Island Connection (flight & boat via SXM)",
-        "suited_to": "Executive Retreats, Wellness Retreats, Luxury Incentive Trips",
+        "suited_to": "Retreats & Incentives, Weddings & Celebrations",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "The Dune Preserve on Rendezvous Bay is the beachside music venue founded by Anguillian musician Bankie Banx.",
+        "plan": [
+            ("Retreats & incentives", "Build in a quiet beachfront working session and reward the group with a private sail or a barefoot lunch."),
+            ("Weddings & celebrations", "Plan a beach ceremony followed by a villa dinner featuring Anguillian musicians."),
+        ],
+        "planning_note": "Coordinate ferry or flight arrivals with hotel transfers and time on the water.",
         "map": {"x": 430, "y": 128, "label": "left", "land": [(0, 0, 15, 3.6, -22)]},
         "panels": {
             "the-island": [
@@ -135,13 +145,13 @@ ISLANDS = [
             ],
             "experiences": [
                 "Morning wellness sessions on the beach, afternoon sailing between coves, and gala dinners under open sky.",
-                "Anguilla is built for programs that want to slow down without losing sophistication.",
+                "Anguilla is built for programmes that want to slow down without losing sophistication.",
             ],
         },
         "cards": {
             "the-island": [
                 {"label": "Nature", "title": "Shoal Bay", "body": "Consistently ranked among the world's best beaches, with powder-white sand and calm water. A handful of low-key beach bars keep the setting relaxed rather than crowded."},
-                {"label": "Leisure", "title": "Villa Estates", "body": "Sprawling private villas designed for groups who want space and privacy, many with private pools, chef's kitchens, and staff who can run an entire program on-site."},
+                {"label": "Leisure", "title": "Villa Estates", "body": "Sprawling private villas designed for groups who want space and privacy, many with private pools, chef's kitchens, and staff who can run an entire programme on-site."},
                 {"label": "Nature", "title": "Meads Bay", "body": "A postcard stretch of coastline lined with boutique resorts, its calm, shallow water making it a natural setting for a beachfront welcome reception."},
                 {"label": "Culture", "title": "Island Harbour", "body": "A working fishing village on the island's quieter east end, where traditional wooden boats and local fish shacks offer a more authentic side of Anguilla."},
             ],
@@ -163,22 +173,25 @@ ISLANDS = [
         "slug": "british-virgin-islands",
         "name": "British Virgin Islands",
         "full_name": "British Virgin Islands",
-        "headline": "An archipelago where private-island luxury, adventure and the freedom of the sea come together.",
+        "headline": "A different island at every anchorage.",
         "intro": (
-            "Exclusive resorts, secluded villas and spectacular waterfront venues create an inspiring "
-            "setting for incentive programs, executive retreats and elegant celebrations. From private "
-            "yacht journeys and island-hopping to sailing regattas, beachfront dining and team "
-            "adventures, the British Virgin Islands bring exclusivity, connection and unforgettable "
-            "Caribbean experiences to every program."
+            "From the bays of Tortola to the granite shores of Virgin Gorda, the British Virgin Islands are best discovered with time on the water. Land and sea can be woven into a single programme, with each stop feeling like its own occasion."
         ),
         "access": "International Direct Flight & Inter-Island Connection",
-        "suited_to": "Incentive Trips, Executive Retreats, Social Events",
+        "suited_to": "Incentives & Retreats, Weddings & Celebrations",
         "gateway": {"label": "From USA", "value": "Direct 3h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "The Baths on Virgin Gorda are formed by giant granite boulders that shelter pools and narrow passages.",
+        "plan": [
+            ("Incentives & retreats", "Build a private sailing day around snorkel stops, an island lunch or a light team challenge."),
+            ("Weddings & celebrations", "Host a resort ceremony and make a private catamaran outing part of the wedding weekend."),
+        ],
+        "planning_note": "Plan the programme around boat capacities, sea conditions and the timing of inter-island transfers.",
         "map": {"x": 245, "y": 160, "label": "left", "land": [(-18, 3, 6, 2.8, -8), (-5, 0, 7, 3, -5), (7, -2, 4, 2.2, 5), (17, -3, 4.5, 2.4, 12)]},
         "panels": {
             "the-island": [
                 "An archipelago rather than a single island: the BVI is built for groups who want to move between anchorages.",
-                "Private islands, protected harbors, and a sailing culture that runs generations deep.",
+                "Private islands, protected harbours, and a sailing culture that runs generations deep.",
             ],
             "gastronomy": [
                 "Beachfront bars and waterfront restaurants set the tone: relaxed, social, and built around the water.",
@@ -186,18 +199,18 @@ ISLANDS = [
             ],
             "experiences": [
                 "Charter a fleet for a private regatta, hop between islands by day, and gather for beachfront dinners by night.",
-                "Few destinations in the Caribbean reward a sailing-based program as naturally as the BVI.",
+                "Few destinations in the Caribbean reward a sailing-based programme as naturally as the BVI.",
             ],
         },
         "cards": {
             "the-island": [
-                {"label": "Culture", "title": "Tortola", "body": "The main island and gateway, with deep harbors and easy access to the wider archipelago. Road Town serves as the natural hub for a multi-island program."},
+                {"label": "Culture", "title": "Tortola", "body": "The main island and gateway, with deep harbours and easy access to the wider archipelago. Road Town serves as the natural hub for a multi-island programme."},
                 {"label": "Nature", "title": "Virgin Gorda", "body": "Home to The Baths, a dramatic maze of granite boulders and hidden pools reached by short hikes and swims, one of the most photographed spots in the Caribbean."},
-                {"label": "Leisure", "title": "Private Islands", "body": "Exclusive-use islands available for full-buyout group programs, offering complete privacy for a welcome event, gala dinner, or multi-day retreat."},
+                {"label": "Leisure", "title": "Private Islands", "body": "Exclusive-use islands available for full-buyout group programmes, offering complete privacy for a welcome event, gala dinner, or multi-day retreat."},
                 {"label": "Nature", "title": "Anegada", "body": "A low-lying coral atoll ringed by one of the world's largest barrier reefs, reachable by boat for a day of snorkeling and a famous lobster lunch."},
             ],
             "gastronomy": [
-                {"label": "Culinary", "title": "Dockside Dining", "body": "Waterfront restaurants where the catch of the day arrives by boat, keeping menus fresh and service tied to the rhythm of the harbor."},
+                {"label": "Culinary", "title": "Dockside Dining", "body": "Waterfront restaurants where the catch of the day arrives by boat, keeping menus fresh and service tied to the rhythm of the harbour."},
                 {"label": "Culinary", "title": "Beach Bars", "body": "Laid-back spots built around rum, reggae, and ocean views. The BVI's famous 'Painkiller' cocktail originated in one of these beachfront bars."},
                 {"label": "Culinary", "title": "Sunset Cruise Dinners", "body": "Dinner served underway as the boat cruises the coastline, combining a moving venue with uninterrupted water views through the meal."},
                 {"label": "Culinary", "title": "Anegada Lobster Lunch", "body": "A signature grilled-lobster meal at a beach shack on Anegada, best paired with a full day on the reef beforehand."},
@@ -214,22 +227,25 @@ ISLANDS = [
         "slug": "dominica",
         "name": "Dominica",
         "full_name": "Dominica",
-        "headline": "An island where untamed nature, adventure and authentic Caribbean spirit come alive.",
+        "headline": "Rainforest, rivers and room to breathe.",
         "intro": (
-            "Rainforest retreats, dramatic landscapes and secluded natural settings create an "
-            "inspiring backdrop for incentive programs, executive escapes and meaningful team "
-            "experiences. From waterfall hikes and river adventures to wellness rituals, cultural "
-            "encounters and immersive outdoor dining, Dominica brings connection, discovery and "
-            "unforgettable energy to every program."
+            "Dominica's mountain roads lead to waterfalls, thermal pools and deep green rainforest. Along the coast, the land drops to volcanic shores and clear marine reserves. It's a natural fit for small groups that want their days to revolve around being outdoors."
         ),
         "access": "International Direct Flight & Inter-Island Connection",
-        "suited_to": "Incentive Trips, Corporate Retreats, Team-Building",
+        "suited_to": "Wellness Retreats, Incentives & Private Groups",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "UNESCO-listed Morne Trois Pitons National Park contains five live volcanoes and the famous Boiling Lake.",
+        "plan": [
+            ("Wellness retreats", "Plan slow mornings, forest walks with a local guide and a soak in warm mineral pools."),
+            ("Incentives & private groups", "Set out for a waterfall outing, then gather for a lunch built around local produce."),
+        ],
+        "planning_note": "Offer a choice of activity levels and allow time for winding mountain roads.",
         "map": {"x": 620, "y": 345, "label": "right", "land": [(0, 0, 6, 12, 8)]},
         "panels": {
             "the-island": [
                 "The Caribbean's wildest island: rainforest canopy, volcanic peaks, and rivers that outnumber the calendar days.",
-                "Dominica is for groups who want their program shaped by nature rather than a beach chair.",
+                "Dominica is for groups who want their programme shaped by nature rather than a beach chair.",
             ],
             "gastronomy": [
                 "Farm-to-table takes on new meaning here: much of what you eat was grown or caught within sight of the table.",
@@ -237,7 +253,7 @@ ISLANDS = [
             ],
             "experiences": [
                 "Hike to hidden waterfalls, navigate rivers by kayak, or gather teams for conservation-minded challenges.",
-                "This is the island for programs built around discovery, energy, and genuine connection to place.",
+                "This is the island for programmes built around discovery, energy, and genuine connection to place.",
             ],
         },
         "cards": {
@@ -257,7 +273,7 @@ ISLANDS = [
                 {"label": "Adventure", "title": "River Tubing", "body": "A guided float down one of the island's many freshwater rivers, easily scaled for groups of any size and fitness level."},
                 {"label": "Adventure", "title": "Waterfall Hike", "body": "A team trek to a hidden falls, with a swim at the end, one of the most reliably crowd-pleasing half-day excursions on the island."},
                 {"label": "Culture", "title": "Conservation Challenge", "body": "A team-building activity centered on local reforestation efforts, pairing hands-on planting with a briefing from island conservation guides."},
-                {"label": "Wellness", "title": "Hot Sulphur Springs", "body": "Natural volcanic pools warmed from below the earth, a restorative close to a day of hiking and an easy way to slow a program's pace."},
+                {"label": "Wellness", "title": "Hot Sulphur Springs", "body": "Natural volcanic pools warmed from below the earth, a restorative close to a day of hiking and an easy way to slow a programme's pace."},
             ],
         },
     },
@@ -265,37 +281,40 @@ ISLANDS = [
         "slug": "grenada",
         "name": "Grenada",
         "full_name": "Grenada",
-        "headline": "An island where lush landscapes, rich flavours and authentic Caribbean warmth come together.",
+        "headline": "Follow the scent of spice and cacao.",
         "intro": (
-            "Elegant beachfront resorts, historic estates and tropical gardens create an inspiring "
-            "setting for incentive programs, executive retreats and memorable celebrations. From "
-            "sailing and waterfall adventures to spice discoveries, culinary experiences and beachfront "
-            "gala dinners, Grenada brings natural beauty, cultural richness and genuine island "
-            "character to every program."
+            "Grand Anse is all soft sand and wide-open sea. Inland, nutmeg trees, cacao estates and waterfalls tell a different story. Grenada makes it easy to build an intimate programme that brings chefs, growers and local makers to the table."
         ),
         "access": "International Direct Flight & Inter-Island Connection",
-        "suited_to": "Incentive Trips, Corporate Retreats, Team-Building",
+        "suited_to": "Incentives & Retreats, Weddings & Celebrations",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "Grenada's national flag features a nutmeg, a nod to the island's spice-growing heritage.",
+        "plan": [
+            ("Incentives & retreats", "Visit a cacao estate for a tasting, then return to the coast for a private dinner inspired by island spices."),
+            ("Weddings & celebrations", "Pair a garden ceremony or beachfront reception with a local chocolate gift for each guest."),
+        ],
+        "planning_note": "Allow extra travel time when pairing a coastal venue with inland farms or waterfalls.",
         "map": {"x": 590, "y": 490, "label": "right", "land": [(0, 0, 5.5, 9, 20)]},
         "panels": {
             "the-island": [
                 "Known as the Spice Isle, Grenada layers lush landscape with genuine cultural depth.",
-                "Historic estates and tropical gardens give programs here a sense of place few islands can match.",
+                "Historic estates and tropical gardens give programmes here a sense of place few islands can match.",
             ],
             "gastronomy": [
                 "Nutmeg, cocoa, and spice run through everything, from market stalls to fine dining tables.",
-                "A culinary program here doubles as a cultural one; the flavors carry the island's story.",
+                "A culinary programme here doubles as a cultural one; the flavours carry the island's story.",
             ],
             "experiences": [
                 "Sail the coastline, hike to hidden waterfalls, or gather for a beachfront gala beneath the palms.",
-                "Grenada suits groups who want their program to feel rooted in something real.",
+                "Grenada suits groups who want their programme to feel rooted in something real.",
             ],
         },
         "cards": {
             "the-island": [
-                {"label": "Nature", "title": "Grand Anse Beach", "body": "Two miles of soft white sand, framed by resorts and reef, regularly ranked among the finest beaches in the Caribbean and an easy anchor for a full-day program."},
+                {"label": "Nature", "title": "Grand Anse Beach", "body": "Two miles of soft white sand, framed by resorts and reef, regularly ranked among the finest beaches in the Caribbean and an easy anchor for a full-day programme."},
                 {"label": "Culture", "title": "Historic Estates", "body": "Restored plantation houses set among tropical gardens, many still operating as working spice or cocoa farms open for private group tours and dinners."},
-                {"label": "Culture", "title": "St. George's", "body": "A colorful harbor town of colonial architecture and hillside views, its horseshoe-shaped Carenage harbor one of the most photogenic in the region."},
+                {"label": "Culture", "title": "St. George's", "body": "A colourful harbour town of colonial architecture and hillside views, its horseshoe-shaped Carenage harbour one of the most photogenic in the region."},
                 {"label": "Nature", "title": "Grand Etang Rainforest", "body": "A volcanic crater lake at the island's green heart, ringed by rainforest trails and lookout points over both coasts."},
             ],
             "gastronomy": [
@@ -316,22 +335,25 @@ ISLANDS = [
         "slug": "barbados",
         "name": "Barbados",
         "full_name": "Barbados",
-        "headline": "An island where timeless elegance, vibrant culture and genuine Caribbean warmth come together.",
+        "headline": "West-coast ease, Atlantic drama.",
         "intro": (
-            "Luxury beachfront resorts, historic estates and exceptional venues create an inspiring "
-            "setting for incentive programs, executive retreats and memorable celebrations. From "
-            "private sailing and island adventures to immersive culinary experiences, cultural "
-            "discoveries and elegant gala dinners, Barbados brings sophistication, energy and "
-            "authentic island character to every program."
+            "Barbados moves from gentle west-coast water to Bathsheba's dramatic Atlantic surf. In between are rum houses, historic Bridgetown and a food culture that can take a group from an elegant private dinner to a lively fish fry."
         ),
         "access": "International Direct Flight & Inter-Island Connection",
-        "suited_to": "Incentive Trips, Corporate Retreats, Team-Building",
+        "suited_to": "Meetings & Incentives, Weddings & Social Events",
         "gateway": {"label": "From USA", "value": "Direct 4h"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "Mount Gay's oldest surviving property deed is dated 1703.",
+        "plan": [
+            ("Meetings & incentives", "Pair a resort meeting with a guided rum tasting or a chef-led Bajan dinner."),
+            ("Weddings & social events", "Build a weekend around a west-coast ceremony, a catamaran outing and a relaxed farewell brunch."),
+        ],
+        "planning_note": "Choose the event base by the rhythm of the programme and plan a dedicated east-coast outing.",
         "map": {"x": 770, "y": 445, "label": "right", "land": [(0, 0, 6.5, 9, -15)]},
         "panels": {
             "the-island": [
                 "Polished infrastructure meets genuine island culture: Barbados is built to handle scale without losing character.",
-                "It's the island of choice when a program needs both sophistication and capacity.",
+                "It's the island of choice when a programme needs both sophistication and capacity.",
             ],
             "gastronomy": [
                 "Rum runs through everything here, poured with the same pride in a roadside shack as a candlelit dining room.",
@@ -339,13 +361,13 @@ ISLANDS = [
             ],
             "experiences": [
                 "Sail the calm turquoise of the west coast, wander centuries-old plantation estates, or gather for a gala with your toes nearly in the sand.",
-                "Barbados has the scale and polish for your most ambitious program, without ever losing that personal, looked-after feeling.",
+                "Barbados has the scale and polish for your most ambitious programme, without ever losing that personal, looked-after feeling.",
             ],
         },
         "cards": {
             "the-island": [
                 {"label": "Leisure", "title": "Platinum Coast", "body": "The island's premier stretch of luxury resorts and calm west-coast water, home to some of the Caribbean's most established five-star properties."},
-                {"label": "Culture", "title": "Bridgetown", "body": "A UNESCO-listed capital blending colonial history with modern energy, its historic Garrison district and harbor front well suited to a walking tour."},
+                {"label": "Culture", "title": "Bridgetown", "body": "A UNESCO-listed capital blending colonial history with modern energy, its historic Garrison district and harbour front well suited to a walking tour."},
                 {"label": "Culture", "title": "Plantation Estates", "body": "Historic great houses set among sugar cane fields and gardens, several restored and open for private group tours and estate dinners."},
                 {"label": "Nature", "title": "East Coast & Bathsheba", "body": "A dramatically different Barbados on the Atlantic side, with rugged cliffs, surf breaks, and a wilder coastline than the calm west."},
             ],
@@ -353,17 +375,130 @@ ISLANDS = [
                 {"label": "Culinary", "title": "Oistins Fish Fry", "body": "A lively, casual seafood market that turns into a nightly street party, with grilled mahi-mahi, flying fish, and live music drawing locals and visitors alike."},
                 {"label": "Culinary", "title": "Rum Heritage Tour", "body": "A tasting tour through the birthplace of Caribbean rum, visiting the island's historic distilleries where the spirit was first commercially produced."},
                 {"label": "Culinary", "title": "Fine Dining Rooms", "body": "White-tablecloth restaurants pairing local ingredients with global technique, many set directly on the Platinum Coast waterfront."},
-                {"label": "Culinary", "title": "Flying Fish & Cou-Cou", "body": "Barbados's national dish, served everywhere from roadside stalls to formal dining rooms, a signature tasting stop for any culinary-themed program."},
+                {"label": "Culinary", "title": "Flying Fish & Cou-Cou", "body": "Barbados's national dish, served everywhere from roadside stalls to formal dining rooms, a signature tasting stop for any culinary-themed programme."},
             ],
             "experiences": [
                 {"label": "Adventure", "title": "Catamaran & Turtles", "body": "A sail along the west coast with a stop to swim alongside sea turtles in clear, calm water, one of the island's most requested group excursions."},
                 {"label": "Culture", "title": "Plantation Tour", "body": "A guided visit through one of the island's working sugar estates, tracing the crop's history from field to distillery."},
                 {"label": "Culture", "title": "Beachfront Gala", "body": "A polished evening event on one of the island's signature beaches, scaled easily from an intimate dinner to a large-group conference close."},
-                {"label": "Adventure", "title": "Surf Lessons at Bathsheba", "body": "Group surf lessons on the island's Atlantic coast, a high-energy team activity for programs that want to move beyond the calm west-coast water."},
+                {"label": "Adventure", "title": "Surf Lessons at Bathsheba", "body": "Group surf lessons on the island's Atlantic coast, a high-energy team activity for programmes that want to move beyond the calm west-coast water."},
+            ],
+        },
+    },
+    {
+        "slug": "guadeloupe",
+        "name": "Guadeloupe",
+        "full_name": "Guadeloupe",
+        "headline": "From mangrove channels to mountain trails.",
+        "intro": (
+            "Grande-Terre's beaches and Basse-Terre's rainforest are close enough to combine but feel worlds apart. Add market mornings, Creole cooking and the mangroves of the Grand Cul-de-Sac Marin for a programme with a different pace each day."
+        ),
+        "access": "International Direct Flights & Inter-Island Connection",
+        "suited_to": "Meetings & Incentives, Retreats & Celebrations",
+        "gateway": {"label": "From Europe", "value": "Direct from Paris"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "Basse-Terre and Grande-Terre form Guadeloupe's familiar butterfly shape, with the Rivière Salée between them.",
+        "plan": [
+            ("Meetings & incentives", "Take your team onto the water for our speedboat treasure hunt, then bring everyone together for a Creole dinner."),
+            ("Retreats & celebrations", "Plan a rainforest morning followed by a long lunch or a private dinner with a local chef."),
+        ],
+        "planning_note": "Build the schedule around tides and sea conditions for boat activities, especially if combining land and water.",
+        "map": {"x": 622, "y": 275, "label": "right", "land": [(-6, 0, 6, 8, 10), (5, 1, 7, 5, -20)]},
+        "panels": {
+            "the-island": [
+                "Two islands joined at the waist: Grande-Terre's limestone plains and white beaches on one wing, Basse-Terre's volcanic peaks and rainforest on the other.",
+                "Guadeloupe gives a programme range without long transfers, from a beach morning to a waterfall walk in the same day.",
+            ],
+            "gastronomy": [
+                "Creole cooking is the island's heartbeat: colombo, accras and fresh fish, served in beach shacks and family kitchens alike.",
+                "Market mornings, rhum agricole and a private dinner with a local chef turn every meal into part of the story.",
+            ],
+            "experiences": [
+                "Speedboats across the lagoon, kayaks through the mangroves and trails into the national park keep each day moving.",
+                "Guadeloupe suits groups who want a different pace every day, and a Creole table to come back to every night.",
+            ],
+        },
+        "cards": {
+            "the-island": [
+                {"label": "Nature", "title": "Basse-Terre Rainforest", "body": "The western wing is a national park of rainforest, rivers and waterfalls, crowned by La Soufrière volcano. Guided walks range from short forest loops to a full summit hike."},
+                {"label": "Leisure", "title": "Grande-Terre Beaches", "body": "Sainte-Anne and Saint-François line the eastern wing with calm, reef-sheltered water and long white beaches, an easy base for a group stay."},
+                {"label": "Nature", "title": "Pointe des Châteaux", "body": "A limestone headland at the island's eastern tip, where the Atlantic meets the Caribbean Sea. A walk to the cross at the top rewards the group with sweeping views."},
+                {"label": "Culture", "title": "Deshaies", "body": "A colourful fishing village on Basse-Terre's north-west coast, with a waterfront of small restaurants and a botanical garden in the hills above the bay."},
+            ],
+            "gastronomy": [
+                {"label": "Culinary", "title": "Market Mornings", "body": "Spice stalls, tropical fruit and island vanilla at the covered markets of Pointe-à-Pitre, best visited early with a local guide."},
+                {"label": "Culinary", "title": "Creole Cooking", "body": "A hands-on session with a local cook: colombo curry, accras and a court-bouillon of the day's catch, eaten together at the end."},
+                {"label": "Culinary", "title": "Rhum Agricole", "body": "Guadeloupe distils its rum from fresh sugar-cane juice. A guided distillery visit pairs the story of the cane with a tasting of aged and white rhums."},
+                {"label": "Culinary", "title": "Private Chef Dinner", "body": "A dinner built around local produce and fish, hosted by a Guadeloupean chef in a villa or a beachfront setting."},
+            ],
+            "experiences": [
+                {"label": "Adventure", "title": "Speedboat Treasure Hunt", "body": "Our signature team outing: captains, riddles and a trail of clues along the coast, with one final find to bring the teams back together."},
+                {"label": "Nature", "title": "Grand Cul-de-Sac Marin", "body": "A protected lagoon of mangrove channels, sandbanks and islets, explored by boat or kayak with a naturalist guide."},
+                {"label": "Adventure", "title": "Cousteau Reserve", "body": "Snorkelling and diving around the Pigeon Islands off Basse-Terre's west coast, a marine reserve known for its coral and clear water."},
+                {"label": "Nature", "title": "Waterfall Walk", "body": "A guided rainforest trail to the Carbet Falls, among the highest in the Lesser Antilles, at a pace set by the group."},
+            ],
+        },
+    },
+    {
+        "slug": "martinique",
+        "name": "Martinique",
+        "full_name": "Martinique",
+        "headline": "Creole tables and volcanic horizons.",
+        "intro": (
+            "Northern Martinique brings forested slopes, black-sand shores and the silhouette of Mount Pelée. Head south and fishing villages open onto sheltered bays. Between them, distilleries, markets and Creole kitchens give the island its own flavour."
+        ),
+        "access": "International Direct Flights & Inter-Island Connection",
+        "suited_to": "Incentives & Retreats, Weddings & Celebrations",
+        "gateway": {"label": "From Europe", "value": "Direct from Paris"},
+        # Catalogue ("The Caribbean Edit"): island detail, what we can plan here, planning note.
+        "detail": "The volcanoes and forests of Mount Pelée and the northern pitons joined UNESCO's World Heritage List in 2023.",
+        "plan": [
+            ("Incentives & retreats", "Plan a rhum agricole tasting, a Creole cooking session or a guided walk in the volcanic north."),
+            ("Weddings & celebrations", "Host an estate dinner or build a beachside wedding weekend around the island's south coast."),
+        ],
+        "planning_note": "Pick a base around the anchor event and group northern and southern outings on separate days.",
+        "map": {"x": 648, "y": 402, "label": "right", "land": [(0, 0, 6, 11, -25)]},
+        "panels": {
+            "the-island": [
+                "Two islands in one: a green, volcanic north under Mount Pelée and a sunlit south of sheltered bays and fishing villages.",
+                "Martinique gives a programme both drama and ease, with historic estates and Creole culture running through it all.",
+            ],
+            "gastronomy": [
+                "Rhum agricole, Creole kitchens and lively markets give Martinique a flavour all its own.",
+                "An estate dinner among the cane fields can be as memorable as anything else on the programme.",
+            ],
+            "experiences": [
+                "Walk the volcanic north, sail the southern bays or stand in the shallows of the white sandbanks offshore.",
+                "Martinique suits groups who want culture and landscape in equal measure.",
+            ],
+        },
+        "cards": {
+            "the-island": [
+                {"label": "Nature", "title": "Mount Pelée", "body": "The volcano that shapes the north, its forested slopes and pitons now a UNESCO World Heritage site. Guided walks lead to lookouts over both coasts."},
+                {"label": "Culture", "title": "Saint-Pierre", "body": "The island's former capital, destroyed by Mount Pelée's eruption in 1902. Its ruins and small museum tell one of the Caribbean's most striking stories."},
+                {"label": "Leisure", "title": "Les Salines", "body": "A long crescent of pale sand and palms on the southern tip, one of the island's best-loved beaches and an easy setting for a beach day."},
+                {"label": "Culture", "title": "Fort-de-France", "body": "The capital's waterfront, covered market and colonial architecture make a lively half-day walk with a local guide."},
+            ],
+            "gastronomy": [
+                {"label": "Culinary", "title": "Rhum Agricole Tasting", "body": "Martinique's rum is made from fresh cane juice and carries its own AOC. A distillery tasting walks the group from the cane field to the aged rhums."},
+                {"label": "Culinary", "title": "Creole Cooking", "body": "Accras, blaff and colombo prepared with a local cook, who shares the island's spices and the stories behind each dish."},
+                {"label": "Culinary", "title": "Estate Dinner", "body": "A private dinner on the grounds of a historic habitation, with long tables set among gardens and old stone buildings."},
+                {"label": "Culinary", "title": "Grand Marché", "body": "Fort-de-France's covered market, full of spices, flowers and tropical fruit, best visited in the morning before a cooking session."},
+            ],
+            "experiences": [
+                {"label": "Adventure", "title": "Volcanic North Walk", "body": "A guided walk through rainforest and river gorges in the north, with a choice of routes to suit the group's pace."},
+                {"label": "Leisure", "title": "Les Fonds Blancs", "body": "Shallow white sandbanks off the east coast where guests can stand waist-deep in turquoise water, reached by boat for a relaxed afternoon."},
+                {"label": "Adventure", "title": "Southern Bay Sail", "body": "A catamaran day along the south coast, past Diamond Rock and into sheltered bays for swimming and lunch on board."},
+                {"label": "Culture", "title": "Habitation Visit", "body": "A guided visit to a historic sugar estate, combining gardens, architecture and the island's rum heritage."},
             ],
         },
     },
 ]
+
+# Catalogue order (destination index, "Nine places to begin").
+ORDER = ["saint-martin", "st-barth", "anguilla", "dominica", "british-virgin-islands",
+         "barbados", "grenada", "guadeloupe", "martinique"]
+ISLANDS.sort(key=lambda isle: ORDER.index(isle["slug"]))
 
 ISLAND_BY_SLUG = {isle["slug"]: isle for isle in ISLANDS}
 
@@ -388,37 +523,31 @@ CONNECTIONS = {
     "barbados": [("Flight", "~2.5–3 hrs", "via San Juan / Antigua")],
     "dominica": [("Flight", "~2–2.5 hrs", "via Antigua / San Juan")],
     "grenada": [("Flight", "~2.5–3 hrs", "via San Juan / Antigua")],
+    "guadeloupe": [("Flight", "~1 hr", "from Saint Martin, scheduled"), ("Ferry", "~3.5 hrs", "to Martinique, via Dominica")],
+    "martinique": [("Flight", "~40 min", "from Guadeloupe, scheduled"), ("Ferry", "~3.5 hrs", "from Guadeloupe, via Dominica")],
 }
 
 # ---------------------------------------------------------------------------
-# Access table — GETTING_THERE (10 rows, MODULE 2b)
-# Longer than the 7 destination pages — includes islands served but not featured.
+# Access table — GETTING_THERE (assistant knowledge only; no longer rendered).
 # ---------------------------------------------------------------------------
 GETTING_THERE = [
     ("Saint Martin / Sint Maarten", "Direct flight", "saint-martin"),
     ("Anguilla", "Fly or boat via SXM", "anguilla"),
     ("St Barths", "Fly or boat via SXM", "st-barth"),
-    ("Saba", "Fly or boat via SXM", None),
-    ("Guadeloupe", "Direct flight", None),
-    ("Martinique", "Direct flight", None),
+    ("Guadeloupe", "Direct flight", "guadeloupe"),
+    ("Martinique", "Direct flight", "martinique"),
     ("Dominica", "Via regional connection", "dominica"),
     ("Grenada", "Direct flight", "grenada"),
-    ("Saint Lucia", "Direct flight", None),
     ("Barbados", "Direct flight", "barbados"),
 ]
 
 ORIGINS = ["Toronto", "New York", "Miami", "Panama City"]
 
-# Islands served but without a destination page — drawn on the regional map as
-# plain labelled dots so the map matches the 10-row GETTING_THERE table.
+# Islands served but without a destination page, drawn on the regional map as
+# plain labelled dots. Empty: every island The DMC Caribbean serves has a page.
 # "land" on every map entry: stylised landmass ellipses (dx, dy, rx, ry, rotation°)
 # relative to the island's map point — drawn with an organic coastline filter.
-MAP_EXTRA_ISLANDS = [
-    {"name": "Saba", "x": 398, "y": 232, "label": "left", "land": [(0, 0, 3, 3, 0)]},
-    {"name": "Guadeloupe", "x": 622, "y": 275, "label": "right", "land": [(-6, 0, 6, 8, 10), (5, 1, 7, 5, -20)]},
-    {"name": "Martinique", "x": 648, "y": 402, "label": "right", "land": [(0, 0, 6, 11, -25)]},
-    {"name": "Saint Lucia", "x": 660, "y": 452, "label": "left", "land": [(0, 0, 4.5, 8.5, 15)]},
-]
+MAP_EXTRA_ISLANDS = []
 
 # Gateway cities and the island each dashed route runs to (map coords).
 MAP_GATEWAYS = [
@@ -434,12 +563,10 @@ APPROX_TIMES = {
     "Saint Martin / Sint Maarten": {"Toronto": "4h 45m", "New York": "4h 00m", "Miami": "3h 00m", "Panama City": "3h 00m"},
     "Anguilla": {"Toronto": "—", "New York": "4h 15m", "Miami": "3h 00m", "Panama City": "—"},
     "St Barths": {"Toronto": "—", "New York": "—", "Miami": "—", "Panama City": "—"},
-    "Saba": {"Toronto": "—", "New York": "—", "Miami": "—", "Panama City": "—"},
     "Guadeloupe": {"Toronto": "—", "New York": "—", "Miami": "—", "Panama City": "—"},
     "Martinique": {"Toronto": "—", "New York": "—", "Miami": "—", "Panama City": "—"},
     "Dominica": {"Toronto": "—", "New York": "4h 45m", "Miami": "3h 30m", "Panama City": "—"},
     "Grenada": {"Toronto": "5h 20m", "New York": "5h 00m", "Miami": "3h 45m", "Panama City": "—"},
-    "Saint Lucia": {"Toronto": "—", "New York": "—", "Miami": "—", "Panama City": "—"},
     "Barbados": {"Toronto": "5h 15m", "New York": "5h 00m", "Miami": "3h 45m", "Panama City": "3h 30m"},
 }
 

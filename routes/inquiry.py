@@ -1,6 +1,5 @@
 """POST handlers for the three /lets-connect tabs.
 
-All three forms -> Sellsy (services/sellsy.py, background thread, local-file fallback).
 RFP upload -> emailed via Microsoft Graph (services/mailer.py), or saved to instance/rfps/ if unset.
 Callback request -> logged locally (Teams Bookings / WhatsApp are client-side
 links configured via .env; this just captures the "request a callback" path).
@@ -23,7 +22,6 @@ from services.storage import content_type_for, upload_rfp
 from services.store import save_inquiry
 from services.visitors import identify
 from services.whatsapp import send_inquiry_alert
-from services.sellsy import send_to_sellsy
 
 logger = logging.getLogger(__name__)
 
@@ -68,6 +66,7 @@ def brief():
             "phone": form.phone.data,
             "country": form.country.data,
             "request_type": form.request_type.data,
+            "island": form.island.data,
             "group_size": form.group_size.data,
             "preferred_dates": form.preferred_dates.data,
             "budget": form.budget.data,
@@ -124,8 +123,6 @@ def _handle_rfp_upload(form, reference):
     )
     whatsapped = send_inquiry_alert("rfp", rfp_fields, reference)
     save_inquiry("rfp", rfp_fields, reference, sent, whatsapped, request)
-    send_to_sellsy("rfp", reference, rfp_fields, attachment=(filename, mimetype, payload),
-                   company=form.company.data, name=form.name.data, email=form.email.data)
     identify("rfp", reference, rfp_fields)
     if sent or stored:
         return
@@ -157,8 +154,6 @@ def callback():
                                ack_to=form.email.data, ack_name=form.name.data)
         whatsapped = send_inquiry_alert("callback", callback_fields, reference)
         save_inquiry("callback", callback_fields, reference, emailed, whatsapped, request)
-        send_to_sellsy("callback", reference, callback_fields, company=form.company.data,
-                       name=form.name.data, email=form.email.data, phone=form.phone.data)
         identify("callback", reference, callback_fields)
         return render_template("connect.html", **_connect_context(callback_success=True, reference_id=reference))
 

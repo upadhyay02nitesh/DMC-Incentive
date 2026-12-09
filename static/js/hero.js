@@ -197,7 +197,7 @@
 
       // Warm light bloom on the moving front.
       float edge = smoothstep(0.0, 0.5, mask) * (1.0 - smoothstep(0.5, 1.0, mask));
-      col += vec3(0.85, 0.66, 0.38) * edge * 0.22 * bell;
+      col += vec3(0.88, 0.66, 0.74) * edge * 0.22 * bell;
 
       // Subtle filmic grade.
       col = pow(col, vec3(0.96));

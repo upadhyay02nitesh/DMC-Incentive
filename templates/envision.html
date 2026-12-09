@@ -13,10 +13,8 @@
 
 {% set envision_content = content %}
 {% include "partials/itinerary.html" %}
-{% include "partials/estimator.html" %}
 {% endblock %}
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/itinerary.js') }}" defer></script>
-<script src="{{ url_for('static', filename='js/estimator.js') }}" defer></script>
 {% endblock %}

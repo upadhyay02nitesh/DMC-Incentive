@@ -24,7 +24,7 @@
   <div class="admin-shell" data-shell>
     <aside class="admin-sidebar" id="admin-sidebar">
       <a href="{{ url_for('admin.dashboard') }}" class="admin-brand">
-        <span class="admin-brand__mark" aria-hidden="true">Ci</span>
+        <span class="admin-brand__mark" aria-hidden="true">DMC</span>
         <span class="admin-brand__name">{{ brand }}<span class="admin-brand__tag">Command Centre</span></span>
       </a>
 
@@ -56,14 +56,11 @@
         </a>
 
         <div class="admin-nav__label">CRM</div>
-        <a href="{{ url_for('admin.sellsy_pipeline') }}" class="{{ 'is-active' if active_nav == 'sellsy' }}" {{ 'aria-current=page' if active_nav == 'sellsy' }}>
-          <i class="bi bi-kanban"></i> Sellsy
-        </a>
       </nav>
 
       <div class="admin-sidebar__card">
         <strong>The live site</strong>
-        <p>See exactly what your guests see — map, estimator and all.</p>
+        <p>See exactly what your guests see — map, islands and all.</p>
         <a href="{{ url_for('main.index') }}" target="_blank" rel="noopener">Open site <i class="bi bi-arrow-up-right"></i></a>
       </div>
 

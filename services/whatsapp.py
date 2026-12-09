@@ -19,7 +19,7 @@ inside that 24-hour window.
 
 Leave the credentials blank and each alert is appended to
 instance/whatsapp_outbox.jsonl instead — a submission is never lost and the
-visitor never sees an error, matching the mail and Sellsy fallbacks.
+visitor never sees an error, matching the mail fallback.
 """
 
 import json
@@ -108,7 +108,7 @@ def _text_body(kind, fields, reference):
         lines.append("_Attached to the e-mail; the file is in the admin dashboard._")
 
     lines.append("")
-    lines.append("_Caribbean Incentive — website enquiry_")
+    lines.append("_The DMC Caribbean — website enquiry_")
 
     tidy = []                                  # never two blank lines in a row
     for line in lines:

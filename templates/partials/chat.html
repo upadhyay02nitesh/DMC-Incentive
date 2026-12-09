@@ -1,9 +1,9 @@
 {# Site assistant — messenger-style widget with Home / Messages / Help views.
    Markup only; behaviour in static/js/chat.js, answers from POST /chat. #}
 {% set chat_topics = [
-  ('Estimate 60 people, 4 nights, Premium', 'Get an instant planning estimate'),
-  ('Which islands do you cover?', 'Our seven destinations'),
-  ('How do we get there?', 'Flights, ferries and hubs'),
+  ('What signature experiences do you offer?', 'Moments only the islands can give'),
+  ('Which islands do you cover?', 'Our nine destinations'),
+  ('How do we get there?', 'Flights, ferries and connections'),
   ('How can I contact you?', 'Talk to the team'),
 ] %}
 <div class="chat" id="chat" data-endpoint="{{ url_for('chat.chat_message') }}">
@@ -54,10 +54,10 @@
         </form>
 
         <button type="button" class="chat__card chat__feature" data-ask="{{ chat_topics[0][0] }}">
-          <span class="chat__feature-kicker"><span aria-hidden="true">✦</span> Instant planning estimate</span>
+          <span class="chat__feature-kicker"><span aria-hidden="true">✦</span> Signature experiences</span>
           <span class="chat__feature-media">
-            <img src="{{ img('itinerary.day4') }}" alt="" loading="lazy" width="600" height="300">
-            <span class="chat__feature-caption">Tell us your group size and nights, get a per-person budget in seconds.</span>
+            <img src="{{ img('signature.scent-atelier') }}" alt="" loading="lazy" width="600" height="300">
+            <span class="chat__feature-caption">A private perfumery atelier, a speedboat treasure hunt, stargazing in St. Barth.</span>
           </span>
         </button>
 
@@ -109,7 +109,7 @@
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12Z" fill="currentColor"/></svg>
         </button>
       </form>
-      <p class="chat__note">Estimates are indicative and exclude airfare.</p>
+      <p class="chat__note">Every programme is quoted individually by our team.</p>
     </div>
 
     {# ------------------------------------------------------------ HELP #}
@@ -123,7 +123,7 @@
       <div class="chat__helpbody">
         <p class="chat__helplabel">Popular questions</p>
         <div class="chat__card chat__topics">
-          {% for question in ['What services do you offer?', 'Which island suits a group of 100?', 'What does a 4-night incentive cost?', 'Can you handle flights and transfers?', 'What is included in a gala dinner?'] %}
+          {% for question in ['What services do you offer?', 'Which island suits a small retreat?', 'Can you plan a destination wedding?', 'Can you handle flights and transfers?', 'What can we plan in Guadeloupe?'] %}
           <button type="button" data-ask="{{ question }}">
             <span><strong>{{ question }}</strong></span>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>

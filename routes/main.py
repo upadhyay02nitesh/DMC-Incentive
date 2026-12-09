@@ -5,7 +5,6 @@ from flask import Blueprint, current_app, render_template, url_for
 from content import experiences as experiences_content
 from content import islands as islands_content
 from content import itinerary as itinerary_content
-from content import pricing as pricing_content
 from content import services as services_content
 from content import site as site_content
 from content.media import img as media_img
@@ -45,8 +44,7 @@ def build_airlift_data():
 def build_facts():
     counts = {
         "destinations": len(islands_content.ISLANDS),
-        "islands": len(islands_content.GETTING_THERE),
-        "origins": len(islands_content.ORIGINS),
+        "gateways": len({city for isle in islands_content.DIRECT_FLIGHTS for city, _, _ in isle["routes"]}),
         "services": len(services_content.JOURNEY),
     }
     return [
@@ -76,6 +74,8 @@ def index():
         map_extra_islands=islands_content.MAP_EXTRA_ISLANDS,
         map_gateways=islands_content.MAP_GATEWAYS,
         testimonials=site_content.TESTIMONIALS,
+        signature_intro=experiences_content.SIGNATURE_INTRO,
+        signature=experiences_content.SIGNATURE_EXPERIENCES,
         facts=build_facts(),
     )
 
@@ -151,6 +151,8 @@ def journey():
         intro=experiences_content.EXPERIENCES_INTRO,
         closer=experiences_content.EXPERIENCES_CLOSER,
         experiences=experiences_content.EXPERIENCES,
+        signature_intro=experiences_content.SIGNATURE_INTRO,
+        signature=experiences_content.SIGNATURE_EXPERIENCES,
     )
 
 
@@ -179,14 +181,6 @@ def envision():
         itinerary_note=itinerary_content.ITINERARY_NOTE,
         itinerary=itinerary_content.ITINERARY,
         itinerary_json=itinerary_json,
-        islands=islands_content.ISLANDS,
-        tiers=pricing_content.TIERS,
-        addons=pricing_content.ADDONS,
-        estimator_copy=pricing_content.ESTIMATOR_COPY,
-        estimator_disclaimer=pricing_content.ESTIMATOR_DISCLAIMER,
-        estimator_islands=pricing_content.ISLAND_RATES,
-        island_rate_json=json.dumps(pricing_content.ISLAND_RATE),
-        service_fee=pricing_content.SERVICE_FEE,
     )
 
 

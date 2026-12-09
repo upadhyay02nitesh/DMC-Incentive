@@ -29,7 +29,6 @@ from `.env`; that file is not deployed):
 | `OPENROUTER_API_KEY`, `OPENROUTER_MODEL` | The chat assistant (Ask Caraïbes + Project Assistant), via OpenRouter. Never point `OPENROUTER_MODEL` at a `:batch` model id. |
 | `ANTHROPIC_API_KEY` | Optional fallback answers if OpenRouter is unset. |
 | `MAIL_*`, `INQUIRY_RECIPIENT` | See `.env.example`. |
-| `SELLSY_*` | Pipeline, step, source ids. |
 | `DATABASE_URL` | The Supabase **transaction pooler** URI (port 6543) — see below. Leave `PGHOST`/`PGPORT`/`PGUSER`/`PGPASSWORD` unset here. |
 | `SUPABASE_S3_*`, `SUPABASE_BUCKET` | RFP document storage. Required in production: `/tmp` does not survive. |
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | Blank disables the admin sign-in. |
@@ -71,23 +70,18 @@ app adapts:
 
 - **Instance folder** → `/tmp/instance`. The local fallbacks (`submissions.jsonl`,
   `rfps/`, `whatsapp_outbox.jsonl`) still work but are **ephemeral** — treat the
-  database, e-mail and Sellsy as the real record.
-- **Sellsy push** runs inline instead of on a thread, so a brief submission waits
-  for it (a few seconds) rather than losing it.
+  database and e-mail as the real record.
 - **Visitor tracking** writes inline for the same reason. Every tracked page view
   costs one database round trip (~400 ms). If that shows in page timings, set
   `DATABASE_URL` empty to turn tracking off, or move it to a queue.
-- **Sellsy snapshot** in `/admin/sellsy` refreshes inline when stale, so that one
-  page can take a few seconds after a cold start.
 
 ## 5. Known limits on the free tier
 
 - **Function timeout** (60 s on Hobby). The slowest path is a confirmed chat
-  brief: two Gemini calls + SMTP + Sellsy + database, normally 10–20 s.
+  brief: two Gemini calls + SMTP + database, normally 10–20 s.
 - **Cold starts** — the first request after idle re-imports Flask, LangChain,
   anthropic and psycopg2 and rebuilds the knowledge index (~1–3 s).
-- **In-memory state resets** per instance: chat rate limits, the knowledge index
-  and the Sellsy snapshot. Rate limiting is therefore per-instance, not global.
+- **In-memory state resets** per instance: chat rate limits, the knowledge index. Rate limiting is therefore per-instance, not global.
 - **Knowledge documents** in `knowledge/` are deployed with the code, so adding a
   PDF means a new deployment — you cannot upload one to the live server.
 - **RFP uploads** must go to Supabase Storage; `/tmp` does not survive. Keep

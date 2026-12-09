@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python app.py)",
+      "Bash(python -m venv venv)",
+      "Bash(pip install -r requirements.txt)",
+      "Bash(venv/Scripts/python app.py)",
+      "Bash(venv/Scripts/pip install -r requirements.txt)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(npx vercel --version)",
+      "Bash(npx vercel whoami)",
+      "Bash(npx vercel ls:*)",
+      "Bash(npx vercel env ls:*)"
+    ],
+    "deny": [
+      "Read(./.env.vercel)"
+    ]
+  }
+}

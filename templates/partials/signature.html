@@ -1,0 +1,30 @@
+{# Signature experiences from the catalogue (content/experiences.py SIGNATURE_EXPERIENCES).
+   Used on the home page and at the top of /your-caribbean-journey. #}
+<section class="signature" id="signature" aria-labelledby="signature-title">
+  <div class="shell">
+    <div class="signature__head">
+      <div class="section-head__meta" data-reveal>
+        <span class="eyebrow">{{ signature_intro.kicker }}</span>
+      </div>
+      <h2 class="display-2" id="signature-title" data-split>{{ signature_intro.h2 }}</h2>
+      <p class="signature__lede" data-reveal>{{ signature_intro.lede }}</p>
+    </div>
+
+    <div class="signature__grid">
+      {% for sig in signature %}
+        <article class="sig-card" id="{{ sig.slug }}" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+          <figure class="sig-card__media">
+            <img src="{{ img(sig.image) }}" alt="{{ sig.title }} · {{ sig.island }}" loading="lazy" width="1200" height="900">
+          </figure>
+          <div class="sig-card__body">
+            <span class="sig-card__place">{{ sig.island }}</span>
+            <h3 class="sig-card__title">{{ sig.title }}</h3>
+            <p class="sig-card__sub">{{ sig.subtitle }}</p>
+            <p class="sig-card__text">{{ sig.body[0] }}</p>
+            <p class="sig-card__note"><span>{{ sig.planner_label }}</span>{{ sig.planner_note }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

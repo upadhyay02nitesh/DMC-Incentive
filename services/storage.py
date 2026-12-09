@@ -5,7 +5,7 @@ Each uploaded RFP is written to a private bucket at
     rfps/<reference>/<original-file-name>
 
 and the object's URL and path are saved on the row in
-caribbean_incentive_rfp_uploads (services/store.py). The bucket stays private —
+dmc_caribbean_rfp_uploads (services/store.py). The bucket stays private —
 RFPs are confidential client documents — so the stored URL needs Supabase auth
 to open. For people, `signed_url()` mints a time-limited link; the notification
 email carries one valid for 7 days, the longest the S3 protocol allows.

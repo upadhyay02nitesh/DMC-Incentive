@@ -2,7 +2,7 @@
 
 Swapping in real client photography later is a one-file change: replace the
 paths below (and drop matching files under static/) — no template changes
-needed. See scripts/fetch_placeholders.py for how demo imagery is sourced.
+needed. See services/scripts/fetch_curated_images.py for how stock imagery is sourced.
 """
 
 from flask import url_for
@@ -15,6 +15,8 @@ ISLAND_SLUGS = [
     "dominica",
     "grenada",
     "barbados",
+    "guadeloupe",
+    "martinique",
 ]
 
 EXPERIENCE_SLUGS = [
@@ -30,10 +32,12 @@ EXPERIENCE_SLUGS = [
 ]
 
 MEDIA = {
-    # Real client brand mark (static/img/brand/, derived from "Logo - CI.webp"):
-    # logo-full is the icon + wordmark lockup (footer); logo-mark is the icon
-    # alone (header, next to the styled text wordmark; also the favicon source).
+    # Real client brand mark (static/img/brand/, cut from the logo on the cover of
+    # the catalogue "The Caribbean Edit"): logo-full is the sun + wordmark lockup,
+    # logo-full-light the same shape in Porcelain Ivory for dark grounds (footer);
+    # logo-mark is the sun alone (header, beside the text wordmark; favicon source).
     "brand.logo": "img/brand/logo-full.png",
+    "brand.logo_light": "img/brand/logo-full-light.png",
     "brand.mark": "img/brand/logo-mark.png",
     "hero_video": "video/hero.mp4",
     "hero_video_webm": "video/hero.webm",
@@ -43,13 +47,18 @@ MEDIA = {
     "hero_scene_3": "img/hero/scene-3.jpg",
     "hero_scene_4": "img/hero/scene-4.jpg",
     "fallback": "img/fallback.jpg",
+    # Signature experiences — client photography from the catalogue.
+    "signature.treasure-hunt": "img/signature/treasure-hunt.jpg",
+    "signature.scent-atelier": "img/signature/scent-atelier.jpg",
+    "signature.stargazing": "img/signature/stargazing.jpg",
     # Real client photo (not stock) — the contact portrait on /lets-connect.
     "team.portrait": "img/team/portrait.png",
     # Chat widget avatar (header + every assistant reply), cropped from the client's cut-out portrait.
     "team.chat": "img/team/chat-avatar.png",
 }
 
-# Island hero + card + 3 panel images each
+# Island hero + card + 3 panel images each. Cards (and Guadeloupe/Martinique
+# panels) are client photography from the catalogue; the rest is curated stock.
 for slug in ISLAND_SLUGS:
     MEDIA[f"island.{slug}.hero"] = f"img/islands/{slug}/hero.jpg"
     MEDIA[f"island.{slug}.card"] = f"img/islands/{slug}/card.jpg"

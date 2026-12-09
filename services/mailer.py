@@ -29,14 +29,14 @@ from services import graph_mail
 
 logger = logging.getLogger(__name__)
 
-BRAND = "Caribbean Incentive"
-INK = "#17203B"
-DEEP = "#0E1528"
-GOLD = "#C68C3A"
-GOLD_SOFT = "#E2B062"
-IVORY = "#FBF7F0"
-SAND = "#F3E9D8"
-MUTED = "#77808B"
+BRAND = "The DMC Caribbean"
+INK = "#5C424E"
+DEEP = "#3A2831"
+GOLD = "#B35F7F"
+GOLD_SOFT = "#E8B5C7"
+IVORY = "#FCF9F7"
+SAND = "#F3E8E4"
+MUTED = "#806E76"
 
 # (section label, notification heading, phrase used in the acknowledgement)
 KIND_LABELS = {
@@ -55,7 +55,7 @@ FALLBACK_LABEL = ("Inquiry", "New inquiry", "enquiry")
 #
 # What goes in an email is *only* what a human needs to answer the enquiry.
 # Storage plumbing (object URLs, bucket paths, MIME types, byte counts) stays
-# in the database and Sellsy and is never printed here — the document travels
+# in the database and is never printed here — the document travels
 # as an attachment, with at most one signed download button.
 # ---------------------------------------------------------------------------
 
@@ -66,8 +66,9 @@ CONTACT_FIELDS = {"company", "contact name", "name", "e-mail", "email", "phone"}
 DOWNLOAD_FIELDS = {"download (7 days)", "download link", "signed url"}
 ATTACHMENT_FIELD = "attached file"
 
-SIGNATURE_NAME = "Karishma Singh"
-SIGNATURE_ROLE = site_content.CONTACT["partner"]["eyebrow"]
+SIGNATURE = site_content.EMAIL_SIGNATURE
+SIGNATURE_RULE = "#9C6B7A"
+SIGNATURE_TEXT = "#2B2B2B"
 # One source of truth: the footer shows whatever /lets-connect shows.
 OFFICE_ADDRESS = site_content.CONTACT["address"]
 OFFICE_PHONE = site_content.CONTACT["phone"]
@@ -166,7 +167,7 @@ def _contact_panel(fields):
 
     heading = _esc(name or company)
     sub = _esc(company) if (name and company) else ""
-    sub_html = (f'<div style="margin-top:3px;font:400 13px/1.5 {SANS};color:rgba(251,247,240,.66);">{sub}</div>'
+    sub_html = (f'<div style="margin-top:3px;font:400 13px/1.5 {SANS};color:rgba(252, 249, 247,.66);">{sub}</div>'
                 if sub else "")
     links_html = (f'<div style="margin-top:12px;font:400 14px/1.6 {SANS};">{contact_line}</div>'
                   if contact_line else "")
@@ -231,7 +232,7 @@ def _shell(preheader, body_html):
   <tr><td align="center" style="padding:36px 14px;">
     <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"
            style="width:600px;max-width:100%;background:{IVORY};border-radius:4px;overflow:hidden;
-                  box-shadow:0 26px 60px -34px rgba(14,21,40,.55);">
+                  box-shadow:0 26px 60px -34px rgba(58, 40, 49,.55);">
 
       <tr><td bgcolor="{INK}" style="background:{INK};padding:34px 40px 30px;">
         <div style="font:400 23px/1.2 {SERIF};color:{IVORY};">{BRAND}</div>
@@ -240,17 +241,17 @@ def _shell(preheader, body_html):
         </div>
       </td></tr>
       <tr><td bgcolor="{GOLD}" style="height:3px;line-height:3px;font-size:0;background:{GOLD};
-               background-image:linear-gradient(90deg,{GOLD_SOFT},{GOLD},#E9745B);">&nbsp;</td></tr>
+               background-image:linear-gradient(90deg,{GOLD_SOFT},{GOLD},#B49B6B);">&nbsp;</td></tr>
 {body_html}
       <tr><td bgcolor="{DEEP}" style="background:{DEEP};padding:28px 40px;">
         <div style="font:italic 400 15px/1.4 {SERIF};color:{GOLD_SOFT};">{TAGLINE}</div>
-        <div style="margin-top:14px;font:400 12.5px/1.8 {SANS};color:rgba(251,247,240,.66);">
-          {OFFICE_ADDRESS}<br>
-          <a href="tel:{OFFICE_PHONE.replace(' ', '')}" style="color:rgba(251,247,240,.66);text-decoration:none;">{OFFICE_PHONE}</a>
+        <div style="margin-top:14px;font:400 12.5px/1.8 {SANS};color:rgba(252, 249, 247,.66);">
+          {OFFICE_ADDRESS + "<br>" if OFFICE_ADDRESS else ""}
+          <a href="tel:{OFFICE_PHONE.replace(' ', '')}" style="color:rgba(252, 249, 247,.66);text-decoration:none;">{OFFICE_PHONE}</a>
           &nbsp;&middot;&nbsp;
-          <a href="mailto:{OFFICE_EMAIL}" style="color:rgba(251,247,240,.66);text-decoration:none;">{OFFICE_EMAIL}</a>
+          <a href="mailto:{OFFICE_EMAIL}" style="color:rgba(252, 249, 247,.66);text-decoration:none;">{OFFICE_EMAIL}</a>
         </div>
-        <div style="margin-top:14px;font:400 11px/1.5 {SANS};color:rgba(251,247,240,.38);">{BRAND} &copy; {year}</div>
+        <div style="margin-top:14px;font:400 11px/1.5 {SANS};color:rgba(252, 249, 247,.38);">{BRAND} &copy; {year}</div>
       </td></tr>
 
     </table>
@@ -299,7 +300,7 @@ def _ack_html(name, kind, reference):
     _, _, phrase = KIND_LABELS.get(kind, FALLBACK_LABEL)
     steps = [
         ("01", "It is already with us",
-         f"Your {phrase} went straight to our team in Saint-Martin — no queue, no call centre."),
+         f"Your {phrase} went straight to our team in the Caribbean — no queue, no call centre."),
         ("02", "A considered reply",
          "Expect a personal response within one business day, with first thoughts on what is possible."),
         ("03", "We shape it together",
@@ -334,24 +335,53 @@ def _ack_html(name, kind, reference):
       </td></tr>
 
       <tr><td style="padding:30px 40px 0;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="{SAND}"
-               style="background:{SAND};border-radius:3px;">
-          <tr><td style="padding:24px;border-left:3px solid {GOLD_SOFT};">
-            <div style="font:italic 400 19px/1.45 {SERIF};color:{INK};">
-              &ldquo;Personal attention from the first conversation to the final farewell.&rdquo;
-            </div>
-            <div style="margin-top:14px;font:600 11px/1.4 {SANS};letter-spacing:.16em;text-transform:uppercase;color:{GOLD};">
-              {SIGNATURE_NAME}
-            </div>
-            <div style="margin-top:4px;font:400 13px/1.5 {SANS};color:{MUTED};">{SIGNATURE_ROLE}, {BRAND}</div>
-          </td></tr>
-        </table>
+        {_signature_html()}
       </td></tr>
 
       <tr><td style="padding:30px 40px 40px;">
         {_button(f"mailto:{OFFICE_EMAIL}?subject={quote(reference)}", "Add to your enquiry")}
       </td></tr>"""
     )
+
+
+def _logo_url():
+    """Absolute URL of the logo: mail clients can't resolve a relative path."""
+    from content.seo import DEFAULT_SITE_URL
+
+    site = (current_app.config.get("SITE_URL") if current_app else None) or DEFAULT_SITE_URL
+    return f"{site.rstrip('/')}/static/img/brand/logo-full.png"
+
+
+def _signature_html():
+    """Karishma's signature: logo | rule | name, title and T/E/W/L rows."""
+    rows = ""
+    for row in SIGNATURE["rows"]:
+        colour = GOLD if row.get("accent") else SIGNATURE_TEXT
+        value = _esc(row["value"])
+        if row.get("url"):
+            value = f'<a href="{_esc(row["url"])}" style="color:{colour};text-decoration:none;">{value}</a>'
+        rows += (f'<tr><td style="padding:3px 16px 3px 0;font:400 14px/1.5 {SERIF};color:{SIGNATURE_RULE};'
+                 f'vertical-align:top;">{_esc(row["label"])}</td>'
+                 f'<td style="padding:3px 0;font:400 14px/1.5 {SERIF};color:{colour};">{value}</td></tr>')
+    return f"""<table role="presentation" cellpadding="0" cellspacing="0" border="0">
+          <tr>
+            <td style="padding:0 26px 0 0;vertical-align:middle;">
+              <img src="{_esc(_logo_url())}" width="220" alt="{_esc(BRAND)} · Destination Specialists"
+                   style="display:block;width:220px;max-width:100%;height:auto;border:0;">
+            </td>
+            <td style="padding:2px 0 2px 26px;border-left:2px solid {SIGNATURE_RULE};vertical-align:top;">
+              <div style="font:400 21px/1.3 {SERIF};letter-spacing:.02em;color:{GOLD};">{_esc(SIGNATURE["name"])}</div>
+              <div style="margin:2px 0 12px;font:italic 400 14px/1.4 {SERIF};color:{SIGNATURE_RULE};">{_esc(SIGNATURE["title"])}</div>
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">{rows}</table>
+            </td>
+          </tr>
+        </table>"""
+
+
+def _signature_plain():
+    lines = ["", "--", SIGNATURE["name"], SIGNATURE["title"]]
+    lines += [f"{row['label']}  {row['value']}" for row in SIGNATURE["rows"]]
+    return "\n".join(lines)
 
 
 def _plain(fields, reference):
@@ -467,7 +497,7 @@ def send_inquiry(kind, fields, reference, reply_to=None, ack_to=None, ack_name=N
         ack.set_content(
             f"Thank you, {ack_name or 'there'}.\n\n"
             f"We have received your {title.lower()} and will be in touch shortly.\n"
-            f"Your reference is {reference}.\n\n{BRAND}"
+            f"Your reference is {reference}.\n{_signature_plain()}"
         )
         ack.add_alternative(_ack_html(ack_name or "there", kind, reference), subtype="html")
 

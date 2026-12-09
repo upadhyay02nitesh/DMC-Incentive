@@ -25,6 +25,16 @@ def lead(text, sentences=1):
     return " ".join(parts[:sentences])
 
 
+def booking_embed(url):
+    """Zoho Bookings link -> its framable /portal-embed address ("" for other providers).
+
+    The normal booking page sends X-Frame-Options: SAMEORIGIN; Zoho's embed
+    endpoint does not, so only that one can sit in an iframe on /lets-connect.
+    """
+    match = re.match(r"^(https://[a-z0-9-]+\.zohobookings\.(?:com|eu|in|com\.au|jp))/(?:portal-embed)?#/([^?\s]+)", url or "")
+    return f"{match.group(1)}/portal-embed#/{match.group(2)}" if match else ""
+
+
 def create_app(config_class=Config):
     # Serverless hosts have a read-only filesystem apart from /tmp.
     app = Flask(__name__, instance_relative_config=True,
@@ -62,6 +72,7 @@ def create_app(config_class=Config):
     app.jinja_env.globals["img"] = media_img
     app.jinja_env.filters["md_bold"] = md_bold
     app.jinja_env.filters["lead"] = lead
+    app.jinja_env.filters["booking_embed"] = booking_embed
     app.jinja_env.globals["engagement_level"] = engagement_level
 
     def _hero_video_files():

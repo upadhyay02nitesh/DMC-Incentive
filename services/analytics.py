@@ -15,7 +15,7 @@ from content.islands import ISLANDS
 from services import visitors as v
 
 WINDOW_DAYS = 14
-MODULE_ORDER = ["Regional Map", "Estimator", "Island Detail", "Itinerary", "Hero", "Getting There"]
+MODULE_ORDER = ["Regional Map", "Signature Experiences", "Island Detail", "Itinerary", "Hero", "Getting There"]
 
 
 def window_days():
@@ -122,7 +122,7 @@ def build(briefs, all_visitors, raw):
     conversion_funnel = [
         {"stage": "Visitors", "count": len(recent)},
         {"stage": "Engaged with a module", "count": sum(1 for x in recent if x["module_ms"])},
-        {"stage": "Used the Estimator", "count": sum(1 for x in recent if "Estimator" in x["module_ms"])},
+        {"stage": "Viewed Signature Experiences", "count": sum(1 for x in recent if "Signature Experiences" in x["module_ms"])},
         {"stage": "Opened Connect", "count": sum(1 for x in recent if x.get("saw_connect"))},
         {"stage": "Submitted a Brief", "count": sum(1 for x in recent if x.get("converted_kind") == "brief")},
     ]

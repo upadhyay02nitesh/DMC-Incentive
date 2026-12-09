@@ -75,8 +75,8 @@ def chat_model(temperature=0.2):
                     max_retries=MAX_RETRIES,
                     # OpenRouter attributes usage to the calling app/site.
                     default_headers={
-                        "HTTP-Referer": "https://caribbean-incentive.com",
-                        "X-Title": "Caribbean Incentive",
+                        "HTTP-Referer": "https://dmccaribbean.com",
+                        "X-Title": "The DMC Caribbean",
                     },
                 )
                 logger.info("OpenRouter ready: %s (temperature %s)", model_name(), temperature)

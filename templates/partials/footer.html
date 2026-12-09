@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="shell site-footer__grid">
     <div class="site-footer__brand">
-      <img src="{{ img('brand.logo') }}" alt="{{ brand }} · {{ brand_descriptor }}" class="site-footer__logo" width="260" height="124" loading="lazy">
+      <img src="{{ img('brand.logo_light') }}" alt="{{ brand }} · {{ brand_descriptor }}" class="site-footer__logo" width="300" height="89" loading="lazy">
       <p class="site-footer__note">{{ footer.tagline }}</p>
     </div>
 
@@ -21,6 +21,9 @@
       <h2 class="eyebrow eyebrow--light">Get in touch</h2>
       {% if contact.phone and contact.phone != 'TBC' %}
         <p class="site-footer__phone"><a href="tel:{{ contact.phone | replace(' ', '') }}">{{ contact.phone }}</a></p>
+      {% endif %}
+      {% if contact.whatsapp %}
+        <p class="site-footer__line"><a href="https://wa.me/{{ contact.whatsapp }}" class="link-line" target="_blank" rel="noopener">WhatsApp</a>{% if contact.instagram %} · <a href="{{ contact.instagram.url }}" class="link-line" target="_blank" rel="noopener">{{ contact.instagram.handle }}</a>{% endif %}</p>
       {% endif %}
       {% for label, window in contact.hours %}
         <span class="site-footer__line site-footer__hours">{{ label }} : {{ window }}</span>

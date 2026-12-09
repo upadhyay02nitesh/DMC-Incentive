@@ -12,8 +12,9 @@
 {% macro select_field(f) %}
 <div class="field field--select {{ 'has-error' if f.errors }}">
   {{ f.label(class_='field__label') }}
-  <div class="select-wrap">{{ f(class_='field__input field-select') }}</div>
+  <div class="select-wrap">{{ f(class_='field__input field-select', **kwargs) }}</div>
   <span class="field__line" aria-hidden="true"></span>
+  {% if f.errors %}<span class="field__error">{{ f.errors[0] }}</span>{% endif %}
 </div>
 {% endmacro %}
 
@@ -50,7 +51,7 @@
       <div class="connect-card">
       {% if contact.partner %}
         <figure class="connect-portrait hero-rise" style="--d:.4s">
-          <img src="{{ img(contact.partner.image) }}" alt="Your Caribbean Incentive contact" width="1024" height="1024">
+          <img src="{{ img(contact.partner.image) }}" alt="{{ contact.partner.name }}, {{ contact.partner.eyebrow|lower }} of {{ brand }}" width="1024" height="1024">
         </figure>
       {% endif %}
 
@@ -60,17 +61,31 @@
           <a href="mailto:{{ contact.email }}" class="contact-list__value contact-list__value--nowrap link-line">{{ contact.email }}</a>
         </div>
         <div class="contact-list__row">
-          <span class="contact-list__label">CALL US</span>
-          <span class="contact-list__value">{{ contact.phone }}</span>
+          <span class="contact-list__label">{{ 'WHATSAPP' if contact.whatsapp else 'CALL US' }}</span>
+          {% if contact.whatsapp %}
+            <a href="https://wa.me/{{ contact.whatsapp }}" class="contact-list__value link-line" target="_blank" rel="noopener">{{ contact.phone }}</a>
+          {% else %}
+            <span class="contact-list__value">{{ contact.phone }}</span>
+          {% endif %}
         </div>
+        {% if contact.instagram %}
+        <div class="contact-list__row">
+          <span class="contact-list__label">INSTAGRAM</span>
+          <a href="{{ contact.instagram.url }}" class="contact-list__value link-line" target="_blank" rel="noopener">{{ contact.instagram.handle }}</a>
+        </div>
+        {% endif %}
+        {% if contact.address %}
         <div class="contact-list__row">
           <span class="contact-list__label">ADDRESS</span>
           <span class="contact-list__value">{{ contact.address }}</span>
         </div>
+        {% endif %}
       </div>
       </div>
 
-      <a href="{{ url_for('static', filename='docs/caribbean-incentive-brochure.pdf') }}" target="_blank" rel="noopener" class="link-arrow hero-rise" style="--d:.8s">Brochure <span aria-hidden="true">→</span></a>
+      {% if contact.partner %}
+        <p class="connect-note hero-rise" style="--d:.8s">{{ content.paragraphs[0] }} <span class="connect-note__sign">{{ contact.partner.name }}, {{ contact.partner.eyebrow }}</span></p>
+      {% endif %}
     </div>
   </div>
 
@@ -97,15 +112,16 @@
             <form method="post" action="{{ url_for('inquiry.brief') }}" class="js-validate form-grid" novalidate>
               {{ brief_form.hidden_tag() }}
               <div class="hp" aria-hidden="true">{{ brief_form.website(tabindex='-1', autocomplete='off') }}</div>
-              {{ field(brief_form.company, required=true, autocomplete='organization') }}
               {{ field(brief_form.contact_name, required=true, autocomplete='name') }}
+              {{ field(brief_form.company, autocomplete='organization') }}
               {{ field(brief_form.email, required=true, type='email', autocomplete='email') }}
               {{ field(brief_form.phone, required=true, type='tel', autocomplete='tel') }}
               {{ field(brief_form.country, required=true, autocomplete='country-name') }}
-              {{ select_field(brief_form.request_type) }}
-              {{ field(brief_form.group_size, required=true, min=1) }}
+              {{ select_field(brief_form.request_type, required=true) }}
+              {{ select_field(brief_form.island, required=true) }}
+              {{ field(brief_form.group_size, required=true, type='number', min=1, max=5000, inputmode='numeric') }}
               {{ field(brief_form.preferred_dates, required=true) }}
-              {{ select_field(brief_form.budget) }}
+              {{ select_field(brief_form.budget, required=true) }}
               {{ field(brief_form.message, wide=True, rows=4) }}
               <div class="form-grid__foot">
                 <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Submit Event Brief</span><span class="btn__arrow" aria-hidden="true">→</span></button>
@@ -123,7 +139,7 @@
               <div class="hp" aria-hidden="true">{{ rfp_form.website(tabindex='-1', autocomplete='off') }}</div>
               {{ field(rfp_form.name, required=true, autocomplete='name') }}
               {{ field(rfp_form.email, required=true, type='email', autocomplete='email') }}
-              {{ field(rfp_form.company, wide=True, required=true, autocomplete='organization') }}
+              {{ field(rfp_form.company, wide=True, autocomplete='organization') }}
               <div class="field field--wide {{ 'has-error' if rfp_form.rfp_file.errors }}">
                 <label class="dropzone" for="{{ rfp_form.rfp_file.id }}">
                   {{ rfp_form.rfp_file(class_='dropzone__input', accept='.pdf,.doc,.docx,.ppt,.pptx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation', required=true) }}
@@ -143,14 +159,19 @@
         </div>
 
         <div class="tab-pane {{ 'is-active' if active_tab == 'call' }}" id="tab-call" role="tabpanel" aria-labelledby="tab-call-btn" {{ 'hidden' if active_tab != 'call' }}>
-          <div class="call-grid">
+          {% set booking_frame = teams_booking_url|booking_embed %}
+          <div class="call-grid {{ 'call-grid--embed' if booking_frame }}">
             <div class="call-card">
               <span class="eyebrow">01 · Book a time</span>
-              {% if teams_booking_url %}
-                {# Microsoft Bookings blocks inline framing (X-Frame-Options) on
-                   this tenant's page, so this opens the real calendar in a new
-                   tab instead of trying to embed it — reliable regardless of
-                   Microsoft's security headers. #}
+              {% if booking_frame %}
+                {# Zoho Bookings' /portal-embed page allows framing, so the
+                   calendar books in place; the link below is the fallback. #}
+                <iframe class="call-card__frame call-card__frame--booking" src="{{ booking_frame }}"
+                        title="Book a call with {{ brand }}" loading="lazy"></iframe>
+                <a href="{{ teams_booking_url }}" target="_blank" rel="noopener" class="link-arrow call-card__open">Open the calendar in a new tab <span aria-hidden="true">↗</span></a>
+              {% elif teams_booking_url %}
+                {# Other providers (e.g. Microsoft Bookings) block inline framing,
+                   so the real calendar opens in a new tab. #}
                 <a href="{{ teams_booking_url }}" target="_blank" rel="noopener" class="call-card__link">
                   <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 19h34M16 6v8M32 6v8"/></svg>
                   <span class="call-card__link-title">Open the booking calendar</span>
@@ -158,13 +179,15 @@
                   <span class="btn btn--gold btn--sm"><span class="btn__label">Book a time</span><span class="btn__arrow" aria-hidden="true">→</span></span>
                 </a>
               {% else %}
-                <div class="call-card__placeholder">
+                <a href="mailto:{{ contact.email }}?subject={{ 'Book a call'|urlencode }}" class="call-card__link">
                   <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 19h34M16 6v8M32 6v8"/></svg>
-                  <p>Booking calendar: connect your Microsoft Bookings page</p>
-                </div>
+                  <span class="call-card__link-title">Suggest a time that suits you</span>
+                  <span class="call-card__link-sub">Write to {{ contact.partner.name if contact.partner else 'us' }} and we'll set up a call around your time zone.</span>
+                  <span class="btn btn--gold btn--sm"><span class="btn__label">E-mail us</span><span class="btn__arrow" aria-hidden="true">→</span></span>
+                </a>
               {% endif %}
-              {% if whatsapp_number %}
-                <a href="https://wa.me/{{ whatsapp_number }}" class="btn btn--line btn--sm" target="_blank" rel="noopener"><span class="btn__label">Message us on WhatsApp</span></a>
+              {% if whatsapp_number or contact.whatsapp %}
+                <a href="https://wa.me/{{ whatsapp_number or contact.whatsapp }}" class="btn btn--line btn--sm" target="_blank" rel="noopener"><span class="btn__label">Message us on WhatsApp</span></a>
               {% endif %}
             </div>
 
@@ -177,9 +200,9 @@
                   {{ callback_form.hidden_tag() }}
                   <div class="hp" aria-hidden="true">{{ callback_form.website(tabindex='-1', autocomplete='off') }}</div>
                   {{ field(callback_form.name, required=true, autocomplete='name') }}
+                  {{ field(callback_form.phone, required=true, type='tel', autocomplete='tel') }}
                   {{ field(callback_form.email, required=true, type='email', autocomplete='email') }}
-                  {{ field(callback_form.company, required=true, autocomplete='organization') }}
-                  {{ field(callback_form.phone, type='tel', autocomplete='tel') }}
+                  {{ field(callback_form.company, autocomplete='organization') }}
                   <div class="form-grid__foot">
                     <button type="submit" class="btn btn--line"><span class="btn__label">Request a Callback</span><span class="btn__arrow" aria-hidden="true">→</span></button>
                   </div>
@@ -193,8 +216,10 @@
   </div>
 </section>
 
-{# Office map — keyless Google Maps embed; the office buttons swap the pin. #}
+{# Office map — keyless Google Maps embed; the office buttons swap the pin.
+   Hidden until an office is listed in content/site.py CONTACT. #}
 {% set offices = contact.offices %}
+{% if offices %}
 <section class="offices" id="offices">
   <div class="shell offices__grid">
     <div class="offices__side">
@@ -221,6 +246,7 @@
     </div>
   </div>
 </section>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}

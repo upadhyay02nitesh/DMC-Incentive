@@ -7,7 +7,7 @@ Drop the documents the assistant is allowed to answer from here:
 
 Everything in this folder is chunked and indexed at first use by
 `services/knowledge.py`, alongside the site's own content (`content/*.py`).
-"Ask Caraïbes" answers **only** from what is retrieved here — if a document
+"Ask The DMC" answers **only** from what is retrieved here — if a document
 does not say it, the assistant says it does not know.
 
 Restart the app after adding or changing files; the index is built once per

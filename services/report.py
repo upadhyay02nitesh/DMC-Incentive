@@ -1,5 +1,5 @@
 """Admin Excel report: one branded workbook with an Overview (KPI tiles, charts,
-summary tables) plus a sheet per inbox, visitors and the Sellsy pipeline.
+summary tables) plus a sheet per inbox and visitors.
 
 build_workbook() takes the same shaped records the dashboard renders, so it
 never queries anything itself (routes/admin.py export_report does one round
@@ -38,7 +38,7 @@ STATUS_COLORS = {
 }
 
 SHORT_NAMES = {"British Virgin Islands": "BVI"}
-FUNNEL_LABELS = {"Engaged with a module": "Engaged", "Used the Estimator": "Used estimator",
+FUNNEL_LABELS = {"Engaged with a module": "Engaged", "Viewed Signature Experiences": "Saw signatures",
                  "Submitted a Brief": "Sent a brief"}
 
 USD, EUR, INT = '"$"#,##0', '"€"#,##0', "#,##0"
@@ -212,14 +212,13 @@ def _overview(wb, ctx):
             ws.cell(row=r, column=c).fill = _fill(NAVY)
     for c in range(2, 14):
         ws.cell(row=4, column=c).fill = _fill(GOLD)
-    _put(ws, 2, 2, "Caribbean Incentive  ·  Command Centre Report",
+    _put(ws, 2, 2, "The DMC Caribbean  ·  Command Centre Report",
          font=Font(name=SERIF, size=20, italic=True, color=WHITE),
          alignment=Alignment(vertical="center", indent=1))
     _put(ws, 3, 2, f"Last 14 days: {period}     ·     Generated {_stamp(ctx['generated'])} AST",
          font=Font(size=10, color="D9C9A3"), alignment=Alignment(vertical="center", indent=1))
 
     # KPI tiles
-    sellsy = ctx.get("sellsy") or {}
     delta = s.get("sessions_delta")
     tiles = [
         ("Pipeline value", s["pipeline_value"], USD,
@@ -230,8 +229,6 @@ def _overview(wb, ctx):
         ("Lead conversion", _pct(s["converted"], s["total_visitors"]), "0%",
          f"{s['converted']} of {s['total_visitors']} visitors converted"),
         ("Visitors tracked", s["total_visitors"], INT, f"{s['engagement_avg']}% engaged with the site"),
-        ("Sellsy pipeline", sellsy.get("open_value", 0), EUR,
-         f"{sellsy.get('open_count', 0)} open · {sellsy.get('won_count', 0)} won" if sellsy else "Sellsy not available"),
     ]
     for i, (label, value, fmt, note) in enumerate(tiles):
         _kpi(ws, 2 + i * 2, label, value, fmt, note)
@@ -294,7 +291,7 @@ def _overview(wb, ctx):
     ws.conditional_formatting.add(f"L{f}:L{l}", DataBarRule(start_type="num", start_value=0, end_type="num",
                                                              end_value=1, color=GOLD, showValue=True))
 
-    _put(ws, row + 18, 2, "Figures come live from the website database and Sellsy at the moment of export. "
+    _put(ws, row + 18, 2, "Figures come live from the website database at the moment of export. "
                           "Pipeline values use the midpoint of each brief's budget band.",
          font=Font(italic=True, size=9, color=MUTED))
 
@@ -386,11 +383,11 @@ def _yes(flag):
 def build_workbook(data):
     """ctx: summary, days, traffic_sources, conversion_funnel, island_views,
     module_stats (analytics.build), briefs (shape_briefs), rfps/callbacks
-    (shape_inquiries), visitors (shape_visitors), sellsy (snapshot or None)."""
+    (shape_inquiries), visitors (shape_visitors)."""
     ctx: dict = {**data, "generated": datetime.now(AST)}
     wb = Workbook()
-    wb.properties.title = "Caribbean Incentive · Command Centre Report"
-    wb.properties.creator = "Caribbean Incentive"
+    wb.properties.title = "The DMC Caribbean · Command Centre Report"
+    wb.properties.creator = "The DMC Caribbean"
 
     daily = _daily_sheet(wb, ctx)
     ctx["daily_ws"] = daily
@@ -451,25 +448,6 @@ def build_workbook(data):
         ("Last seen", lambda v: v["last_seen"], 18, None, False),
         ("Converted via", lambda v: v.get("converted_reference") or "", 18, None, False),
     ], ctx["visitors"], TEAL, status_key=2)
-
-    sellsy = ctx.get("sellsy")
-    if sellsy:
-        labels = {"open": "Open", "late": "Late", "won": "Won", "lost": "Lost", "closed": "Closed"}
-        title = "Sellsy Pipeline"
-        _data_sheet(wb, title, (f"{sellsy.get('pipeline') or 'Sellsy'}  ·  " +
-                                _subtitle(len(sellsy["opportunities"]), "opportunity", g).replace("opportunitys", "opportunities")), [
-            ("Number", lambda o: o["number"], 12, None, False),
-            ("Opportunity", lambda o: o["name"], 34, None, True),
-            ("Status", lambda o: labels.get(o["status"], o["status"].title()), 11, None, False),
-            ("Stage", lambda o: o["step"], 24, None, True),
-            ("Amount", lambda o: o["amount"], 14, EUR, False),
-            ("Company", lambda o: o["company"], 24, None, True),
-            ("Contact", lambda o: o["contact"], 20, None, True),
-            ("E-mail", lambda o: o["email"], 28, None, False),
-            ("Source", lambda o: o["source"], 24, None, True),
-            ("From website", lambda o: _yes(o["is_website"]), 12, None, False),
-            ("Created", lambda o: _iso_date(o["created"]), 13, "d mmm yyyy", False),
-        ], sellsy["opportunities"], "D97B5E", status_key=3)
 
     wb.active = 0
     buf = BytesIO()
