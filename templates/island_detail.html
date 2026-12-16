@@ -43,7 +43,6 @@
     <ul class="island-plan__list">
       {% for title, body in island.plan %}
         <li class="island-plan__item" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
-          <span class="island-plan__num">{{ '%02d' % loop.index }}</span>
           <h3 class="island-plan__title">{{ title }}</h3>
           <p>{{ body }}</p>
         </li>
@@ -60,9 +59,9 @@
   <div class="shell island-subnav__inner">
     <span class="island-subnav__name">{{ island.name }}</span>
     <div class="island-subnav__links">
-      <a href="#the-island" class="island-subnav__link is-active" data-target="the-island">THE ISLAND</a>
-      <a href="#gastronomy" class="island-subnav__link" data-target="gastronomy">GASTRONOMY</a>
-      <a href="#experiences" class="island-subnav__link" data-target="experiences">EXPERIENCES</a>
+      <a href="#the-island" class="island-subnav__link is-active" data-target="the-island">The island</a>
+      <a href="#gastronomy" class="island-subnav__link" data-target="gastronomy">Gastronomy</a>
+      <a href="#experiences" class="island-subnav__link" data-target="experiences">Experiences</a>
     </div>
   </div>
 </nav>
