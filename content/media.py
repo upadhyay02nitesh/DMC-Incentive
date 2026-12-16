@@ -47,6 +47,14 @@ MEDIA = {
     "hero_scene_3": "img/hero/scene-3.jpg",
     "hero_scene_4": "img/hero/scene-4.jpg",
     "fallback": "img/fallback.jpg",
+    # Revision brief (Dec 2026) slots. Placeholders until approved photography
+    # arrives: replace the files, the keys stay the same.
+    "home.intro.wide": "img/experiences/the-art-of-execution/3.jpg",   # event setting: a table being set
+    "home.intro.detail": "img/home/intro-detail.jpg",                   # a local host or supplier at work
+    "home.contact": "img/home/contact.jpg",                             # bright editorial island photo
+    "wwd.hero": "img/experiences/unique-team-building-experiences/2.jpg",  # a group event coming together
+    "story.hero": "img/islands/saint-martin/the-island.jpg",            # wide editorial, Saint Martin
+    "story.detail": "img/story/detail.jpg",                             # local partner / people at work
     # Signature experiences — client photography from the catalogue.
     "signature.treasure-hunt": "img/signature/treasure-hunt.jpg",
     "signature.scent-atelier": "img/signature/scent-atelier.jpg",

@@ -708,3 +708,72 @@ GETTING_THERE_DISCLAIMER = (
     "according to season and airline schedules."
 )
 
+
+
+# ---------------------------------------------------------------------------
+# TRAVEL MAP (revision brief, Dec 2026): one interactive map on Connected and
+# the homepage. Per island: its airport code (for the "Check current schedules"
+# link), and the onward legs beyond direct flights. Each leg is
+# (mode, from, time, note, from_slug): mode is "connecting" or "ferry";
+# from_slug draws a line on the map when the leg starts at another of our
+# islands, None when it starts off the map (Antigua, San Juan).
+# Direct flights come from DIRECT_FLIGHTS above. Every route and time here is a
+# planning guide carried over from the previous site: verify before launch.
+# ---------------------------------------------------------------------------
+AIRPORT_CODES = {
+    "saint-martin": "SXM", "st-barth": "SBH", "anguilla": "AXA", "dominica": "DOM",
+    "british-virgin-islands": "EIS", "barbados": "BGI", "grenada": "GND",
+    "guadeloupe": "PTP", "martinique": "FDF",
+}
+
+ONWARD = {
+    "saint-martin": [],
+    "st-barth": [
+        ("ferry", "Saint Martin", "45–60 min", "scheduled daily", "saint-martin"),
+        ("connecting", "Saint Martin", "10 min", "scheduled, several carriers", "saint-martin"),
+    ],
+    "anguilla": [
+        ("ferry", "Saint Martin", "25–30 min", "frequent daily crossings", "saint-martin"),
+        ("connecting", "Saint Martin", "10 min", "private or charter", "saint-martin"),
+    ],
+    "dominica": [
+        ("connecting", "Antigua or San Juan", "~2–2.5 hrs", "connecting flight", None),
+    ],
+    "british-virgin-islands": [
+        ("connecting", "Saint Martin", "30–40 min", "charter recommended", "saint-martin"),
+        ("ferry", "Saint Martin", "~2 hrs", "with a connection", "saint-martin"),
+    ],
+    "barbados": [
+        ("connecting", "San Juan or Antigua", "~2.5–3 hrs", "connecting flight", None),
+    ],
+    "grenada": [
+        ("connecting", "San Juan or Antigua", "~2.5–3 hrs", "connecting flight", None),
+    ],
+    "guadeloupe": [
+        ("connecting", "Saint Martin", "~1 hr", "scheduled", "saint-martin"),
+        ("ferry", "Martinique", "~3.5 hrs", "via Dominica", "martinique"),
+    ],
+    "martinique": [
+        ("connecting", "Guadeloupe", "~40 min", "scheduled", "guadeloupe"),
+        ("ferry", "Guadeloupe", "~3.5 hrs", "via Dominica", "guadeloupe"),
+    ],
+}
+
+TRAVEL_MODES = {
+    "direct": "Direct flights",
+    "connecting": "Connecting flights",
+    "ferry": "Ferry or boat",
+}
+
+
+def travel_for(island):
+    """Everything the travel map shows for one island, as plain data."""
+    slug = island["slug"]
+    flights = next((f for f in DIRECT_FLIGHTS if f["slug"] == slug), None)
+    direct = [{"city": c, "time": t, "seasonal": bool(s)} for c, t, s in (flights or {}).get("routes", [])]
+    return {
+        "direct": direct,
+        "direct_note": (flights or {}).get("note") or ("" if direct else f"{island['gateway']['value']} ({island['gateway']['label'].replace('From ', '')})"),
+        "onward": [{"mode": m, "from": f, "time": t, "note": n, "from_slug": fs} for m, f, t, n, fs in ONWARD.get(slug, [])],
+        "code": AIRPORT_CODES.get(slug, ""),
+    }

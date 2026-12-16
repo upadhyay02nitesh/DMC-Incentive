@@ -1,0 +1,129 @@
+{# One interactive travel map (revision brief, Dec 2026): destinations, direct
+   flights and onward legs together. Default is a quiet overview of the nine
+   islands; choosing one by name or pin reveals its routes on the chart and its
+   details in the panel (below the map on mobile). Every island's details are
+   rendered as text, so the information is readable without JavaScript.
+   Data: content/islands.py travel_for(), ONWARD, AIRPORT_CODES. #}
+{% from "partials/contact_buttons.html" import contact_buttons with context %}
+{% set k = 1.7 %}
+{% set by_slug = {} %}{% for isle in islands %}{% set _ = by_slug.update({isle.slug: isle}) %}{% endfor %}
+<section class="tmap" id="map" data-tmap>
+  <div class="shell">
+    <div class="tmap__head">
+      <h2 class="tmap__title" data-split>{{ map_heading or connected.map_h2 }}</h2>
+      <p class="tmap__hint" data-reveal>{{ connected.map_hint }}</p>
+    </div>
+
+    <div class="tmap__names" role="group" aria-label="Choose an island">
+      {% for isle in islands %}
+        <button type="button" class="tmap__name" data-slug="{{ isle.slug }}" aria-pressed="false" aria-controls="tmap-panel">{{ isle.name }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="tmap__grid">
+      <div class="tmap__chart">
+        <svg viewBox="0 0 900 560" class="tmap__svg" role="group" aria-label="Map of our nine Caribbean destinations">
+          <defs>
+            <filter id="tmap-coast" x="-10%" y="-10%" width="120%" height="120%">
+              <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="7" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <marker id="tmap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 Z" class="tmap__arrowhead"/>
+            </marker>
+          </defs>
+          <rect class="tmap__sea" width="900" height="560" rx="6"/>
+          <text class="tmap__sea-label" x="720" y="120" text-anchor="middle">Atlantic Ocean</text>
+          <text class="tmap__sea-label" x="250" y="300" text-anchor="middle">Caribbean Sea</text>
+
+          {# Land, quiet and always visible #}
+          <g class="tmap__land" filter="url(#tmap-coast)" aria-hidden="true">
+            {% for isle in islands %}{% for dx, dy, rx, ry, rot in isle.map.land %}{% set cx = isle.map.x + dx * k %}{% set cy = isle.map.y + dy * k %}<ellipse cx="{{ cx }}" cy="{{ cy }}" rx="{{ rx * k }}" ry="{{ ry * k }}" transform="rotate({{ rot }} {{ cx }} {{ cy }})"/>{% endfor %}{% endfor %}
+          </g>
+
+          {# Routes per island, hidden until that island is selected #}
+          {% for isle in islands %}
+            {% set t = travel[isle.slug] %}
+            <g class="tmap__routes" data-routes="{{ isle.slug }}" aria-hidden="true">
+              {% if t.direct or t.direct_note %}
+                {% set sx = 18 %}{% set sy = isle.map.y + 40 if isle.map.y < 300 else isle.map.y - 40 %}
+                <path class="tmap__route tmap__route--direct" d="M{{ sx }},{{ sy }} Q{{ ((sx + isle.map.x) / 2)|round(1) }},{{ (sy - 70)|round(1) }} {{ isle.map.x - 10 }},{{ isle.map.y }}" marker-end="url(#tmap-arrow)"/>
+                <text class="tmap__route-label" x="{{ sx + 4 }}" y="{{ sy + 22 }}">{{ 'Direct flights' if t.direct else 'Direct from Europe' }}</text>
+              {% endif %}
+              {% for leg in t.onward if leg.from_slug and by_slug.get(leg.from_slug) %}
+                {% set o = by_slug[leg.from_slug].map %}
+                {% set mx = (o.x + isle.map.x) / 2 %}{% set my = (o.y + isle.map.y) / 2 %}
+                {% set bend = 28 if leg.mode == 'ferry' else -28 %}
+                <path class="tmap__route tmap__route--{{ leg.mode }}" d="M{{ o.x }},{{ o.y }} Q{{ (mx + bend)|round(1) }},{{ (my - bend)|round(1) }} {{ isle.map.x }},{{ isle.map.y }}"/>
+              {% endfor %}
+            </g>
+          {% endfor %}
+
+          {# Markers: distinct pins with legible names #}
+          {% for isle in islands %}
+            {% set left = isle.map.label == 'left' %}
+            <g class="tmap__pin" data-slug="{{ isle.slug }}" tabindex="0" role="button" aria-pressed="false"
+               aria-label="{{ isle.name }}: show how to get there" transform="translate({{ isle.map.x }}, {{ isle.map.y }})">
+              <circle class="tmap__hit" r="22"/>
+              <circle class="tmap__halo" r="11"/>
+              <circle class="tmap__dot" r="5"/>
+              <text class="tmap__label" x="{{ -16 if left else 16 }}" y="5" text-anchor="{{ 'end' if left else 'start' }}">{{ isle.name }}</text>
+            </g>
+          {% endfor %}
+        </svg>
+        <ul class="tmap__legend" aria-label="Route types">
+          <li><span class="tmap__key tmap__key--direct"></span>{{ modes.direct }}</li>
+          <li><span class="tmap__key tmap__key--connecting"></span>{{ modes.connecting }}</li>
+          <li><span class="tmap__key tmap__key--ferry"></span>{{ modes.ferry }}</li>
+        </ul>
+      </div>
+
+      <div class="tmap__panel" id="tmap-panel" aria-live="polite">
+        <div class="tmap__overview" data-overview>
+          <h3 class="tmap__panel-title">Nine destinations, one team</h3>
+          <p>Most groups fly direct into one island and continue by short flight or boat. Choose an island to see its gateways and onward connections.</p>
+          <a href="{{ url_for('main.connect', topic='arrivals') }}#tab-brief" class="link-arrow">{{ connected.arrivals_link }} <span aria-hidden="true">→</span></a>
+        </div>
+
+        {% for isle in islands %}
+          {% set t = travel[isle.slug] %}
+          <article class="tmap__detail" data-detail="{{ isle.slug }}" aria-labelledby="tmap-{{ isle.slug }}">
+            <img class="tmap__img" src="{{ img('island.' ~ isle.slug ~ '.card') }}" alt="" loading="lazy" width="600" height="400">
+            <h3 class="tmap__panel-title" id="tmap-{{ isle.slug }}">{{ isle.name }}</h3>
+            <p class="tmap__line">{{ isle.headline }}</p>
+
+            <div class="tmap__block">
+              <h4 class="tmap__mode"><span class="tmap__key tmap__key--direct"></span>{{ modes.direct }}</h4>
+              {% if t.direct %}
+                <ul class="tmap__routes-list">
+                  {% for r in t.direct %}<li><span>{{ r.city }}</span><span>{{ r.time }}{% if r.seasonal %} · seasonal{% endif %}</span></li>{% endfor %}
+                </ul>
+              {% endif %}
+              {% if t.direct_note %}<p class="tmap__note">{{ t.direct_note }}</p>{% endif %}
+            </div>
+
+            {% for mode in ['connecting', 'ferry'] %}
+              {% set legs = t.onward|selectattr('mode', 'equalto', mode)|list %}
+              {% if legs %}
+                <div class="tmap__block">
+                  <h4 class="tmap__mode"><span class="tmap__key tmap__key--{{ mode }}"></span>{{ modes[mode] }}</h4>
+                  <ul class="tmap__routes-list">
+                    {% for leg in legs %}<li><span>From {{ leg.from }}</span><span>{{ leg.time }} · {{ leg.note }}</span></li>{% endfor %}
+                  </ul>
+                </div>
+              {% endif %}
+            {% endfor %}
+
+            <div class="tmap__links">
+              <a href="{{ url_for('main.island_detail', slug=isle.slug) }}" class="link-arrow">Explore {{ isle.name }} <span aria-hidden="true">→</span></a>
+              {% if t.code %}<a href="https://www.google.com/travel/flights?q=flights%20to%20{{ t.code }}" class="link-arrow" target="_blank" rel="noopener">{{ connected.schedules_link }} ({{ t.code }}) <span aria-hidden="true">↗</span></a>{% endif %}
+              <a href="{{ url_for('main.connect', topic='arrivals', island=isle.slug) }}#tab-brief" class="link-arrow">{{ connected.arrivals_link }} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <p class="tmap__disclaimer">{{ connected.disclaimer }}</p>
+  </div>
+</section>

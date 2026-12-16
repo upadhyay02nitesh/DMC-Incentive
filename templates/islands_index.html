@@ -3,14 +3,13 @@
 {% block body_class %}page-islands{% endblock %}
 
 {% block content %}
-{{ page_hero('island.st-barth.hero', 'EXPLORE OUR ISLANDS', explore.h2, index='IV') }}
+{{ page_hero('island.st-barth.hero', None, home.islands_h2, lede=home.islands_lede) }}
 
-<section class="atlas">
+<section class="atlas atlas--clean">
   <div class="shell">
     <nav class="atlas__index" aria-label="Jump to island" data-reveal>
-      <span class="atlas__index-label">{{ '%02d' % islands|length }} islands</span>
       <ul>
-        {% for isle in islands %}<li><a href="#isle-{{ isle.slug }}" data-scroll-to><sup>{{ '%02d' % loop.index }}</sup>{{ isle.name }}</a></li>{% endfor %}
+        {% for isle in islands %}<li><a href="#isle-{{ isle.slug }}" data-scroll-to>{{ isle.name }}</a></li>{% endfor %}
       </ul>
     </nav>
 
@@ -22,21 +21,23 @@
           </figure>
         </a>
         <div class="atlas-item__body">
-          <span class="atlas-item__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
-          <span class="eyebrow" data-reveal>{{ isle.full_name }}</span>
-          <h2 class="display-2" data-split>{{ isle.name }}</h2>
+          <h2 class="atlas-item__name" data-split>{{ isle.name }}</h2>
+          <p class="atlas-item__line" data-reveal>{{ isle.headline }}</p>
           <dl class="atlas-item__facts" data-reveal>
-            <div><dt>Access</dt><dd>{{ isle.access }}</dd></div>
             <div><dt>Suited to</dt><dd>{{ isle.suited_to }}</dd></div>
             {% if isle.gateway %}
               <div><dt>{{ isle.gateway.label }}</dt><dd>{{ isle.gateway.value }}</dd></div>
             {% endif %}
           </dl>
-          <a href="{{ url_for('main.island_detail', slug=isle.slug) }}" class="btn btn--line" data-magnetic data-reveal><span class="btn__label">Discover {{ isle.name }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          <div class="atlas-item__links" data-reveal>
+            <a href="{{ url_for('main.island_detail', slug=isle.slug) }}" class="btn btn--line" data-magnetic><span class="btn__label">Discover {{ isle.name }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+            <a href="{{ url_for('main.connected', island=isle.slug) }}#map" class="link-arrow">Getting there <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </article>
     {% endfor %}
   </div>
 </section>
 
+{% include "partials/contact_close.html" %}
 {% endblock %}

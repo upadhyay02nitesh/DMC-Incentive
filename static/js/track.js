@@ -6,9 +6,7 @@
 
   var MODULES = [
     ["#hero", "Hero"],
-    ["#region-map", "Regional Map"],
-    ["#getting-there", "Getting There"],
-    ["#itinerary", "Itinerary"],
+    ["#map", "Regional Map"],
     ["#signature", "Signature Experiences"],
     ["#island-intro", "Island Detail"],
   ];

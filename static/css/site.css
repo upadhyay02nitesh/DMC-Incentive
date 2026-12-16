@@ -58,9 +58,11 @@
   --grad-sunset: linear-gradient(95deg, #F2D3DE 0%, #D4B483 38%, #C9809A 78%, #B49B6B 100%);
 
   /* type families */
-  /* Cormorant Garamond echoes the logo's classical capitals; its small
-     x-height is why the display scale runs a little larger than before. */
-  --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+  /* Heading typeface (revision brief, Dec 2026): two treatments for review.
+     A = Fraunces with its soft axis (default); B = Newsreader. ?type=b previews B. */
+  --serif: 'Fraunces', 'Times New Roman', serif;
+  --serif-soft: "SOFT" 100, "opsz" 144;
+  --closing: #3A2D35;     /* dark taupe from the footer reference: closing area + footer */
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* layout */
@@ -70,9 +72,9 @@
   --section-sm: clamp(38px, 4.4vw, 70px);
 
   /* display scale — every heading on every page resolves to one of these */
-  --h1: clamp(37px, 5vw, 78px);
-  --h2: clamp(29px, 3.15vw, 50px);
-  --h3: clamp(21px, 1.75vw, 28px);
+  --h1: clamp(34px, 4.6vw, 70px);
+  --h2: clamp(27px, 2.8vw, 44px);
+  --h3: clamp(19px, 1.55vw, 25px);
   --radius: 4px;
   --radius-lg: 14px;
   --header-h: 88px;
@@ -711,7 +713,7 @@ html:not(.js) .inquiry-fab { transform: none; }
 /* ---------------------------------------------------------------------------
    Footer
    --------------------------------------------------------------------------- */
-.site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--abyss); color: var(--ivory); }
+.site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--closing); color: var(--ivory); }
 .site-footer__waves { position: absolute; left: 0; top: 0; width: calc(100% + 480px); height: 640px; z-index: -1; pointer-events: none; }
 .site-footer__waves path { fill: none; stroke: rgba(226, 184, 199, .12); stroke-width: 1; }
 .site-footer__waves path:nth-child(3n) { stroke: rgba(232, 181, 199, .16); }

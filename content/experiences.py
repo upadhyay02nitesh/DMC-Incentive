@@ -115,49 +115,39 @@ EXPERIENCE_BY_SLUG = {e["slug"]: e for e in EXPERIENCES}
 # "image" is a content/media.py key.
 # ---------------------------------------------------------------------------
 SIGNATURE_INTRO = {
-    "kicker": "SIGNATURE EXPERIENCES",
-    "h2": "Moments only the islands can give",
-    "lede": "A few of the experiences our local hosts love to share, adapted to your group.",
+    "h1": "Signature Experiences",
+    "lede": "Some of the best parts of a trip start with an introduction. Meet a captain who turns a day on the water into a team challenge, a perfumer who helps you make something of your own, or a host who invites you to slow down after dark.",
+    "enquire": "Ask about this experience",
 }
 
 SIGNATURE_EXPERIENCES = [
     {
-        "slug": "the-hunt-starts-at-the-dock",
+        "slug": "speedboat-treasure-hunt",
         "island": "Guadeloupe",
-        "title": "The Hunt Starts at the Dock",
+        "title": "Speedboat treasure hunt",
         "subtitle": "A speedboat treasure hunt",
         "image": "signature.treasure-hunt",
-        "body": [
-            "The first clue is waiting when your team reaches the dock. From there, guests board speedboats with their captains and follow a trail of riddles and challenges between stops.",
-            "Each solved clue points to the next part of the coast, with one final find to bring the teams back together.",
-        ],
-        "planner_label": "For planners",
-        "planner_note": "An incentive or team-building outing. We adapt the route, challenges and boat rotations to the group and sea conditions.",
+        "body": ["The first clue is waiting at the dock. Teams go out with local captains and solve challenges between stops."],
+        "planner_note": "We adapt the route and boat rotations to the group.",
     },
     {
-        "slug": "a-scent-only-you-could-make",
+        "slug": "private-perfume-atelier",
         "island": "Saint Martin",
-        "title": "A Scent Only You Could Make",
+        "title": "Private perfume atelier",
         "subtitle": "A private perfumery atelier on French Saint Martin",
         "image": "signature.scent-atelier",
-        "body": [
-            "The morning begins at A Scent of Art, an intimate perfume and art atelier. Judith grew up in a small village near Cologne and trained as a geographer. A painter by passion, she moved to Saint Martin two decades ago and taught herself perfumery after discovering how naturally scent and art belonged together.",
-            "Judith opens her library of essences and guides guests through bright top notes, the heart and the lingering base. Work with vetiver, vanilla and tropical flowers to compose and name your own fragrance. It's poured into a bottle Judith paints by hand. She keeps the formula so you can reorder it for years to come.",
-        ],
-        "planner_label": "At the atelier or at your venue",
-        "planner_note": "Judith also hosts private workshops off-site. She speaks German, Dutch and English. A personal touch for incentive groups, retreats and wedding weekends.",
+        "body": ["Blend a fragrance with Judith at A Scent of Art and take it home in a hand-painted bottle."],
+        "planner_note": "Ask about a visit to her atelier or a workshop at your venue.",
     },
     {
-        "slug": "when-the-stars-come-out",
+        "slug": "an-evening-under-the-stars",
         "island": "St. Barth",
-        "title": "When the Stars Come Out",
-        "subtitle": "Private stargazing & sound healing in St. Barth",
+        "title": "An evening under the stars",
+        "subtitle": "Private stargazing and sound healing in St. Barth",
         "image": "signature.stargazing",
-        "body": [
-            "As evening settles over St. Barth, gather outdoors with a private astrologer and sound healer. Look up together as your host guides you through what's visible in the sky and shares the astrological stories behind the evening.",
-            "Then settle in for a gentle sound session, with the tones of singing bowls carrying into the night.",
-        ],
-        "planner_label": "For planners",
-        "planner_note": "An evening for small retreat or private groups at a private venue. Sky visibility depends on the weather and moonlight.",
+        "body": ["Spend an evening with a private host who shares stories about the night sky and leads a sound session."],
+        "planner_note": "This works best for small groups, with the venue and weather in mind.",
     },
 ]
+
+SIGNATURE_BY_SLUG = {e["slug"]: e for e in SIGNATURE_EXPERIENCES}

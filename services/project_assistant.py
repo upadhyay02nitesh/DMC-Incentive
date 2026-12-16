@@ -93,11 +93,10 @@ ask, explain that every programme is quoted individually once the brief is in.
 
 REQUEST_TYPE_HINTS = [
     ("Destination Wedding", ("wedding", "marriage", "mariage", "elopement", "vow renewal")),
-    ("Social Celebration", ("birthday", "anniversary", "reunion", "celebration", "anniversaire", "fête", "célébration")),
-    ("Retreat", ("retreat", "offsite", "off-site", "retraite", "wellness", "villa takeover")),
+    ("Private Celebration", ("birthday", "anniversary", "reunion", "celebration", "anniversaire", "fête", "célébration")),
+    ("Corporate Retreat", ("retreat", "offsite", "off-site", "retraite", "wellness", "villa takeover")),
     ("Meetings & Incentives", ("incentive", "reward", "meeting", "summit", "conference", "congrès",
                                "convention", "réunion", "séminaire", "récompense")),
-    ("Corporate Event", ("activation", "launch", "lancement", "gala", "corporate", "brand", "marque")),
 ]
 
 BUDGET_BANDS = [

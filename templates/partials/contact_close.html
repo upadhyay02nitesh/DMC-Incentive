@@ -1,0 +1,11 @@
+{# Closing enquiry area, directly above the footer and in its colour (#3A2D35).
+   Optional: set close_heading / close_text before including to change the copy. #}
+{% from "partials/contact_buttons.html" import contact_buttons with context %}
+<section class="closing" aria-labelledby="closing-title">
+  <div class="shell closing__inner">
+    <h2 class="closing__title" id="closing-title" data-split>{{ close_heading or closing.h2 }}</h2>
+    <p class="closing__text" data-reveal>{{ close_text or closing.body }}</p>
+    {{ contact_buttons(dark=True) }}
+    <a href="{{ url_for('main.connect') }}" class="link-arrow link-arrow--light closing__more">Share your brief, send an RFP or book a call <span aria-hidden="true">→</span></a>
+  </div>
+</section>

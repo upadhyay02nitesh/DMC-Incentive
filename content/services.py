@@ -1,31 +1,25 @@
 """Service lines (from the catalogue), plus the immersive 12-step arrival-to-departure journey."""
 
-# The four service lines from the catalogue ("What we do"). Items may be a
-# plain name or a (name, description) pair; designed_around_you.html renders both.
+# Revision brief (Dec 2026). PLAN: the four event types, each with the anchor id
+# the homepage links to on /designed-around-you. HANDLE: what we manage locally.
+PLAN = [
+    ("meetings-incentives", "Meetings & Incentives", "We source hotels and meeting spaces, arrange group activities, and coordinate dinners, gala evenings and event production."),
+    ("corporate-retreats", "Corporate Retreats", "We find the right villa or hotel and arrange working sessions, shared meals and experiences that give the team time together."),
+    ("destination-weddings", "Destination Weddings", "We work with couples and their planners on venues, guest logistics, welcome events, décor and production through the farewell."),
+    ("private-celebrations", "Private Celebrations", "We bring together the venue, private dining, entertainment and guest arrangements for birthdays, anniversaries and reunions."),
+]
+
+HANDLE = [
+    ("Venues and stays", "Hotel room blocks, villas, meeting spaces, event venues and supplier sourcing."),
+    ("Guest logistics", "Flight and transfer planning, airport welcomes, ground transport, ferries and private charters."),
+    ("Experiences and production", "Dining, activities, décor, entertainment, audiovisual, branding and signage."),
+    ("On-site coordination", "Supplier briefings, guest requirements, event timing and last-minute changes. Your dedicated contact keeps you informed and coordinates the team on the ground."),
+]
+
+# Same content as (heading, [(name, description)]) for the assistant's knowledge.
 SERVICE_CATEGORIES = [
-    (
-        "Private Groups & Destination Events",
-        [
-            ("Meetings & Incentives", "From leadership meetings to reward trips, we pair the right hotel or venue with time to explore and a dinner worth dressing up for."),
-            ("Retreats", "Villa takeovers, working sessions, guided time outdoors and quiet moments built in for the group."),
-            ("Destination Weddings", "Welcome drinks, ceremony settings, reception production and the transfers that get everyone there together."),
-            ("Social Celebrations", "Birthdays, anniversaries and reunions shaped around the people you want at the table."),
-        ],
-    ),
-    (
-        "What We Handle",
-        [
-            "Itinerary Design",
-            "Hotels & Villas",
-            "Transfers",
-            "Dining & Activities",
-            "Supplier Coordination",
-            "Event Production & Décor",
-            "Entertainment & Audiovisual",
-            "Branding & Signage",
-            "On-site Coordination",
-        ],
-    ),
+    ("What we plan", [(title, body) for _, title, body in PLAN]),
+    ("What we handle on the island", HANDLE),
 ]
 
 JOURNEY = [

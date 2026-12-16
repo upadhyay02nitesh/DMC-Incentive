@@ -15,10 +15,9 @@ from content.islands import ISLANDS
 # first option is the "Select…" prompt; DataRequired rejects it.
 REQUEST_TYPES = [
     ("Meetings & Incentives", "Meetings & Incentives"),
-    ("Retreat", "Retreat"),
+    ("Corporate Retreat", "Corporate Retreat"),
     ("Destination Wedding", "Destination Wedding"),
-    ("Social Celebration", "Social Celebration"),
-    ("Corporate Event", "Corporate Event"),
+    ("Private Celebration", "Private Celebration"),
     ("Something else", "Something else"),
 ]
 

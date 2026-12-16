@@ -3,48 +3,33 @@
 {% block body_class %}page-journey{% endblock %}
 
 {% block content %}
-{{ page_hero('signature.treasure-hunt', 'YOUR CARIBBEAN JOURNEY', 'Endless Creations', index='V') }}
+{{ page_hero('signature.treasure-hunt', None, signature_intro.h1) }}
 
-{% include "partials/signature.html" %}
-
-<section class="chapters">
-  <div class="shell chapters__grid">
-    <aside class="chapters__index">
-      <nav class="chapters__sticky" aria-label="Experience chapters">
-        <span class="eyebrow">{{ experiences|length }} chapters</span>
-        <ol>
-          {% for exp in experiences %}
-            <li><a href="#{{ exp.slug }}" class="chapters__link {{ 'is-active' if loop.first }}" data-chapter-link="{{ exp.slug }}" data-scroll-to><span>{{ '%02d' % loop.index }}</span>{{ exp.title }}</a></li>
-          {% endfor %}
-        </ol>
-      </nav>
-    </aside>
-
-    <div class="chapters__body">
-      {% for exp in experiences %}
-        <article class="chapter" id="{{ exp.slug }}" data-chapter>
-          <header class="chapter__head">
-            <span class="chapter__num" aria-hidden="true">{{ '%02d' % loop.index }}</span>
-            <h2 class="display-2" data-split>{{ exp.title }}</h2>
-          </header>
-          <div class="chapter__text prose">
-            {% for p in exp.body[:1] %}<p data-reveal class="{{ 'chapter__lead' if loop.first }}">{{ p | md_bold }}</p>{% endfor %}
-          </div>
-          <div class="mosaic mosaic--v{{ loop.index0 % 3 }}">
-            {% for i in range(1, 4) %}
-              <figure class="mosaic__item mosaic__item--{{ i }}" data-clip>
-                <img src="{{ img('experience.' ~ exp.slug ~ '.' ~ i) }}" alt="{{ exp.title }} · image {{ i }}" loading="lazy" width="1400" height="933" data-parallax="{{ [6, -6, 10, -4, 8, -8][i - 1] }}">
-              </figure>
-            {% endfor %}
-          </div>
-        </article>
-      {% endfor %}
-    </div>
+<section class="story-intro">
+  <div class="shell story-intro__inner">
+    <p class="story-intro__lead" data-reveal>{{ signature_intro.lede }}</p>
   </div>
 </section>
 
-{% endblock %}
+{# The signature experiences are the whole page #}
+<section class="sig-list">
+  <div class="shell">
+    {% for sig in signature %}
+      <article class="sig-row {{ 'sig-row--flip' if loop.index is even }}" id="{{ sig.slug }}">
+        <figure class="sig-row__media" data-clip>
+          <img src="{{ img(sig.image) }}" alt="{{ sig.title }}, {{ sig.island }}" loading="lazy" width="1200" height="900">
+        </figure>
+        <div class="sig-row__body">
+          <span class="sig-row__place" data-reveal>{{ sig.island }}</span>
+          <h2 class="sig-row__title" data-split>{{ sig.title }}</h2>
+          {% for p in sig.body %}<p data-reveal>{{ p }}</p>{% endfor %}
+          {% if sig.planner_note %}<p class="sig-row__note" data-reveal>{{ sig.planner_note }}</p>{% endif %}
+          <a href="{{ url_for('main.connect', experience=sig.slug) }}#tab-brief" class="btn btn--gold" data-reveal><span class="btn__label">{{ signature_intro.enquire }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
 
-{% block scripts %}
-<script src="{{ url_for('static', filename='js/chapters.js') }}" defer></script>
+{% include "partials/contact_close.html" %}
 {% endblock %}

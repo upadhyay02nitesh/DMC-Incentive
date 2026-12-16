@@ -22,31 +22,31 @@ PAGES = {
         "image": "island.saint-martin.hero",
     },
     "main.where_it_all_begins": {
-        "title": f"Our Story · Your People on the Islands · {BRAND}",
+        "title": f"Our Story · Your Caribbean Partner · {BRAND}",
         "description": (
-            "The DMC Caribbean is a boutique destination management company: one dedicated point of "
-            "contact, and local hosts, captains, chefs and makers across nine islands."
+            "Saint Martin is home to The DMC Caribbean: a local partner planners speak to directly, "
+            "with the island relationships to find out what will work for your group."
         ),
-        "image": "island.saint-martin.the-island",
-        "crumb": "Where It All Begins",
+        "image": "story.hero",
+        "crumb": "Our Story",
     },
     "main.designed_around_you": {
-        "title": f"Incentives, Retreats & Destination Weddings · {BRAND}",
+        "title": f"Meetings, Incentives & Private Events · {BRAND}",
         "description": (
             "Meetings and incentives, retreats, destination weddings and social celebrations in the "
             "Caribbean, with hotels, transfers, production and on-site coordination."
         ),
-        "image": "island.barbados.the-island",
+        "image": "wwd.hero",
         "crumb": "What We Do",
     },
     "main.connected": {
-        "title": f"Caribbean Air Access & Direct Flights · {BRAND}",
+        "title": f"Getting Here · Flights & Island Connections · {BRAND}",
         "description": (
             "How your group reaches the Caribbean: direct flights from North America, plus ferry, "
             "flight and charter links between the islands we serve."
         ),
         "image": "island.british-virgin-islands.hero",
-        "crumb": "Connected to the Caribbean",
+        "crumb": "Connected",
     },
     "main.islands_index": {
         "title": f"Nine Caribbean Destinations · {BRAND}",
@@ -55,7 +55,7 @@ PAGES = {
             "Martinique: nine places to begin your group programme."
         ),
         "image": "island.st-barth.hero",
-        "crumb": "Explore Our Islands",
+        "crumb": "Islands",
     },
     "main.journey": {
         "title": f"Signature Caribbean Experiences · {BRAND}",
@@ -64,31 +64,13 @@ PAGES = {
             "Caribbean experiences for groups, retreats and wedding weekends."
         ),
         "image": "signature.treasure-hunt",
-        "crumb": "Your Caribbean Journey",
-    },
-    "main.endless_creations": {
-        "title": f"Why the Caribbean for Groups & Events · {BRAND}",
-        "description": (
-            "Why choose the Caribbean for incentives, retreats and celebrations: direct air access, "
-            "easy island connections, rich cultures and unforgettable settings."
-        ),
-        "image": "island.grenada.experiences",
-        "crumb": "Endless Creations",
-    },
-    "main.envision": {
-        "title": f"Sample Caribbean Itinerary · {BRAND}",
-        "description": (
-            "See how a five-day Caribbean programme could unfold, from a private welcome to a gala "
-            "evening, then tell us about your group."
-        ),
-        "image": "itinerary.day4",
-        "crumb": "Envision Your Experience",
+        "crumb": "Experiences",
     },
     "main.connect": {
-        "title": f"Contact Us · Event Brief & RFP · {BRAND}",
+        "title": f"Let's Connect · Tell Us What You're Planning · {BRAND}",
         "description": (
-            "Tell us who you're bringing together. Share an event brief, upload an RFP or request a "
-            "callback, and we'll find the right island for your group."
+            "Tell us what you're planning. Share your brief, send an RFP or book a call, or email and "
+            "message us on WhatsApp directly."
         ),
         "image": "island.anguilla.hero",
         "crumb": "Let's Connect",

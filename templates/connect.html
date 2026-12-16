@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "partials/contact_buttons.html" import contact_buttons with context %}
 {% block body_class %}page-connect{% endblock %}
 {% macro field(f, wide=False) %}
 <div class="field {{ 'field--wide' if wide }} {{ 'has-error' if f.errors }}">
@@ -42,11 +43,9 @@
 <section class="connect">
   <div class="connect__intro">
     <div class="connect__intro-inner">
-      <div class="page-hero__meta hero-rise" style="--d:.2s">
-        <span class="page-hero__index">VIII</span>
-        <span class="eyebrow eyebrow--light">{{ nav_cta.label }}</span>
-      </div>
-      <h1 class="visually-hidden">{{ nav_cta.label }}</h1>
+      <h1 class="connect__title hero-rise" style="--d:.2s">{{ content.h1 }}</h1>
+      <p class="connect__lede hero-rise" style="--d:.35s">{{ content.intro }}</p>
+      <div class="hero-rise" style="--d:.5s">{{ contact_buttons() }}</div>
 
       <div class="connect-card">
       {% if contact.partner %}
@@ -57,11 +56,11 @@
 
       <div class="contact-list hero-rise" style="--d:.6s">
         <div class="contact-list__row">
-          <span class="contact-list__label">E-MAIL</span>
+          <span class="contact-list__label">Email</span>
           <a href="mailto:{{ contact.email }}" class="contact-list__value contact-list__value--nowrap link-line">{{ contact.email }}</a>
         </div>
         <div class="contact-list__row">
-          <span class="contact-list__label">{{ 'WHATSAPP' if contact.whatsapp else 'CALL US' }}</span>
+          <span class="contact-list__label">{{ 'WhatsApp' if contact.whatsapp else 'Phone' }}</span>
           {% if contact.whatsapp %}
             <a href="https://wa.me/{{ contact.whatsapp }}" class="contact-list__value link-line" target="_blank" rel="noopener">{{ contact.phone }}</a>
           {% else %}
@@ -70,13 +69,13 @@
         </div>
         {% if contact.instagram %}
         <div class="contact-list__row">
-          <span class="contact-list__label">INSTAGRAM</span>
+          <span class="contact-list__label">Instagram</span>
           <a href="{{ contact.instagram.url }}" class="contact-list__value link-line" target="_blank" rel="noopener">{{ contact.instagram.handle }}</a>
         </div>
         {% endif %}
         {% if contact.address %}
         <div class="contact-list__row">
-          <span class="contact-list__label">ADDRESS</span>
+          <span class="contact-list__label">Address</span>
           <span class="contact-list__value">{{ contact.address }}</span>
         </div>
         {% endif %}
@@ -91,14 +90,12 @@
 
   <div class="connect__form">
     <div class="connect__form-inner">
-      <span class="eyebrow">Get in touch</span>
-      <h2 class="display-2">Share your ambitions</h2>
-      <p class="lede">{{ content.form_intro }}</p>
+      <h2 class="connect__form-title">How would you like to start?</h2>
 
       <div class="tabs" role="tablist" aria-label="Ways to connect" id="connectTabs">
-        {% for key, label in [('brief', 'Submit an Event Brief'), ('rfp', 'Upload an RFP'), ('call', 'Schedule a Call')] %}
+        {% for key, label in content.tabs.items() %}
           <button class="tab {{ 'is-active' if active_tab == key }}" type="button" role="tab" id="tab-{{ key }}-btn" aria-controls="tab-{{ key }}" aria-selected="{{ 'true' if active_tab == key else 'false' }}" tabindex="{{ '0' if active_tab == key else '-1' }}" data-tab="tab-{{ key }}">
-            <span class="tab__num">{{ '%02d' % loop.index }}</span>{{ label }}
+            {{ label }}
           </button>
         {% endfor %}
         <span class="tabs__ink" aria-hidden="true"></span>
@@ -107,7 +104,7 @@
       <div class="tab-panels">
         <div class="tab-pane {{ 'is-active' if active_tab == 'brief' }}" id="tab-brief" role="tabpanel" aria-labelledby="tab-brief-btn" {{ 'hidden' if active_tab != 'brief' }}>
           {% if brief_success %}
-            {{ success('Got your brief.', "We've received your event details and will be in touch within 24 hours.", ['Our team reviews your requirements', 'We schedule a discovery call', 'You receive a tailored proposal']) }}
+            {{ success('Thank you, we have your brief.', "We'll read it properly and reply personally within one business day.", ['Our team reviews your requirements', 'We schedule a discovery call', 'You receive a tailored proposal']) }}
           {% else %}
             <form method="post" action="{{ url_for('inquiry.brief') }}" class="js-validate form-grid" novalidate>
               {{ brief_form.hidden_tag() }}
@@ -124,7 +121,7 @@
               {{ select_field(brief_form.budget, required=true) }}
               {{ field(brief_form.message, wide=True, rows=4) }}
               <div class="form-grid__foot">
-                <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Submit Event Brief</span><span class="btn__arrow" aria-hidden="true">→</span></button>
+                <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Send my brief</span><span class="btn__arrow" aria-hidden="true">→</span></button>
               </div>
             </form>
           {% endif %}
@@ -132,7 +129,7 @@
 
         <div class="tab-pane {{ 'is-active' if active_tab == 'rfp' }}" id="tab-rfp" role="tabpanel" aria-labelledby="tab-rfp-btn" {{ 'hidden' if active_tab != 'rfp' }}>
           {% if rfp_success %}
-            {{ success('RFP received.', "Your document has been forwarded to our proposals team. We'll follow up with next steps shortly.", ['Our team reviews your RFP in detail', 'We clarify any open questions with you', 'You receive a formal response ahead of your deadline']) }}
+            {{ success('Thank you, we have your RFP.', "We'll review it and come back to you with any questions before we respond.", ['Our team reviews your RFP in detail', 'We clarify any open questions with you', 'You receive a formal response ahead of your deadline']) }}
           {% else %}
             <form method="post" action="{{ url_for('inquiry.rfp') }}" enctype="multipart/form-data" class="js-validate form-grid" novalidate>
               {{ rfp_form.hidden_tag() }}
@@ -152,7 +149,7 @@
                 {% if rfp_form.rfp_file.errors %}<span class="field__error">{{ rfp_form.rfp_file.errors[0] }}</span>{% endif %}
               </div>
               <div class="form-grid__foot">
-                <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Upload RFP</span><span class="btn__arrow" aria-hidden="true">→</span></button>
+                <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Send my RFP</span><span class="btn__arrow" aria-hidden="true">→</span></button>
               </div>
             </form>
           {% endif %}
@@ -162,7 +159,7 @@
           {% set booking_frame = teams_booking_url|booking_embed %}
           <div class="call-grid {{ 'call-grid--embed' if booking_frame }}">
             <div class="call-card">
-              <span class="eyebrow">01 · Book a time</span>
+              <h3 class="call-card__title">Book a time</h3>
               {% if booking_frame %}
                 {# Zoho Bookings' /portal-embed page allows framing, so the
                    calendar books in place; the link below is the fallback. #}
@@ -192,9 +189,9 @@
             </div>
 
             <div class="call-card">
-              <span class="eyebrow">02 · Request a callback</span>
+              <h3 class="call-card__title">Request a callback</h3>
               {% if callback_success %}
-                {{ success('Callback requested.', "We've received your request and will reach out shortly to schedule a time.", []) }}
+                {{ success('Thank you, we\'ll call you back.', "We'll be in touch shortly to find a time that suits you.", []) }}
               {% else %}
                 <form method="post" action="{{ url_for('inquiry.callback') }}" class="js-validate form-grid form-grid--single" novalidate>
                   {{ callback_form.hidden_tag() }}

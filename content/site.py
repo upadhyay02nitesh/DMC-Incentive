@@ -66,16 +66,14 @@ def tracking_script_for(host):
 # display-case label used in the full-screen menu; "image" is a
 # content/media.py key previewed when the item is hovered.
 NAV = [
-    {"label": "WHERE IT ALL BEGINS", "title": "Where It All Begins", "endpoint": "main.where_it_all_begins", "short": "OUR STORY", "image": "island.saint-martin.the-island"},
-    {"label": "WHAT WE DO", "title": "What We Do", "endpoint": "main.designed_around_you", "short": "WHAT WE DO", "image": "island.barbados.the-island"},
-    {"label": "CONNECTED TO THE CARIBBEAN", "title": "Connected to the Caribbean", "endpoint": "main.connected", "short": "CONNECTED", "image": "island.british-virgin-islands.hero"},
-    {"label": "EXPLORE OUR ISLANDS", "title": "Explore Our Islands", "endpoint": "main.islands_index", "short": "ISLANDS", "has_dropdown": True, "image": "island.st-barth.hero"},
-    {"label": "YOUR CARIBBEAN JOURNEY", "title": "Your Caribbean Journey", "endpoint": "main.journey", "short": "EXPERIENCES", "image": "signature.treasure-hunt"},
-    {"label": "ENDLESS CREATIONS", "title": "Endless Creations", "endpoint": "main.endless_creations", "short": "WHY CARIBBEAN", "image": "island.grenada.experiences"},
-    {"label": "ENVISION YOUR EXPERIENCE", "title": "Envision Your Experience", "endpoint": "main.envision", "short": "ENVISION", "image": "itinerary.day4"},
+    {"label": "Our Story", "title": "Our Story", "endpoint": "main.where_it_all_begins", "short": "Our Story", "image": "story.hero"},
+    {"label": "What We Do", "title": "What We Do", "endpoint": "main.designed_around_you", "short": "What We Do", "image": "wwd.hero"},
+    {"label": "Connected", "title": "Connected", "endpoint": "main.connected", "short": "Connected", "image": "island.british-virgin-islands.hero"},
+    {"label": "Islands", "title": "Islands", "endpoint": "main.islands_index", "short": "Islands", "has_dropdown": True, "image": "island.st-barth.hero"},
+    {"label": "Experiences", "title": "Experiences", "endpoint": "main.journey", "short": "Experiences", "image": "signature.treasure-hunt"},
 ]
 
-NAV_CTA = {"label": "LET'S CONNECT", "endpoint": "main.connect"}
+NAV_CTA = {"label": "Let's Connect", "endpoint": "main.connect"}
 
 DESCRIPTOR = "Destination Specialists"
 
@@ -103,10 +101,10 @@ CTA_BANDS = {
 }
 
 HERO = {
-    "headline": "Come Together in the Caribbean",
-    "lines": ["Come together", "in the", "Caribbean."],
-    "primary_cta": ("Explore Our Islands", "main.islands_index"),
-    "secondary_cta": ("Submit an Event Brief", "main.connect"),
+    "headline": "We’ll meet you in the Caribbean.",
+    "sub": "From incentive trips to wedding weekends, you’ll have a local team who knows your plans and takes care of your guests.",
+    "primary_cta": ("Explore the islands", "main.islands_index"),
+    "secondary_cta": ("Share your brief", "main.connect"),
     "scenes": [
         ("arrival", "Arrival on the islands: a private welcome"),
         ("meeting", "Meetings and working sessions, island-side"),
@@ -116,6 +114,79 @@ HERO = {
 }
 
 # ---------------------------------------------------------------------------
+# Homepage sections (revision brief, Dec 2026)
+# ---------------------------------------------------------------------------
+HOME = {
+    "intro_h2": "The Caribbean is home",
+    "intro": "From Saint Martin, we plan incentive trips, corporate gatherings, retreats, weddings and celebrations across nine Caribbean destinations. You’ll have one local point of contact who knows your plans, brings the right people together and takes care of your guests while they’re here.",
+    "contact_h2": "Your point of contact on the island",
+    "contact": "Ask us what will work for your group, from the right venue to getting everyone there on time. We’ll speak to the people involved, give you a straight answer and keep you updated. If plans change on the day, you’ll know exactly who to call.",
+    "contact_link": "Read our story",
+    "islands_h2": "Explore the islands",
+    "islands_lede": "Explore the nine Caribbean destinations where we work.",
+    "wwd_h2": "What we do",
+    "wwd": "We find the venue, coordinate the suppliers and make sure your guests get where they need to be. We’re there for setup, oversee the event on site and handle changes as they come up. You’ll have one person to speak to from the first site visit through the last transfer.",
+    "wwd_button": "Explore our services",
+    "signature_h2": "Signature Experiences",
+    "signature": "Some of the best parts of a trip start with an introduction: a captain, a perfumer, a host who invites you to slow down after dark.",
+    "signature_link": "See the experiences",
+}
+
+# Direct contact buttons, used near the close of pages and on /lets-connect.
+CONTACT_ACTIONS = {
+    "email_label": "Email us",
+    "whatsapp_label": "Message us on WhatsApp",
+}
+
+# The dark closing enquiry area above the footer (partials/contact_close.html).
+CLOSING = {
+    "h2": "Tell us what you’re planning",
+    "body": "A rough guest count and a few details are enough to start. You’ll hear back from a person, not an inbox.",
+}
+
+# ---------------------------------------------------------------------------
+# Our Story (revision brief, Dec 2026)
+# ---------------------------------------------------------------------------
+OUR_STORY = {
+    "h1": "Your Caribbean partner, on the ground",
+    "intro": [
+        "Saint Martin is home to The DMC Caribbean. It’s where we’ve built the relationships we draw on when a planner asks what will work for their group. We can pick up the phone, ask the right questions and find out what’s possible.",
+        "We give planners a local partner they can speak to directly. Once we know your brief, we bring in the people who fit it and keep you in the loop while we get the details sorted.",
+    ],
+    "expect_h2": "What you can expect from us",
+    "expect": [
+        "We’ll listen to what matters to you and your guests. If a venue is a great fit, we’ll tell you why. If a transfer is likely to take longer than expected, we’ll say so early. When something changes, we’ll explain the options and follow through on the decision.",
+        "We want you to feel looked after, too. You should know where things stand, feel comfortable asking questions and have a person here who cares how the event goes.",
+    ],
+    "close_h2": "Talk to us directly",
+    "close": "Email or message us on WhatsApp, and you’ll be speaking to the person who plans your programme.",
+}
+
+# ---------------------------------------------------------------------------
+# What We Do page (revision brief, Dec 2026); services in content/services.py
+# ---------------------------------------------------------------------------
+WHAT_WE_DO = {
+    "h1": "Meetings, incentives and private events",
+    "intro": "You can come to us with a full brief or just a destination and a guest count. We’ll help you work out what’s possible, bring in the right local teams and stay with the programme through the final transfer.",
+    "plan_h2": "What we plan",
+    "handle_h2": "What we handle on the island",
+}
+
+# ---------------------------------------------------------------------------
+# Connected page (revision brief, Dec 2026)
+# ---------------------------------------------------------------------------
+CONNECTED = {
+    "h1": "Getting here",
+    "intro": "Tell us where your guests are coming from and when you need everyone together. We’ll help you work through arrival airports, onward connections and transfers so the group gets where it needs to be.",
+    "map_h2": "Choose an island",
+    "map_hint": "Select an island by name or on the map to see how your guests get there.",
+    "arrivals_link": "Ask us about group arrivals",
+    "schedules_link": "Check current schedules",
+    "disclaimer": "Routes and times are a planning guide. Services change by season, so we confirm every leg when we plan your arrivals.",
+}
+
+# ---------------------------------------------------------------------------
+# Homepage intro# ---------------------------------------------------------------------------
 # Homepage intro
 # ---------------------------------------------------------------------------
 HOME_INTRO = {
@@ -245,6 +316,9 @@ ENVISION = {
 # LET'S CONNECT
 # ---------------------------------------------------------------------------
 CONNECT = {
+    "h1": "Tell us what you’re planning",
+    "intro": "If you already have a brief, send it over. If you’re still deciding on an island or working out the dates, tell us where you are in the process. A rough guest count and a few details are enough to start.",
+    "tabs": {"brief": "Share your brief", "rfp": "Send an RFP", "call": "Book a call"},
     "h2": "See you on the islands",
     "paragraphs": [
         "Thank you for spending a little time in our corner of the Caribbean. I'd love to hear who you're bringing together and what you're dreaming up.",

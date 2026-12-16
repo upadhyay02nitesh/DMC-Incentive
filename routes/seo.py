@@ -19,8 +19,6 @@ SITEMAP_ENDPOINTS = [
     "main.connected",
     "main.islands_index",
     "main.journey",
-    "main.endless_creations",
-    "main.envision",
     "main.connect",
 ]
 

@@ -3,22 +3,17 @@
 {% block body_class %}page-connected{% endblock %}
 
 {% block content %}
-{{ page_hero('island.british-virgin-islands.hero', 'CONNECTED TO THE CARIBBEAN', 'Effortless connections\nacross the region', index='III') }}
+{{ page_hero('island.british-virgin-islands.hero', None, connected.h1) }}
 
-<section class="facts facts--light" aria-label="Access at a glance">
-  <div class="shell facts__grid" style="--facts: {{ facts|length }}">
-    {% for f in facts %}
-      <div class="fact" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
-        <span class="fact__value" data-count="{{ f.value }}">{{ '%02d' % f.value }}</span>
-        <span class="fact__label">{{ f.label }}</span>
-      </div>
-    {% endfor %}
+<section class="story-intro">
+  <div class="shell story-intro__inner">
+    <p class="story-intro__lead" data-reveal>{{ connected.intro }}</p>
   </div>
 </section>
 
-{% include "partials/map_region.html" %}
-{% include "partials/getting_there.html" %}
+{% include "partials/travel_map.html" %}
 
+{% include "partials/contact_close.html" %}
 {% endblock %}
 
 {% block scripts %}

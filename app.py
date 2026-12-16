@@ -148,6 +148,10 @@ def create_app(config_class=Config):
             "cta_bands": site_content.CTA_BANDS,
             "footer": site_content.FOOTER,
             "contact": site_content.CONTACT,
+            "contact_actions": site_content.CONTACT_ACTIONS,
+            "closing": site_content.CLOSING,
+            # Heading typeface treatment for review: ?type=b previews option B.
+            "type_style": request.args.get("type") if request.args.get("type") in ("a", "b") else "a",
             "socials": site_content.SOCIALS,
             "hero_video_files": _hero_video_files(),
             # Per-domain visitor tracking; empty off the live domains.

@@ -16,10 +16,11 @@
   </div>
   <div class="page-hero__shade" aria-hidden="true"></div>
   <div class="shell page-hero__content">
+    {% if kicker %}
     <div class="page-hero__meta hero-rise" style="--d:.2s">
-      {% if index %}<span class="page-hero__index">{{ index }}</span>{% endif %}
       <span class="eyebrow eyebrow--light">{{ kicker }}</span>
     </div>
+    {% endif %}
     <h1 class="display-1 hero-lines">{% for line in heading.split('\n') %}<span class="hero-lines__line"><span style="--d: {{ loop.index0 * 0.12 + 0.3 }}s">{{ line }}{{ ' ' if not loop.last }}</span></span>{% endfor %}</h1>
     {% if lede %}<p class="page-hero__lede hero-rise" style="--d:.75s">{{ lede }}</p>{% endif %}
   </div>
