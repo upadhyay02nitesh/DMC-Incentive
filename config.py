@@ -83,4 +83,9 @@ class Config:
         "REVERSE_GEOCODE_URL",
         "https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&lat={lat}&lon={lon}").strip()
 
-    MAX_CONTENT_LENGTH = 10 * 1024 * 1024  # 10 MB, covers RFP upload cap
+    # Vercel refuses request bodies over 4.5 MB, so the RFP cap (forms.RFP_MAX_BYTES, 4 MB)
+    # plus form fields must fit under that; anything larger gets the in-page 413 message.
+    MAX_CONTENT_LENGTH = int(4.5 * 1024 * 1024)
+    # CSRF tokens last as long as the session: someone who takes an hour over the brief
+    # must not lose it to an expired token.
+    WTF_CSRF_TIME_LIMIT = None

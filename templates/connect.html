@@ -10,6 +10,19 @@
 </div>
 {% endmacro %}
 
+{% macro form_alert(tab) %}
+{% if form_error and active_tab == tab %}<p class="form-alert" role="alert">{{ form_error }}</p>{% endif %}
+{% endmacro %}
+
+{% macro date_field(f, min_date) %}
+<div class="field field--date {{ 'has-error' if f.errors }}">
+  {{ f.label(class_='field__label') }}
+  {{ f(class_='field__input', min=min_date, required=true, **kwargs) }}
+  <span class="field__line" aria-hidden="true"></span>
+  {% if f.errors %}<span class="field__error">{{ f.errors[0] }}</span>{% endif %}
+</div>
+{% endmacro %}
+
 {% macro select_field(f) %}
 <div class="field field--select {{ 'has-error' if f.errors }}">
   {{ f.label(class_='field__label') }}
@@ -100,6 +113,7 @@
           {% else %}
             <form method="post" action="{{ url_for('inquiry.brief') }}" class="js-validate form-grid" novalidate>
               {{ brief_form.hidden_tag() }}
+              {{ form_alert('brief') }}
               <div class="hp" aria-hidden="true">{{ brief_form.website(tabindex='-1', autocomplete='off') }}</div>
               {{ field(brief_form.contact_name, required=true, autocomplete='name') }}
               {{ field(brief_form.company, autocomplete='organization') }}
@@ -109,8 +123,12 @@
               {{ select_field(brief_form.request_type, required=true) }}
               {{ select_field(brief_form.island, required=true) }}
               {{ field(brief_form.group_size, required=true, type='number', min=1, max=5000, inputmode='numeric') }}
-              {{ field(brief_form.preferred_dates, required=true) }}
+              {{ date_field(brief_form.date_from, today_iso) }}
+              {{ date_field(brief_form.date_to, today_iso) }}
               {{ select_field(brief_form.budget, required=true) }}
+              <div class="field field--check">
+                <label class="check">{{ brief_form.dates_flexible(class_='check__input') }}<span class="check__box" aria-hidden="true"></span><span class="check__label">{{ brief_form.dates_flexible.label.text }}</span></label>
+              </div>
               {{ field(brief_form.message, wide=True, rows=4) }}
               <div class="form-grid__foot">
                 <button type="submit" class="btn btn--gold btn--lg" data-magnetic><span class="btn__label">Send my brief</span><span class="btn__arrow" aria-hidden="true">→</span></button>
@@ -125,6 +143,7 @@
           {% else %}
             <form method="post" action="{{ url_for('inquiry.rfp') }}" enctype="multipart/form-data" class="js-validate form-grid" novalidate>
               {{ rfp_form.hidden_tag() }}
+              {{ form_alert('rfp') }}
               <div class="hp" aria-hidden="true">{{ rfp_form.website(tabindex='-1', autocomplete='off') }}</div>
               {{ field(rfp_form.name, required=true, autocomplete='name') }}
               {{ field(rfp_form.email, required=true, type='email', autocomplete='email') }}
@@ -136,7 +155,7 @@
                     <svg viewBox="0 0 40 40"><path d="M20 26V8M13 15l7-7 7 7M8 26v6h24v-6"/></svg>
                   </span>
                   <span class="dropzone__title" data-dropzone-name>{{ rfp_form.rfp_file.label.text }}</span>
-                  <span class="dropzone__hint">PDF, Word or PowerPoint, max 10 MB. Drop a file or click to browse.</span>
+                  <span class="dropzone__hint">PDF, Word or PowerPoint, max {{ rfp_max_label }}. Drop a file or click to browse.</span>
                 </label>
                 {% if rfp_form.rfp_file.errors %}<span class="field__error">{{ rfp_form.rfp_file.errors[0] }}</span>{% endif %}
               </div>
@@ -187,6 +206,7 @@
               {% else %}
                 <form method="post" action="{{ url_for('inquiry.callback') }}" class="js-validate form-grid form-grid--single" novalidate>
                   {{ callback_form.hidden_tag() }}
+                  {{ form_alert('call') }}
                   <div class="hp" aria-hidden="true">{{ callback_form.website(tabindex='-1', autocomplete='off') }}</div>
                   {{ field(callback_form.name, required=true, autocomplete='name') }}
                   {{ field(callback_form.phone, required=true, type='tel', autocomplete='tel') }}

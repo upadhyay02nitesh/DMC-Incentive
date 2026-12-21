@@ -2,8 +2,9 @@ import json
 import logging
 import os
 import re
-from datetime import datetime
+from datetime import date, datetime
 
+from forms import RFP_MAX_LABEL
 from flask import Flask, redirect, render_template, request, url_for
 from werkzeug.exceptions import HTTPException
 
@@ -156,6 +157,9 @@ def create_app(config_class=Config):
             "tracking_script": site_content.tracking_script_for(
                 os.environ.get("TRACKING_HOST") or request.host),
             "current_year": datetime.now().year,
+            # Booking form: earliest arrival date and the RFP size cap, for the hints.
+            "today_iso": date.today().isoformat(),
+            "rfp_max_label": RFP_MAX_LABEL,
             "page_meta": _page_meta(),
             "site_verification": seo_content.SITE_VERIFICATION,
         }
@@ -187,6 +191,21 @@ def create_app(config_class=Config):
         if internal or request.host.split(":")[0].endswith(".vercel.app"):
             headers["X-Robots-Tag"] = "noindex, nofollow"
         return response
+
+    @app.errorhandler(413)
+    def too_large(e):
+        # An RFP over the upload cap: answer on the RFP tab with a readable message,
+        # not a bare "Request Entity Too Large" page.
+        from forms import RFP_MAX_LABEL, CallbackForm, EventBriefForm, RfpForm
+        from routes.inquiry import _connect_context
+        if request.path.startswith("/inquiry/"):
+            # formdata=None: reading the oversized body again would raise 413 a second time.
+            ctx = _connect_context(
+                brief_form=EventBriefForm(formdata=None), rfp_form=RfpForm(formdata=None),
+                callback_form=CallbackForm(formdata=None), active_tab="rfp", form_error=(
+                f"That file is over {RFP_MAX_LABEL}. Please send a smaller copy, or e-mail it to us."))
+            return render_template("connect.html", **ctx), 413
+        return e
 
     @app.errorhandler(404)
     def not_found(e):

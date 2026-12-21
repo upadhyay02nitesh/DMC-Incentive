@@ -96,9 +96,26 @@
       const file = form.querySelector('input[type="file"]');
       if (file && file.files && file.files[0]) {
         const f = file.files[0];
-        const bad = !/\.(pdf|docx?|pptx?)$/i.test(f.name) || f.size > 10 * 1024 * 1024;
+        // 4 MB: Vercel refuses larger request bodies (forms.RFP_MAX_BYTES).
+        const tooBig = f.size > 4 * 1024 * 1024;
+        const bad = !/\.(pdf|docx?|pptx?)$/i.test(f.name) || tooBig;
         file.classList.toggle("is-invalid", bad);
+        const hint = form.querySelector(".dropzone__hint");
+        if (hint) {
+          if (!hint.dataset.text) hint.dataset.text = hint.textContent;
+          hint.textContent = !bad ? hint.dataset.text
+            : tooBig ? "That file is over 4 MB. Please send a smaller copy, or e-mail it to us."
+            : "PDF, Word or PowerPoint files only.";
+          hint.classList.toggle("is-error", bad);
+        }
         if (bad && !firstInvalid) firstInvalid = file;
+      }
+      // Departure on or after arrival.
+      const from = form.querySelector('input[name="date_from"]');
+      const to = form.querySelector('input[name="date_to"]');
+      if (from && to && from.value && to.value && to.value < from.value) {
+        to.classList.add("is-invalid");
+        if (!firstInvalid) firstInvalid = to;
       }
       if (firstInvalid) {
         e.preventDefault();
@@ -125,6 +142,16 @@
         }
       }
     });
+    // Picking an arrival moves the departure picker's earliest day to match.
+    const fromDate = form.querySelector('input[name="date_from"]');
+    const toDate = form.querySelector('input[name="date_to"]');
+    if (fromDate && toDate) {
+      fromDate.addEventListener("change", () => {
+        if (!fromDate.value) return;
+        toDate.min = fromDate.value;
+        if (toDate.value && toDate.value < fromDate.value) toDate.value = fromDate.value;
+      });
+    }
     form.querySelectorAll("input, textarea, select").forEach((field) => {
       field.addEventListener("input", () => field.classList.remove("is-invalid"));
       field.addEventListener("change", () => field.classList.remove("is-invalid"));

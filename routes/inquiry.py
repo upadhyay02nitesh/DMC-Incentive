@@ -18,7 +18,7 @@ from content import site as site_content
 from forms import CallbackForm, EventBriefForm, RfpForm
 from services.leads import dispatch_brief, reference_id
 from services.mailer import send_inquiry
-from services.storage import content_type_for, upload_rfp
+from services.storage import _safe_name, content_type_for, upload_rfp
 from services.store import save_inquiry
 from services.visitors import identify
 from services.whatsapp import send_inquiry_alert
@@ -34,16 +34,27 @@ def _connect_context(**overrides):
     ctx = {
         "content": site_content.CONNECT,
         "contact": site_content.CONTACT,
-        "brief_form": EventBriefForm(),
-        "rfp_form": RfpForm(),
-        "callback_form": CallbackForm(),
         "teams_booking_url": current_app.config.get("TEAMS_BOOKING_URL"),
         "whatsapp_number": current_app.config.get("WHATSAPP_NUMBER"),
         "active_tab": "brief",
         "reference_id": None,
+        "form_error": None,
     }
     ctx.update(overrides)
+    # Built only when not supplied: the 413 handler passes formdata=None forms,
+    # because reading an oversized body again would raise a second time.
+    for key, cls in (("brief_form", EventBriefForm), ("rfp_form", RfpForm), ("callback_form", CallbackForm)):
+        if key not in ctx:
+            ctx[key] = cls()
     return ctx
+
+
+CSRF_MESSAGE = "This page was open for a while, so for security please press send again."
+
+
+def _form_error(form):
+    """A message for errors that no visible field can show (an expired or missing CSRF token)."""
+    return CSRF_MESSAGE if getattr(form, "csrf_token", None) is not None and form.csrf_token.errors else None
 
 
 def _reference_id(prefix):
@@ -74,7 +85,7 @@ def brief():
         }, request=request, source="form")
         return render_template("connect.html", **_connect_context(brief_success=True, reference_id=reference))
 
-    return render_template("connect.html", **_connect_context(brief_form=form, active_tab="brief")), 400
+    return render_template("connect.html", **_connect_context(brief_form=form, active_tab="brief", form_error=_form_error(form))), 400
 
 
 @inquiry.route("/rfp", methods=["POST"])
@@ -88,7 +99,7 @@ def rfp():
         _handle_rfp_upload(form, reference)
         return render_template("connect.html", **_connect_context(rfp_success=True, reference_id=reference))
 
-    return render_template("connect.html", **_connect_context(rfp_form=form, active_tab="rfp")), 400
+    return render_template("connect.html", **_connect_context(rfp_form=form, active_tab="rfp", form_error=_form_error(form))), 400
 
 
 def _handle_rfp_upload(form, reference):
@@ -130,7 +141,8 @@ def _handle_rfp_upload(form, reference):
     # No storage and no mail — keep the document on disk so nothing is lost.
     rfp_dir = os.path.join(current_app.instance_path, "rfps")
     os.makedirs(rfp_dir, exist_ok=True)
-    saved_name = f"{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}_{filename}"
+    # Never trust the browser's file name on disk (../../ etc.).
+    saved_name = f"{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}_{reference}_{_safe_name(filename)}"
     with open(os.path.join(rfp_dir, saved_name), "wb") as fh:
         fh.write(payload)
     logger.info("RFP saved locally: %s (%s)", saved_name, reference)
@@ -157,4 +169,4 @@ def callback():
         identify("callback", reference, callback_fields)
         return render_template("connect.html", **_connect_context(callback_success=True, reference_id=reference))
 
-    return render_template("connect.html", **_connect_context(callback_form=form, active_tab="call")), 400
+    return render_template("connect.html", **_connect_context(callback_form=form, active_tab="call", form_error=_form_error(form))), 400
