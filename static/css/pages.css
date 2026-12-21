@@ -1460,3 +1460,21 @@ textarea.field__input ~ .field__line { bottom: 6px; }
   .atlas__index ul { gap: 2px 18px; }
   .rail-arrow--labelled { min-height: 48px; }
 }
+
+/* Phones and small tablets: the intro stacks, text first, photos full width. */
+@media (max-width: 900px) {
+  .intro__grid--rev { grid-template-columns: 1fr; gap: 28px; }
+  .intro__grid--rev .intro__heading { max-width: none; }
+  .intro__grid--rev .intro__lead { max-width: none; }
+  .intro__grid--rev .intro__stack { padding-bottom: 18%; }
+  .intro__grid--rev .intro__shot--back { width: 88%; }
+  .intro__grid--rev .intro__shot--front { width: 42%; left: 0; }
+}
+/* Phones: the map is zoomed to the islands by map.js; names stay legible. */
+@media (max-width: 700px) {
+  .tmap__label { font-size: 21px; }
+  .tmap__dot { r: 6; }
+  .tmap__halo { r: 13; }
+  .tmap__sea-label { display: none; }
+  .tmap__route-label { font-size: 18px; }
+}

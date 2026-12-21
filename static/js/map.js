@@ -15,6 +15,23 @@
 
   root.classList.add("is-interactive");
 
+  // Phones: zoom the chart to the islands so their names stay readable.
+  const svg = root.querySelector(".tmap__svg");
+  const fit = () => {
+    if (!svg) return;
+    const narrow = window.matchMedia("(max-width: 700px)").matches;
+    svg.setAttribute("viewBox", narrow ? "170 95 680 440" : "0 0 900 560");
+    svg.querySelectorAll(".tmap__label").forEach((t) => {
+      if (t.dataset.short) t.textContent = narrow ? t.dataset.short : t.dataset.name;
+      if ("flip" in t.dataset) {
+        t.setAttribute("x", narrow ? "-16" : "16");
+        t.setAttribute("text-anchor", narrow ? "end" : "start");
+      }
+    });
+  };
+  fit();
+  window.addEventListener("resize", fit);
+
   const select = (slug, fromUser) => {
     current = slug === current ? null : slug;
     root.classList.toggle("has-selection", !!current);

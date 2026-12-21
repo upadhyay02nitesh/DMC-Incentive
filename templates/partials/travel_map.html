@@ -67,7 +67,9 @@
               <circle class="tmap__hit" r="22"/>
               <circle class="tmap__halo" r="11"/>
               <circle class="tmap__dot" r="5"/>
-              <text class="tmap__label" x="{{ -16 if left else 16 }}" y="5" text-anchor="{{ 'end' if left else 'start' }}">{{ isle.name }}</text>
+              {# Phones (map.js): BVI shortens, Barbados labels to the left, so no name is cut at the edge. #}
+              <text class="tmap__label" x="{{ -16 if left else 16 }}" y="5" text-anchor="{{ 'end' if left else 'start' }}"
+                    data-name="{{ isle.name }}"{% if isle.slug == 'british-virgin-islands' %} data-short="BVI"{% endif %}{% if isle.slug == 'barbados' %} data-flip{% endif %}>{{ isle.name }}</text>
             </g>
           {% endfor %}
         </svg>
