@@ -449,7 +449,7 @@ html.reveal-init .wwd__media[data-slide].is-in .wwd__slide { transform: none; tr
   .map-card { margin-top: 24px; }
 }
 @media (max-width: 767px) {
-  .map-svg { display: none; }
+  .map-svg { display: block; }
   .map-card { grid-template-columns: 1fr; }
   .map-card__media { height: 140px; }
   .map-hint { text-align: left; }
@@ -1463,9 +1463,10 @@ textarea.field__input ~ .field__line { bottom: 6px; }
   .intro__grid--rev { grid-template-columns: 1fr; gap: 28px; }
   .intro__grid--rev .intro__heading { max-width: none; }
   .intro__grid--rev .intro__lead { max-width: none; }
-  .intro__grid--rev .intro__stack { padding-bottom: 18%; }
-  .intro__grid--rev .intro__shot--back { width: 88%; }
-  .intro__grid--rev .intro__shot--front { width: 42%; left: 0; }
+  .intro__grid--rev .intro__stack { padding-bottom: 30%; }
+  .intro__grid--rev .intro__shot--back { width: 86%; margin-left: auto; aspect-ratio: 4 / 3; }
+  .intro__grid--rev .intro__shot--front { position: absolute; left: 0; bottom: 0; width: 38%; margin: 0; aspect-ratio: 3 / 4; border: 4px solid var(--ivory); }
+  .intro__shot img { height: 100%; }
 }
 /* Phones: the map is zoomed to the islands by map.js; names stay legible. */
 @media (max-width: 700px) {
@@ -1551,6 +1552,10 @@ textarea.field__input ~ .field__line { bottom: 6px; }
   .svc-handle__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
+  /* Four event types as a 2x2 grid of buttons, so none is cut off. */
+  .svc__tabs { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-auto-columns: auto; overflow: visible; border-bottom: 0; gap: 8px; }
+  .svc__tab { justify-content: center; text-align: center; font-size: 17px; line-height: 1.2; min-height: 56px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255, 255, 255, .4); }
+  .svc__tab[aria-selected="true"] { padding-left: 10px; box-shadow: none; background: var(--ink); border-color: var(--ink); color: #fff; }
   .svc__card { margin: -40px 12px 0; }
   .svc-handle__grid { grid-template-columns: 1fr; }
 }
@@ -1694,3 +1699,17 @@ textarea.field__input ~ .field__line { bottom: 6px; }
 .site-footer__credits { text-decoration: underline; text-underline-offset: 3px; }
 .page-credits .site-header::before { background: rgba(92, 66, 78, .74); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
 @media (max-width: 500px) { .credits__item { grid-template-columns: 84px minmax(0, 1fr); } .credits__item img { width: 84px; height: 60px; } }
+
+/* ---- Regional map on phones: visible, zoomed (map.js), names readable ---- */
+@media (max-width: 767px) {
+  .map-svg .isle-label { font-size: 30px; stroke-width: 7px; }
+  .map-svg .isle-label--sm, .map-svg .map-gate, .map-svg .map-compass { display: none; }
+  .map-svg .isle-hit { r: 34; }
+  .map-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .map-list__item { display: inline-flex; width: auto; min-height: 44px; align-items: center; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .45); }
+  .map-list__item.is-active { background: var(--ink); border-color: var(--ink); }
+  .map-list__item.is-active .map-list__name { color: #fff; }
+  .map-list__num, .map-list__access { display: none; }
+  .map-list__name { font-size: 18px; line-height: 1.1; }
+  .map-wrap { margin-top: 8px; }
+}

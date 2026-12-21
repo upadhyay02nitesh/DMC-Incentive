@@ -150,7 +150,7 @@
             <circle class="isle-hit" r="{{ [ext + 6, 26]|max }}"></circle>
             <circle class="isle-pulse" r="15"></circle>
             <circle class="isle-core" r="3.2"></circle>
-            <text class="isle-label" x="{{ -ext if left else ext }}" y="6" text-anchor="{{ 'end' if left else 'start' }}">{{ isle.name }}</text>
+            <text class="isle-label" x="{{ -ext if left else ext }}" y="6" text-anchor="{{ 'end' if left else 'start' }}" data-ext="{{ ext }}"{% if isle.slug == 'british-virgin-islands' %} data-short="BVI"{% endif %}>{{ isle.name }}</text>
           </g>
         {% endfor %}
       </svg>

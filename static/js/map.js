@@ -146,6 +146,52 @@
     else if (first && window.matchMedia("(min-width: 1001px)").matches) openIsland(first.dataset.slug);
   }
 
+  /* ------------------------------------------------ phone view of the map */
+  /* The full map at phone width shrinks island names to ~7px. On phones, zoom to
+     the islands, use short names where needed and flip any label that would run
+     off the edge; on wider screens restore the original layout. */
+  if (svg) {
+    const FULL = svg.getAttribute("viewBox");
+    const PHONE = [150, 90, 740, 440];
+    const phone = window.matchMedia("(max-width: 767px)");
+    const labels = Array.from(svg.querySelectorAll(".isle-dot[data-slug] .isle-label"));
+    labels.forEach((t) => {
+      t.dataset.full = t.textContent;
+      t.dataset.x = t.getAttribute("x");
+      t.dataset.anchor = t.getAttribute("text-anchor");
+    });
+    const layout = () => {
+      labels.forEach((t) => {
+        t.textContent = t.dataset.full;
+        t.setAttribute("x", t.dataset.x);
+        t.setAttribute("text-anchor", t.dataset.anchor);
+      });
+      if (!phone.matches) {
+        svg.setAttribute("viewBox", FULL);
+        return;
+      }
+      svg.setAttribute("viewBox", PHONE.join(" "));
+      const minX = PHONE[0] + 6;
+      const maxX = PHONE[0] + PHONE[2] - 6;
+      labels.forEach((t) => {
+        if (t.dataset.short) t.textContent = t.dataset.short;
+        const gx = t.parentNode.transform.baseVal.consolidate().matrix.e;
+        const ext = parseFloat(t.dataset.ext) || 16;
+        const box = t.getBBox();
+        if (gx + box.x + box.width > maxX) {
+          t.setAttribute("x", -ext);
+          t.setAttribute("text-anchor", "end");
+        } else if (gx + box.x < minX) {
+          t.setAttribute("x", ext);
+          t.setAttribute("text-anchor", "start");
+        }
+      });
+    };
+    layout();
+    if (phone.addEventListener) phone.addEventListener("change", layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  }
+
   /* ------------------------------------------------ getting there accordion */
   /* Direct flights only. Opening an island draws its routes in #route-diagram;
      choosing a departure city highlights that one route. Data comes from the
