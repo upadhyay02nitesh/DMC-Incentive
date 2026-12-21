@@ -3,33 +3,74 @@
 {% block body_class %}page-journey{% endblock %}
 
 {% block content %}
-{{ page_hero('signature.treasure-hunt', None, signature_intro.h1) }}
+{{ page_hero('signature.cover', None, signature_intro.h1, lede=signature_intro.lede) }}
 
-<section class="story-intro">
-  <div class="shell story-intro__inner">
-    <p class="story-intro__lead" data-reveal>{{ signature_intro.lede }}</p>
-  </div>
-</section>
-
-{# The signature experiences are the whole page #}
-<section class="sig-list">
+{# Laid out like the Islands page: an index, then one alternating row per experience.
+   Each photo opens a gallery (static/js/experiences.js); without JS the photos are
+   plain links to the full-size images. #}
+<section class="atlas atlas--clean xp">
   <div class="shell">
+    <nav class="atlas__index" aria-label="Jump to experience" data-reveal>
+      <ul>
+        {% for sig in signature %}<li><a href="#{{ sig.slug }}" data-scroll-to>{{ sig.title }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+
     {% for sig in signature %}
-      <article class="sig-row {{ 'sig-row--flip' if loop.index is even }}" id="{{ sig.slug }}">
-        <figure class="sig-row__media" data-clip>
-          <img src="{{ img(sig.image) }}" alt="{{ sig.title }}, {{ sig.island }}" loading="lazy" width="1200" height="900">
-        </figure>
-        <div class="sig-row__body">
-          <span class="sig-row__place" data-reveal>{{ sig.island }}</span>
-          <h2 class="sig-row__title" data-split>{{ sig.title }}</h2>
-          {% for p in sig.body %}<p data-reveal>{{ p }}</p>{% endfor %}
-          {% if sig.planner_note %}<p class="sig-row__note" data-reveal>{{ sig.planner_note }}</p>{% endif %}
-          <a href="{{ url_for('main.connect', experience=sig.slug) }}#tab-brief" class="btn btn--gold" data-reveal><span class="btn__label">{{ signature_intro.enquire }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+      {% set gallery = sig.gallery or [(sig.image, sig.title)] %}
+      <article class="atlas-item xp-item {{ 'atlas-item--flip' if loop.index is even }}" id="{{ sig.slug }}" data-gallery="{{ sig.slug }}" data-gallery-title="{{ sig.title }} · {{ sig.island }}">
+        <div class="atlas-item__media xp-item__media">
+          <a href="{{ img(gallery[0][0]) }}" class="xp-item__cover" data-gallery-open="0" data-cursor="View">
+            <figure class="frame" data-clip>
+              <img src="{{ img(gallery[0][0]) }}" alt="{{ gallery[0][1] }}" loading="{{ 'eager' if loop.first else 'lazy' }}" width="1400" height="933" data-parallax="8">
+            </figure>
+            <span class="xp-item__count"><span aria-hidden="true">⊞</span> {{ gallery|length }} photos</span>
+          </a>
+          {% if gallery|length > 1 %}
+            <ul class="xp-item__thumbs" role="list">
+              {% for key, alt in gallery %}
+                <li><a href="{{ img(key) }}" class="xp-item__thumb" data-gallery-open="{{ loop.index0 }}" aria-label="Photo {{ loop.index }} of {{ gallery|length }}: {{ alt }}">
+                  <img src="{{ img(key) }}" alt="" loading="lazy" width="200" height="150">
+                </a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          <template data-gallery-items>
+            {% for key, alt in gallery %}<img src="{{ img(key) }}" alt="{{ alt }}">{% endfor %}
+          </template>
+        </div>
+        <div class="atlas-item__body">
+          <span class="xp-item__place" data-reveal>{{ sig.island }}</span>
+          <h2 class="atlas-item__name" data-split>{{ sig.title }}</h2>
+          {% for p in sig.body %}<p class="atlas-item__line" data-reveal>{{ p }}</p>{% endfor %}
+          {% if sig.planner_note %}<p class="xp-item__note" data-reveal>{{ sig.planner_note }}</p>{% endif %}
+          <div class="atlas-item__links" data-reveal>
+            <a href="{{ url_for('main.connect', experience=sig.slug) }}#tab-brief" class="btn btn--gold" data-magnetic><span class="btn__label">{{ signature_intro.enquire }}</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="link-arrow xp-item__view" data-gallery-open="0" hidden>See the photos <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </article>
     {% endfor %}
   </div>
 </section>
 
+{# One shared viewer, filled by experiences.js #}
+<dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+  <div class="lightbox__bar">
+    <p class="lightbox__title" id="lightbox-title"></p>
+    <p class="lightbox__count" aria-live="polite"></p>
+    <button type="button" class="lightbox__close" data-lightbox-close aria-label="Close photos">×</button>
+  </div>
+  <figure class="lightbox__stage">
+    <figcaption class="lightbox__caption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="Previous photo">←</button>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="Next photo">→</button>
+</dialog>
+
 {% include "partials/contact_close.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/experiences.js') }}" defer></script>
 {% endblock %}

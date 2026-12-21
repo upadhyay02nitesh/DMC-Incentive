@@ -129,6 +129,12 @@ SIGNATURE_EXPERIENCES = [
         "image": "signature.treasure-hunt",
         "body": ["The first clue is waiting at the dock. Teams go out with local captains and solve challenges between stops."],
         "planner_note": "We adapt the route and boat rotations to the group.",
+        # Gallery (opens from the Experiences page): media key + alt text.
+        "gallery": [
+            ("signature.speedboat-treasure-hunt.1", "A speedboat crossing a mangrove channel in Guadeloupe"),
+            ("signature.speedboat-treasure-hunt.2", "A rope bridge through Guadeloupe's rainforest"),
+            ("signature.speedboat-treasure-hunt.3", "A street of shops and a church tower in Guadeloupe"),
+        ],
     },
     {
         "slug": "private-perfume-atelier",
@@ -138,6 +144,11 @@ SIGNATURE_EXPERIENCES = [
         "image": "signature.scent-atelier",
         "body": ["Blend a fragrance with Judith at A Scent of Art and take it home in a hand-painted bottle."],
         "planner_note": "Ask about a visit to her atelier or a workshop at your venue.",
+        "gallery": [
+            ("signature.private-perfume-atelier.1", "Blending a fragrance with vanilla and essential oils"),
+            ("signature.private-perfume-atelier.2", "A plane landing low over Maho Beach, Saint Martin"),
+            ("signature.private-perfume-atelier.3", "A colourful street on French Saint Martin"),
+        ],
     },
     {
         "slug": "an-evening-under-the-stars",
@@ -147,6 +158,11 @@ SIGNATURE_EXPERIENCES = [
         "image": "signature.stargazing",
         "body": ["Spend an evening with a private host who shares stories about the night sky and leads a sound session."],
         "planner_note": "This works best for small groups, with the venue and weather in mind.",
+        "gallery": [
+            ("signature.an-evening-under-the-stars.1", "Singing bowls set out under the night sky in St. Barth"),
+            ("signature.an-evening-under-the-stars.2", "Looking over a St. Barth bay from an open car"),
+            ("signature.an-evening-under-the-stars.3", "A beach bag and towels on the sand in St. Barth"),
+        ],
     },
 ]
 

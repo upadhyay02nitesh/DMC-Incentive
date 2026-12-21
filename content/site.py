@@ -158,6 +158,28 @@ OUR_STORY = {
         "We’ll listen to what matters to you and your guests. If a venue is a great fit, we’ll tell you why. If a transfer is likely to take longer than expected, we’ll say so early. When something changes, we’ll explain the options and follow through on the decision.",
         "We want you to feel looked after, too. You should know where things stand, feel comfortable asking questions and have a person here who cares how the event goes.",
     ],
+    # Client feedback (Dec 2026): "too plain". Numbers, people and principles below
+    # come from the catalogue ("The people behind your programme") and the copy above.
+    "figures": [
+        (9, "Caribbean destinations"),
+        (1, "Dedicated point of contact"),
+        (12, "Services, arrival to departure"),
+    ],
+    "people_h2": "The people behind your programme",
+    "people": "You’ll work with one dedicated point of contact who knows your programme, knows who to call and takes care of the details on the ground. We work with local hosts, captains, chefs and makers to bring you into the places they love to share.",
+    "people_quote": "You bring your people. We’ll take care of them.",
+    "people_tiles": [
+        ("story.grower", "Hosts", "A grower holding a fresh cocoa pod"),
+        ("story.harbour", "Captains", "Boats moored in a turquoise bay"),
+        ("story.market", "Chefs", "A market stall piled with island fruit"),
+        ("story.maker", "Makers", "A craftsman weaving palm leaves on the beach"),
+    ],
+    "principles": [
+        ("We listen first", "We’ll listen to what matters to you and your guests before we suggest anything."),
+        ("We say it early", "If a venue is a great fit, we’ll tell you why. If a transfer is likely to take longer than expected, we’ll say so early."),
+        ("We follow through", "When something changes, we’ll explain the options and follow through on the decision."),
+        ("You’re looked after", "You should know where things stand, feel comfortable asking questions and have a person here who cares how the event goes."),
+    ],
     "close_h2": "Talk to us directly",
     "close": "Email or message us on WhatsApp, and you’ll be speaking to the person who plans your programme.",
 }

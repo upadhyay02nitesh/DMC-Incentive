@@ -68,6 +68,14 @@ MEDIA = {
     "signature.treasure-hunt": "img/signature/treasure-hunt.jpg",
     "signature.scent-atelier": "img/signature/scent-atelier.jpg",
     "signature.stargazing": "img/signature/stargazing.jpg",
+    # Our Story: client catalogue photographs of island people and places.
+    "story.market": "img/story/market.jpg",
+    "story.maker": "img/story/maker.jpg",
+    "story.grower": "img/story/grower.jpg",
+    "story.harbour": "img/story/harbour.jpg",
+    "story.window": "img/story/window.jpg",
+    # Experiences page cover (client feedback, Dec 2026: "change the cover picture").
+    "signature.cover": "img/experiences/across-sand-and-sea/2.jpg",
     # Real client photo (not stock) — the contact portrait on /lets-connect.
     "team.portrait": "img/team/portrait.png",
     # Chat widget avatar (header + every assistant reply), cropped from the client's cut-out portrait.
@@ -87,6 +95,11 @@ for slug in ISLAND_SLUGS:
 for slug in EXPERIENCE_SLUGS:
     for i in range(1, 7):
         MEDIA[f"experience.{slug}.{i}"] = f"img/experiences/{slug}/{i}.jpg"
+
+# Signature experience galleries: client catalogue photos, static/img/signature/<slug>/<n>.jpg.
+for _slug in ("speedboat-treasure-hunt", "private-perfume-atelier", "an-evening-under-the-stars"):
+    for _i in (1, 2, 3):
+        MEDIA[f"signature.{_slug}.{_i}"] = f"img/signature/{_slug}/{_i}.jpg"
 
 # Itinerary day images
 for i in range(1, 6):

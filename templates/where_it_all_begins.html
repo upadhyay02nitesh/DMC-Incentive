@@ -3,31 +3,70 @@
 {% block body_class %}page-story{% endblock %}
 
 {% block content %}
-{# Wide editorial image and a short company introduction #}
 {{ page_hero('story.hero', None, story.h1) }}
 
-<section class="story-intro">
-  <div class="shell story-intro__inner">
-    {% for p in story.intro %}
-      <p class="{{ 'story-intro__lead' if loop.first else 'story-intro__text' }}" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">{{ p }}</p>
-    {% endfor %}
-  </div>
-</section>
-
-{# The working relationship beside a more intimate image #}
-<section class="feature feature--story">
-  <div class="shell feature__grid feature__grid--flip">
-    <figure class="feature__media feature__media--portrait" data-clip>
-      <img src="{{ img('story.detail') }}" alt="A local craftsman weaving palm leaves" loading="lazy" width="784" height="981">
-    </figure>
-    <div class="feature__body">
-      <h2 class="feature__title" data-split>{{ story.expect_h2 }}</h2>
-      {% for p in story.expect %}<p data-reveal>{{ p }}</p>{% endfor %}
+{# Introduction beside a small collage of island life (catalogue photographs) #}
+<section class="story-open">
+  <div class="shell story-open__grid">
+    <div class="story-open__text">
+      {% for p in story.intro %}
+        <p class="{{ 'story-open__lead' if loop.first else 'story-open__body' }}" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">{{ p }}</p>
+      {% endfor %}
+    </div>
+    <div class="story-open__collage" aria-hidden="true">
+      <figure class="story-open__shot story-open__shot--a" data-clip><img src="{{ img('story.window') }}" alt="" loading="lazy" width="920" height="675" data-parallax="6"></figure>
+      <figure class="story-open__shot story-open__shot--b" data-clip><img src="{{ img('story.detail') }}" alt="" loading="lazy" width="784" height="981" data-parallax="10"></figure>
     </div>
   </div>
 </section>
 
-{# Short contact invitation #}
+{# Three plain facts, counted up #}
+<section class="story-figures" aria-label="At a glance">
+  <div class="shell story-figures__grid">
+    {% for value, label in story.figures %}
+      <div class="story-figure" data-reveal style="--rd: {{ loop.index0 * 0.1 }}s">
+        <span class="story-figure__value" data-count="{{ value }}">{{ "%02d" % value }}</span>
+        <span class="story-figure__label">{{ label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{# The people behind your programme: hosts, captains, chefs, makers #}
+<section class="story-people">
+  <div class="shell">
+    <div class="story-people__head">
+      <h2 class="story-people__title" data-split>{{ story.people_h2 }}</h2>
+      <p class="story-people__text" data-reveal>{{ story.people }}</p>
+    </div>
+    <ul class="story-people__tiles" role="list">
+      {% for key, label, alt in story.people_tiles %}
+        <li class="story-tile" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+          <figure class="story-tile__media"><img src="{{ img(key) }}" alt="{{ alt }}" loading="lazy" width="700" height="900"></figure>
+          <span class="story-tile__label">{{ label }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="story-people__quote" data-reveal>{{ story.people_quote }}</p>
+  </div>
+</section>
+
+{# What you can expect: four principles #}
+<section class="story-values">
+  <div class="shell">
+    <h2 class="story-values__title" data-split>{{ story.expect_h2 }}</h2>
+    <ol class="story-values__grid" role="list">
+      {% for title, body in story.principles %}
+        <li class="story-value" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+          <span class="story-value__mark" aria-hidden="true"></span>
+          <h3 class="story-value__name">{{ title }}</h3>
+          <p>{{ body }}</p>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
 {% set close_heading = story.close_h2 %}{% set close_text = story.close %}
 {% include "partials/contact_close.html" %}
 {% endblock %}
