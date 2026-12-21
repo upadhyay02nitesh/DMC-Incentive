@@ -75,6 +75,12 @@ PAGES = {
         "image": "island.anguilla.hero",
         "crumb": "Let's Connect",
     },
+    "main.photo_credits": {
+        "title": f"Photo Credits · {BRAND}",
+        "description": "Credits and licences for the photographs of the islands used on this site.",
+        "image": "island.anguilla.hero",
+        "crumb": "Photo credits",
+    },
 }
 
 # Ownership tokens rendered as <meta name=... content=...> in every page's <head>

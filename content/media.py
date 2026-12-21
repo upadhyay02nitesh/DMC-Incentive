@@ -90,6 +90,10 @@ for slug in ISLAND_SLUGS:
     MEDIA[f"island.{slug}.the-island"] = f"img/islands/{slug}/the-island.jpg"
     MEDIA[f"island.{slug}.gastronomy"] = f"img/islands/{slug}/gastronomy.jpg"
     MEDIA[f"island.{slug}.experiences"] = f"img/islands/{slug}/experiences.jpg"
+    # Extra photographs of the island itself (Wikimedia Commons, credited on /photo-credits),
+    # used by the island page's cards instead of generic stock.
+    for _n in (1, 2, 3):
+        MEDIA[f"island.{slug}.real-{_n}"] = f"img/islands/{slug}/real-{_n}.jpg"
 
 # Experience gallery — 6 images per category
 for slug in EXPERIENCE_SLUGS:

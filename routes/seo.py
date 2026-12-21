@@ -20,6 +20,7 @@ SITEMAP_ENDPOINTS = [
     "main.islands_index",
     "main.journey",
     "main.connect",
+    "main.photo_credits",
 ]
 
 # Never crawled: the dashboard, form POST targets, the chat API and the

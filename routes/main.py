@@ -2,6 +2,7 @@ import json
 
 from flask import Blueprint, abort, current_app, redirect, render_template, request, url_for
 
+from content import credits as credits_content
 from content import experiences as experiences_content
 from content import islands as islands_content
 from content import services as services_content
@@ -107,6 +108,11 @@ def connected():
         disclaimer=islands_content.GETTING_THERE_DISCLAIMER,
         **map_context(),
     )
+
+
+@main.route("/photo-credits")
+def photo_credits():
+    return render_template("photo_credits.html", credits=credits_content.PHOTO_CREDITS)
 
 
 @main.route("/explore-our-islands")

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block body_class %}page-credits{% endblock %}
+
+{% block content %}
+<section class="credits">
+  <div class="shell credits__inner">
+    <h1 class="credits__title">Photo credits</h1>
+    <p class="credits__lede">Island photographs on this site include free-licensed images from Wikimedia Commons, used under the licences below. Thank you to every photographer.</p>
+    {% if credits %}
+      <ul class="credits__list" role="list">
+        {% for c in credits %}
+          <li class="credits__item">
+            <img src="{{ img(c.key) }}" alt="" width="160" height="107" loading="lazy">
+            <div>
+              <p class="credits__name"><a href="{{ c.source }}" target="_blank" rel="noopener">{{ c.title }}</a></p>
+              <p class="credits__meta">{{ c.author }} · {% if c.licence_url %}<a href="{{ c.licence_url }}" target="_blank" rel="noopener license">{{ c.licence }}</a>{% else %}{{ c.licence }}{% endif %}{% if c.changes %} · {{ c.changes }}{% endif %}</p>
+              <p class="credits__where">{{ c.where }}</p>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
