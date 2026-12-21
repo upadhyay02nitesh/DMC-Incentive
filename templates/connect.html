@@ -48,12 +48,6 @@
       <div class="hero-rise" style="--d:.5s">{{ contact_buttons() }}</div>
 
       <div class="connect-card">
-      {% if contact.partner %}
-        <figure class="connect-portrait hero-rise" style="--d:.4s">
-          <img src="{{ img(contact.partner.image) }}" alt="{{ contact.partner.name }}, {{ contact.partner.eyebrow|lower }} of {{ brand }}" width="1024" height="1024">
-        </figure>
-      {% endif %}
-
       <div class="contact-list hero-rise" style="--d:.6s">
         <div class="contact-list__row">
           <span class="contact-list__label">Email</span>
@@ -82,9 +76,7 @@
       </div>
       </div>
 
-      {% if contact.partner %}
-        <p class="connect-note hero-rise" style="--d:.8s">{{ content.paragraphs[0] }} <span class="connect-note__sign">{{ contact.partner.name }}, {{ contact.partner.eyebrow }}</span></p>
-      {% endif %}
+      <p class="connect-note hero-rise" style="--d:.8s">{{ content.paragraphs[0] }}</p>
     </div>
   </div>
 
@@ -179,7 +171,7 @@
                 <a href="mailto:{{ contact.email }}?subject={{ 'Book a call'|urlencode }}" class="call-card__link">
                   <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="10" width="34" height="31" rx="2"/><path d="M7 19h34M16 6v8M32 6v8"/></svg>
                   <span class="call-card__link-title">Suggest a time that suits you</span>
-                  <span class="call-card__link-sub">Write to {{ contact.partner.name if contact.partner else 'us' }} and we'll set up a call around your time zone.</span>
+                  <span class="call-card__link-sub">Write to us and we'll set up a call around your time zone.</span>
                   <span class="btn btn--gold btn--sm"><span class="btn__label">E-mail us</span><span class="btn__arrow" aria-hidden="true">→</span></span>
                 </a>
               {% endif %}

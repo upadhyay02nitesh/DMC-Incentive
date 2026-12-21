@@ -15,11 +15,11 @@
   --porcelain: #FCF9F7;   /* Porcelain Ivory — ground */
   --rosewood: #5C424E;    /* Deep Rosewood — dark ground */
   --champagne: #B49B6B;   /* Champagne — optional editorial accent */
-  --champagne-ink: #85703F; /* Champagne deepened for small text (4.5:1 on white) */
+  --champagne-ink: #735F33; /* Champagne deepened for small text (4.5:1 on white) */
 
   /* grounds — porcelain and blush */
-  --ivory: #FCF9F7;
-  --sand: #F3E8E4;
+  --ivory: #F5EAE5;      /* warm sand ground (client: "too white", Dec 2026); was porcelain */
+  --sand: #EFE1DB;
   --bone: #E3D3CD;
   --blush: #F5E1E8;
   --wash: #EEE5E8;
@@ -35,14 +35,14 @@
 
   /* type */
   --text: #33232B;
-  --muted: #76646C;
+  --muted: #6A5860;
   --line: rgba(51, 35, 43, .13);
   --line-light: rgba(252, 249, 247, .15);
 
   /* accents — dusty rose (--gold is deepened for 4.5:1 text on porcelain),
      champagne (--coral) used sparingly */
   --reef: #8E4A64;
-  --gold: #A8546F;
+  --gold: #974862;
   --gold-2: #E8B5C7;
   --gold-3: #F4D6E0;
   --coral: #B49B6B;
@@ -52,16 +52,14 @@
     radial-gradient(110% 80% at 88% -10%, rgba(179, 95, 127, .22) 0%, rgba(179, 95, 127, 0) 48%),
     radial-gradient(80% 70% at -5% 105%, rgba(232, 181, 199, .14) 0%, rgba(232, 181, 199, 0) 52%),
     linear-gradient(165deg, #6E5160 0%, #5C424E 46%, #3A2831 100%);
-  --grad-sand: linear-gradient(180deg, #FCF9F7 0%, #F3E8E4 100%);
+  --grad-sand: linear-gradient(180deg, #F5EAE5 0%, #EFE1DB 100%);
   --grad-shell: linear-gradient(160deg, #F5E1E8 0%, #F3E8E4 45%, #EEE5E8 100%);
   --grad-gold: linear-gradient(120deg, #F2D3DE 0%, #E8B5C7 45%, #B35F7F 100%);
   --grad-sunset: linear-gradient(95deg, #F2D3DE 0%, #D4B483 38%, #C9809A 78%, #B49B6B 100%);
 
   /* type families */
-  /* Heading typeface (revision brief, Dec 2026): two treatments for review.
-     A = Fraunces with its soft axis (default); B = Newsreader. ?type=b previews B. */
-  --serif: 'Fraunces', 'Times New Roman', serif;
-  --serif-soft: "SOFT" 100, "opsz" 144;
+  /* Display type: Cormorant Garamond (client preference, Dec 2026 feedback). */
+  --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
   --closing: #3A2D35;     /* dark taupe from the footer reference: closing area + footer */
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -72,9 +70,9 @@
   --section-sm: clamp(38px, 4.4vw, 70px);
 
   /* display scale — every heading on every page resolves to one of these */
-  --h1: clamp(34px, 4.6vw, 70px);
-  --h2: clamp(27px, 2.8vw, 44px);
-  --h3: clamp(19px, 1.55vw, 25px);
+  --h1: clamp(37px, 5vw, 78px);
+  --h2: clamp(29px, 3.15vw, 50px);
+  --h3: clamp(21px, 1.75vw, 28px);
   --radius: 4px;
   --radius-lg: 14px;
   --header-h: 88px;

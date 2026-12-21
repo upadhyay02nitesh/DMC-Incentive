@@ -166,10 +166,15 @@ OUR_STORY = {
 # What We Do page (revision brief, Dec 2026); services in content/services.py
 # ---------------------------------------------------------------------------
 WHAT_WE_DO = {
-    "h1": "Meetings, incentives and private events",
+    # Client feedback (Dec 2026): new title, a page that feels alive rather than a list.
+    "h1": "Designed around\nyour group",
     "intro": "You can come to us with a full brief or just a destination and a guest count. We’ll help you work out what’s possible, bring in the right local teams and stay with the programme through the final transfer.",
     "plan_h2": "What we plan",
+    "plan_lede": "Choose the kind of gathering you have in mind.",
+    "plan_cta": "Start planning",
     "handle_h2": "What we handle on the island",
+    "journey_h2": "From arrival to departure",
+    "journey_lede": "Every service your group meets along the way, in the order they meet it.",
 }
 
 # ---------------------------------------------------------------------------
@@ -321,7 +326,7 @@ CONNECT = {
     "tabs": {"brief": "Share your brief", "rfp": "Send an RFP", "call": "Book a call"},
     "h2": "See you on the islands",
     "paragraphs": [
-        "Thank you for spending a little time in our corner of the Caribbean. I'd love to hear who you're bringing together and what you're dreaming up.",
+        "Thank you for spending a little time in our corner of the Caribbean. We'd love to hear who you're bringing together and what you're dreaming up.",
         "Drop me a note when you're ready. We'll find the right island and make it feel like yours.",
     ],
     "form_intro": "Tell us who you're bringing together and what you're dreaming up. Whether it's an incentive, a retreat, a wedding or a celebration, we'll find the right island and make it feel like yours.",

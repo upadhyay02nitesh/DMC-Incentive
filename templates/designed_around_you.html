@@ -3,44 +3,95 @@
 {% block body_class %}page-services{% endblock %}
 
 {% block content %}
-{# One wide event photograph #}
-{{ page_hero('wwd.hero', None, wwd.h1) }}
+{{ page_hero('wwd.hero', None, wwd.h1, wwd.intro) }}
 
-<section class="story-intro">
-  <div class="shell story-intro__inner">
-    <p class="story-intro__lead" data-reveal>{{ wwd.intro }}</p>
-  </div>
-</section>
-
-{# The four event types, each a link target from the homepage #}
-<section class="plan">
+{# What we plan: four event types. Without JS every panel shows, stacked;
+   with JS it becomes a chooser (static/js/services.js). Each panel keeps the
+   anchor id the homepage links to. #}
+<section class="svc" id="what-we-plan">
   <div class="shell">
-    <h2 class="plan__title" data-split>{{ wwd.plan_h2 }}</h2>
-    <div class="plan__grid">
-      {% for anchor, title, body in plan %}
-        <article class="plan__item" id="{{ anchor }}" data-reveal style="--rd: {{ loop.index0 * 0.06 }}s">
-          <h3 class="plan__name">{{ title }}</h3>
-          <p>{{ body }}</p>
-        </article>
-      {% endfor %}
+    <div class="svc__head">
+      <h2 class="svc__title" data-split>{{ wwd.plan_h2 }}</h2>
+      <p class="svc__lede" data-reveal>{{ wwd.plan_lede }}</p>
+    </div>
+
+    <div class="svc__layout" data-svc>
+      <div class="svc__tabs" role="tablist" aria-label="{{ wwd.plan_h2 }}" hidden data-svc-tabs>
+        {% for anchor, title, body in plan %}
+          <button type="button" class="svc__tab" role="tab" id="svc-tab-{{ anchor }}" aria-controls="{{ anchor }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}" data-svc-tab="{{ anchor }}">
+            <span class="svc__tab-name">{{ title }}</span>
+            <span class="svc__tab-arrow" aria-hidden="true">→</span>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div class="svc__panels">
+        {% for anchor, title, body in plan %}
+          <article class="svc__panel" id="{{ anchor }}" role="tabpanel" aria-labelledby="svc-tab-{{ anchor }}" data-svc-panel>
+            <figure class="svc__media">
+              <img src="{{ img('wwd.plan.' ~ anchor) }}" alt="" width="1400" height="933" loading="{{ 'eager' if loop.first else 'lazy' }}">
+            </figure>
+            <div class="svc__card">
+              <h3 class="svc__name">{{ title }}</h3>
+              <p class="svc__body">{{ body }}</p>
+              <a href="{{ url_for('main.connect') }}#tab-brief" class="link-arrow svc__cta">{{ wwd.plan_cta }} <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </section>
 
-{# What we manage locally #}
-<section class="handle">
+{# What we handle: four photo cards on a dark ground #}
+<section class="svc-handle">
   <div class="shell">
-    <h2 class="plan__title" data-split>{{ wwd.handle_h2 }}</h2>
-    <dl class="handle__list">
+    <h2 class="svc-handle__title" data-split>{{ wwd.handle_h2 }}</h2>
+    <ul class="svc-handle__grid" role="list">
       {% for title, body in handle %}
-        <div class="handle__row" data-reveal>
-          <dt>{{ title }}</dt>
-          <dd>{{ body }}</dd>
-        </div>
+        <li class="svc-handle__card" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+          <figure class="svc-handle__media">
+            <img src="{{ img('wwd.handle.' ~ loop.index) }}" alt="" width="900" height="600" loading="lazy">
+          </figure>
+          <div class="svc-handle__text">
+            <h3 class="svc-handle__name">{{ title }}</h3>
+            <p>{{ body }}</p>
+          </div>
+        </li>
       {% endfor %}
-    </dl>
+    </ul>
+  </div>
+</section>
+
+{# From arrival to departure: the twelve touchpoints as a swipeable rail #}
+<section class="hjourney hjourney--light svc-journey" data-carousel aria-labelledby="journey-title">
+  <div class="hjourney__pin hjourney__pin--free">
+    <div class="shell hjourney__head svc-journey__head">
+      <h2 class="svc__title" id="journey-title" data-split>{{ wwd.journey_h2 }}</h2>
+      <p class="svc__lede" data-reveal>{{ wwd.journey_lede }}</p>
+    </div>
+    <div class="hjourney__viewport" data-carousel-viewport tabindex="0" aria-label="{{ wwd.journey_h2 }}">
+      <ol class="hjourney__track">
+        {% for num, title, desc in journey %}
+          <li class="hjourney__step">
+            <span class="hjourney__num" aria-hidden="true">{{ num }}</span>
+            <span class="hjourney__dot" aria-hidden="true"></span>
+            <h3 class="hjourney__title">{{ title }}</h3>
+            <p class="hjourney__desc">{{ desc }}</p>
+          </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="shell islands-rail__controls">
+      <button type="button" class="rail-arrow" data-carousel-prev aria-label="Previous">←</button>
+      <button type="button" class="rail-arrow" data-carousel-next aria-label="Next">→</button>
+    </div>
   </div>
 </section>
 
 {% include "partials/contact_close.html" %}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/services.js') }}" defer></script>
 {% endblock %}

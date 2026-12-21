@@ -1,20 +1,65 @@
+import json
+
 from flask import Blueprint, abort, current_app, redirect, render_template, request, url_for
 
 from content import experiences as experiences_content
 from content import islands as islands_content
 from content import services as services_content
 from content import site as site_content
+from content.media import img as media_img
 from forms import EventBriefForm, RfpForm, CallbackForm
 
 main = Blueprint("main", __name__)
 
 
-def travel_context():
-    """What partials/travel_map.html needs: islands, per-island travel data, labels."""
+def build_map_data():
+    """Per-island card data for the regional map (static/js/map.js)."""
+    data = {}
+    for isle in islands_content.ISLANDS:
+        chips = islands_content.CONNECTIONS.get(isle["slug"], [])
+        data[isle["slug"]] = {
+            "name": isle["name"],
+            "intro": isle["headline"],
+            "chips": [{"mode": m, "time": t, "note": n} for m, t, n in chips],
+            "url": url_for("main.island_detail", slug=isle["slug"]),
+            "image": media_img(f"island.{isle['slug']}.card"),
+            "access": isle["access"],
+        }
+    return json.dumps(data)
+
+
+def build_airlift_data():
+    """Direct flights as JSON for the route diagram (static/js/map.js)."""
+    data = {}
+    for island in islands_content.DIRECT_FLIGHTS:
+        data[island["slug"]] = {
+            "name": island["name"],
+            "code": island.get("code", ""),
+            "routes": [{"city": city, "time": time, "seasonal": bool(seasonal)}
+                       for city, time, seasonal in island["routes"]],
+        }
+    return json.dumps(data)
+
+
+def build_facts():
+    counts = {
+        "destinations": len(islands_content.ISLANDS),
+        "gateways": len({city for isle in islands_content.DIRECT_FLIGHTS for city, _, _ in isle["routes"]}),
+        "services": len(services_content.JOURNEY),
+    }
+    return [
+        {"value": counts[key], "label": label, "note": note}
+        for key, (label, note) in site_content.FACT_LABELS.items()
+    ]
+
+
+def map_context():
+    """What partials/map_region.html (the regional map, client's preferred design) needs."""
     return {
-        "travel": {isle["slug"]: islands_content.travel_for(isle) for isle in islands_content.ISLANDS},
-        "modes": islands_content.TRAVEL_MODES,
-        "connected": site_content.CONNECTED,
+        "map_data_json": build_map_data(),
+        "map_center": islands_content.MAP_CENTER,
+        "map_extra_islands": islands_content.MAP_EXTRA_ISLANDS,
+        "map_gateways": islands_content.MAP_GATEWAYS,
     }
 
 
@@ -28,8 +73,7 @@ def index():
         plan=services_content.PLAN,
         signature=experiences_content.SIGNATURE_EXPERIENCES,
         testimonials=site_content.TESTIMONIALS,
-        map_heading="Where we work",
-        **travel_context(),
+        **map_context(),
     )
 
 
@@ -45,12 +89,24 @@ def designed_around_you():
         wwd=site_content.WHAT_WE_DO,
         plan=services_content.PLAN,
         handle=services_content.HANDLE,
+        journey=services_content.JOURNEY,
     )
 
 
 @main.route("/connected-to-the-caribbean")
 def connected():
-    return render_template("connected.html", islands=islands_content.ISLANDS, **travel_context())
+    return render_template(
+        "connected.html",
+        islands=islands_content.ISLANDS,
+        connected=site_content.CONNECTED,
+        facts=build_facts(),
+        direct_flights=islands_content.DIRECT_FLIGHTS,
+        airlift_label=islands_content.AIRLIFT_LABEL,
+        airlift_seasonal=islands_content.AIRLIFT_SEASONAL_NOTE,
+        airlift_json=build_airlift_data(),
+        disclaimer=islands_content.GETTING_THERE_DISCLAIMER,
+        **map_context(),
+    )
 
 
 @main.route("/explore-our-islands")

@@ -11,7 +11,19 @@
   </div>
 </section>
 
-{% include "partials/travel_map.html" %}
+<section class="facts facts--light" aria-label="Access at a glance">
+  <div class="shell facts__grid" style="--facts: {{ facts|length }}">
+    {% for f in facts %}
+      <div class="fact" data-reveal style="--rd: {{ loop.index0 * 0.08 }}s">
+        <span class="fact__value" data-count="{{ f.value }}">{{ '%02d' % f.value }}</span>
+        <span class="fact__label">{{ f.label }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% include "partials/map_region.html" %}
+{% include "partials/getting_there.html" %}
 
 {% include "partials/contact_close.html" %}
 {% endblock %}

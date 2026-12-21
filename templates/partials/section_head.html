@@ -24,9 +24,6 @@
     <h1 class="display-1 hero-lines">{% for line in heading.split('\n') %}<span class="hero-lines__line"><span style="--d: {{ loop.index0 * 0.12 + 0.3 }}s">{{ line }}{{ ' ' if not loop.last }}</span></span>{% endfor %}</h1>
     {% if lede %}<p class="page-hero__lede hero-rise" style="--d:.75s">{{ lede }}</p>{% endif %}
   </div>
-  <a href="#page-start" class="scroll-cue hero-rise" style="--d:1s" data-scroll-to>
-    <span class="scroll-cue__line" aria-hidden="true"></span><span>Scroll</span>
-  </a>
 </section>
 <div id="page-start"></div>
 {% endmacro %}

@@ -52,7 +52,16 @@ MEDIA = {
     "home.intro.wide": "img/experiences/the-art-of-execution/3.jpg",   # event setting: a table being set
     "home.intro.detail": "img/home/intro-detail.jpg",                   # a local host or supplier at work
     "home.contact": "img/home/contact.jpg",                             # bright editorial island photo
-    "wwd.hero": "img/experiences/unique-team-building-experiences/2.jpg",  # a group event coming together
+    "wwd.hero": "img/experiences/caribbean-legacy/3.jpg",  # a seaside terrace set for a group dinner
+    # What We Do: one photograph per event type (services.PLAN anchors) and per HANDLE row.
+    "wwd.plan.meetings-incentives": "img/experiences/the-art-of-execution/4.jpg",
+    "wwd.plan.corporate-retreats": "img/experiences/unique-team-building-experiences/3.jpg",
+    "wwd.plan.destination-weddings": "img/experiences/the-art-of-execution/3.jpg",
+    "wwd.plan.private-celebrations": "img/experiences/the-art-of-execution/1.jpg",
+    "wwd.handle.1": "img/experiences/curated-experiences/2.jpg",
+    "wwd.handle.2": "img/experiences/unique-team-building-experiences/5.jpg",
+    "wwd.handle.3": "img/experiences/the-art-of-execution/5.jpg",
+    "wwd.handle.4": "img/experiences/the-art-of-execution/2.jpg",
     "story.hero": "img/islands/saint-martin/the-island.jpg",            # wide editorial, Saint Martin
     "story.detail": "img/story/detail.jpg",                             # local partner / people at work
     # Signature experiences — client photography from the catalogue.
