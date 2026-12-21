@@ -92,6 +92,20 @@ Source: `The_DMC_Caribbean_Website_Revision_Brief_for_Nitesh.docx` (client). It 
 - **Clean-up rules:** sentence case for nav, buttons, labels; no section numbers, eyebrow dashes, page-hero labels or repeated small labels (CSS block "Revision brief" at the end of `pages.css`; `page_hero()` now omits its label line when `kicker` is None).
 - **Photography still placeholder** (approved images from the client pending): `home.intro.wide`, `home.intro.detail`, `home.contact`, `wwd.hero`, `story.hero`, `story.detail` in `content/media.py`, plus the hero footage (brief wants a real Caribbean event, host welcoming guests). Replace the files, keep the keys.
 
+## Client feedback "WEBSITE ALT" (Dec 2026) — branch `feedback-dec-21`, preview only until approved
+
+Overrides the revision brief where they conflict:
+- **Header** shows the logo artwork (`brand.logo_light`, `.wordmark__logo`), not the typed wordmark.
+- **Type** is Cormorant Garamond again (larger `--h1/--h2/--h3`); Fraunces/Newsreader and `?type=` are gone.
+- **Tone:** `--ivory` is a warm sand `#F5EAE5`; `--gold` `#974862`, `--muted` `#6A5860`, `--champagne-ink` `#735F33` keep 4.5:1 on it. More dark bands (`--closing`, `--ink`).
+- **Maps:** home and Connected use the previous `partials/map_region.html` + `getting_there.html` + facts row again (`map_context()`, `build_map_data/airlift_data/facts` in `routes/main.py`, old `static/js/map.js`, which also opens `?island=`). `travel_map.html` was deleted; `islands.travel_for()`/`ONWARD`/`AIRPORT_CODES` are unused data.
+- **No "Scroll" cue** anywhere. **Let's Connect** shows no founder photo or name.
+- **What We Do** ("Designed around your group"): event-type chooser (`static/js/services.js`, panels keep the homepage anchor ids), photo cards, 12-step `JOURNEY` rail. Photos `wwd.plan.<anchor>`, `wwd.handle.N`.
+- **Experiences:** island-style rows + per-experience gallery and `<dialog>` viewer (`static/js/experiences.js`); `gallery` lists in `content/experiences.py`, photos in `static/img/signature/<slug>/` (client catalogue). Cover `signature.cover`.
+- **Our Story:** collage, counted figures, "The people behind your programme" (catalogue copy) tiles, four principles (`site.OUR_STORY`).
+- **Island photos are real**: `static/img/islands/<slug>/{hero,the-island,gastronomy,experiences,real-1..3}.jpg` from Wikimedia Commons (St. Barth partly catalogue). Every Commons photo **must** have an entry in `content/credits.py` (shown on `/photo-credits`, linked in the footer); swapping a photo means updating its credit. Commons only serves standard thumbnail widths (1920 etc.) and rate-limits (429) hard.
+- **Enquiry form:** Arrival/Departure date pickers + "My dates are flexible" (server-validated, written into `preferred_dates` text); phone must contain 7+ digits; single-line fields trimmed and CR/LF-free; CSRF tokens don't expire (`WTF_CSRF_TIME_LIMIT=None`) and a CSRF failure shows `form-alert`; RFP cap **4 MB** (Vercel's 4.5 MB body limit) with an in-page 413; locally archived RFPs use `_safe_name()`.
+
 ## Front end
 
 **Minimal, compact direction (user request).** Keep copy short: pages show headings plus at most a lead paragraph (templates slice long `content/` lists, e.g. `full_paragraphs[1:2]`, `exp.body[:1]`, and trim long strings with the `lead` filter — `text|lead(2)` = first two sentences). Page openings (island pages, Our Story, What We Do, Envision) use the compact `.opening` block — one centred serif lead with the small rose label running inline at its start (`<span class="opening__eyebrow">` inside `.opening__lead`), finished by a small diamond. No left/right split, no divider rule. No oversized italic scroll-lit statements (`data-lit`) on pages. Form prompts (brief, RFP, booking) live on `/lets-connect`; other pages close with the direct Email/WhatsApp band described in the revision section above. No floating inquiry button. The `cta_band` macro in `partials/section_head.html` is intentionally unused.
