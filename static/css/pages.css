@@ -1558,3 +1558,8 @@ textarea.field__input ~ .field__line { bottom: 6px; }
   .svc__panel.is-active, .svc__panel.is-active .svc__media img { animation: none; }
   .svc-handle__card, .svc-handle__media img, .svc__tab, .svc__tab-arrow { transition: none; }
 }
+/* Restored regional map: legible small labels on phones and tablets */
+@media (max-width: 1000px) {
+  .map-list__access { font-size: 12.5px; letter-spacing: .08em; }
+  .access-acc__mode { font-size: 12.5px; }
+}
