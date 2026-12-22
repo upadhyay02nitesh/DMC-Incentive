@@ -146,7 +146,7 @@ SIGNATURE_EXPERIENCES = [
         "planner_note": "Ask about a visit to her atelier or a workshop at your venue.",
         "gallery": [
             ("signature.private-perfume-atelier.1", "Blending a fragrance with vanilla and essential oils"),
-            ("signature.private-perfume-atelier.2", "A plane landing low over Maho Beach, Saint Martin"),
+            ("signature.private-perfume-atelier.2", "The turquoise bay and marina at Marigot on French Saint Martin"),
             ("signature.private-perfume-atelier.3", "A colourful street on French Saint Martin"),
         ],
     },

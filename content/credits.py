@@ -30,13 +30,33 @@ PHOTO_CREDITS = [
     },
     {
         "key": "island.saint-martin.hero",
-        "title": "Bikini Beach - 44418933020",
-        "author": "Thank You (23 Millions+) views",
-        "licence": "CC BY 2.0",
-        "licence_url": "https://creativecommons.org/licenses/by/2.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Bikini_Beach_-_44418933020.jpg",
+        "title": "St. Maarten Philipsburg Great Bay Beach",
+        "author": "Dr. Thomas Liptak",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:St._Maarten_Philipsburg_Great_Bay_Beach.jpg",
         "changes": "cropped and resized",
         "where": "Saint Martin · island page hero"
+    },
+    {
+        "key": "island.saint-martin.card",
+        "title": "Harbor and Dock at Philipsburg, St. Maarten",
+        "author": "Trish Hartmann from Tampa, Florida, USA",
+        "licence": "CC BY 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Harbor_%5E_Dock_at_Philipsberg,_St._Maarten_(explore_4-29-14)_-_Flickr_-_trishhartmann.jpg",
+        "changes": "cropped and resized",
+        "where": "Saint Martin · island card"
+    },
+    {
+        "key": "signature.private-perfume-atelier.2",
+        "title": "Fort Louis view of Baie de la Potence and Marigot",
+        "author": "Richie Diesterheft",
+        "licence": "CC BY-SA 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Fort_Louis_View_of_Baie_de_la_Potence_and_Marigot.webm",
+        "changes": "video still, cropped and resized",
+        "where": "Private perfume atelier · gallery"
     },
     {
         "key": "island.saint-martin.real-1",

@@ -1598,8 +1598,10 @@ textarea.field__input ~ .field__line { bottom: 6px; }
 }
 .xp-item__cover:hover .xp-item__count { background: var(--rose); }
 .xp-item__thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.xp-item__thumb { display: block; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; outline-offset: 3px; }
-.xp-item__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out, ease), filter .4s; filter: saturate(.9); }
+/* Ratio hack (padding-bottom) rather than aspect-ratio alone, so an older
+   iOS Safari can't let a portrait thumbnail blow up to full container width. */
+.xp-item__thumb { position: relative; display: block; height: 0; padding-bottom: 75%; border-radius: 10px; overflow: hidden; outline-offset: 3px; background: var(--sand); }
+.xp-item__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease-out, ease), filter .4s; filter: saturate(.9); }
 .xp-item__thumb:hover img, .xp-item__thumb:focus-visible img { transform: scale(1.08); filter: none; }
 .xp-item__thumb:focus-visible { outline: 2px solid var(--rose); }
 .xp-item__place { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
