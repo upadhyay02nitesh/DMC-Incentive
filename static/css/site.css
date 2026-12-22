@@ -60,7 +60,7 @@
   /* type families */
   /* Display type: Cormorant Garamond (client preference, Dec 2026 feedback). */
   --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
-  --closing: #3A2D35;     /* dark taupe from the footer reference: closing area + footer */
+  --closing: #5C424E;     /* Deep Rosewood: closing area + footer */
   --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* layout */
@@ -741,7 +741,7 @@ html:not(.js) .inquiry-fab { transform: none; }
 .site-footer__grid {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
   gap: clamp(30px, 4vw, 70px);
-  padding-block: clamp(56px, 6vw, 92px) clamp(40px, 4.5vw, 68px);
+  padding-block: clamp(38px, 4vw, 58px) clamp(26px, 3vw, 40px);
 }
 .site-footer__brand { flex: 1 1 300px; max-width: 380px; }
 .site-footer__cta {

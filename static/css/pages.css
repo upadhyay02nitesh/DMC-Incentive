@@ -1289,8 +1289,8 @@ textarea.field__input ~ .field__line { bottom: 6px; }
 
 /* ---- direct contact buttons + dark closing area -------------------------- */
 .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.closing { background: var(--closing); color: var(--ivory); padding-block: clamp(64px, 8vw, 120px) clamp(48px, 6vw, 88px); border-bottom: 1px solid rgba(252, 249, 247, .08); }
-.closing__inner { display: grid; justify-items: center; text-align: center; gap: 18px; }
+.closing { background: var(--closing); color: var(--ivory); padding-block: clamp(44px, 5vw, 76px) clamp(32px, 3.5vw, 52px); border-bottom: 1px solid rgba(252, 249, 247, .08); }
+.closing__inner { display: grid; justify-items: center; text-align: center; gap: 14px; }
 .closing__title { font-size: var(--h2); line-height: 1.1; color: #F4D6E0; }
 .closing__text { max-width: 50ch; color: rgba(252, 249, 247, .82); font-size: 17px; line-height: 1.65; }
 .closing .contact-actions { justify-content: center; margin-top: 8px; }
