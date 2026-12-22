@@ -99,7 +99,7 @@
    Home · Figures strip (inline)
    --------------------------------------------------------------------------- */
 .facts { position: relative; padding-block: var(--section-sm); background: var(--grad-shell); overflow: hidden; }
-.facts::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--grad-sunset); }
+.facts::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--champagne); }
 .facts::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--line); }
 .facts--light { background: var(--grad-shell); }
 .facts__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 40px); }
@@ -556,10 +556,10 @@ html.reveal-init .wwd__media[data-slide].is-in .wwd__slide { transform: none; tr
   font-family: var(--sans); font-size: .5em; font-weight: 500; letter-spacing: .24em; text-transform: uppercase;
   color: var(--gold); vertical-align: .32em; margin-right: .9em; white-space: nowrap;
 }
-.opening__eyebrow::after { content: ""; display: inline-block; width: 22px; height: 1px; margin-left: 1em; vertical-align: middle; background: var(--grad-gold); }
+.opening__eyebrow::after { content: ""; display: inline-block; width: 22px; height: 1px; margin-left: 1em; vertical-align: middle; background: var(--champagne); }
 .opening__inner::after {
   content: ""; width: 7px; height: 7px; margin-top: clamp(26px, 3vw, 40px);
-  transform: rotate(45deg); background: var(--grad-gold);
+  transform: rotate(45deg); background: var(--champagne);
 }
 .opening__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 70px); color: #4D3B44; margin-top: clamp(20px, 3vw, 50px); text-align: left; }
 .opening__cols p { margin: 0; max-width: 44ch; }
@@ -654,17 +654,17 @@ html.reveal-init .wwd__media[data-slide].is-in .wwd__slide { transform: none; tr
 /* Island index — centred inline row of serif names, numbered, split by small gold diamonds. */
 .atlas__index { display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; margin-bottom: clamp(70px, 9vw, 140px); }
 .atlas__index-label { font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); display: inline-flex; align-items: center; gap: 14px; }
-.atlas__index-label::before, .atlas__index-label::after { content: ""; width: 34px; height: 1px; background: var(--grad-gold); }
+.atlas__index-label::before, .atlas__index-label::after { content: ""; width: 34px; height: 1px; background: var(--champagne); }
 .atlas__index ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; row-gap: 10px; max-width: 62em; }
 .atlas__index li { display: inline-flex; align-items: center; }
-.atlas__index li + li::before { content: ""; width: 5px; height: 5px; margin-inline: clamp(14px, 1.8vw, 28px); transform: rotate(45deg); background: var(--gold-2); opacity: .7; }
+.atlas__index li + li::before { content: ""; width: 5px; height: 5px; margin-inline: clamp(14px, 1.8vw, 28px); transform: rotate(45deg); background: var(--champagne); opacity: .7; }
 .atlas__index a {
   position: relative; display: inline-flex; align-items: flex-start; gap: 5px; padding-block: 4px;
   font-family: var(--serif); font-weight: 400; font-size: clamp(19px, 1.7vw, 27px); line-height: 1.2; letter-spacing: -.01em;
   color: #4D3B44; transition: color .4s var(--ease-out);
 }
 .atlas__index sup { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .1em; color: var(--gold); top: 0; line-height: 1; padding-top: .35em; }
-.atlas__index a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--grad-gold); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease-out); }
+.atlas__index a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--champagne); transform: scaleX(0); transform-origin: right; transition: transform .6s var(--ease-out); }
 .atlas__index a:hover, .atlas__index a:focus-visible { color: var(--ink); }
 .atlas__index a:hover::after, .atlas__index a:focus-visible::after { transform: scaleX(1); transform-origin: left; }
 .atlas-item { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(36px, 6vw, 110px); align-items: center; scroll-margin-top: 100px; }
