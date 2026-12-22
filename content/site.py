@@ -344,11 +344,10 @@ ENVISION = {
 # ---------------------------------------------------------------------------
 CONNECT = {
     "h1": "Tell us what you’re planning",
-    "intro": "If you already have a brief, send it over. If you’re still deciding on an island or working out the dates, tell us where you are in the process. A rough guest count and a few details are enough to start.",
+    "intro": "A rough guest count and a few details are enough to start.",
     "tabs": {"brief": "Share your brief", "rfp": "Send an RFP", "call": "Book a call"},
     "h2": "See you on the islands",
     "paragraphs": [
-        "Thank you for spending a little time in our corner of the Caribbean. We'd love to hear who you're bringing together and what you're dreaming up.",
         "Drop me a note when you're ready. We'll find the right island and make it feel like yours.",
     ],
     "form_intro": "Tell us who you're bringing together and what you're dreaming up. Whether it's an incentive, a retreat, a wedding or a celebration, we'll find the right island and make it feel like yours.",

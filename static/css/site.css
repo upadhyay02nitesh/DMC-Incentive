@@ -230,7 +230,7 @@ p + p { margin-top: 1.1em; }
 .btn:hover, .btn:focus-visible { color: var(--btn-fill-fg); border-color: var(--btn-fill); }
 .btn__arrow { font-size: 15px; letter-spacing: 0; transition: transform .6s var(--ease-out); }
 .btn:hover .btn__arrow { transform: translateX(5px); }
-.btn--gold { box-shadow: 0 14px 34px -16px rgba(179, 95, 127, .75); --btn-bg: var(--grad-gold); --btn-fg: var(--ink); --btn-bd: var(--gold-2); --btn-fill: var(--ivory); --btn-fill-fg: var(--ink); }
+.btn--gold { box-shadow: 0 12px 30px -16px rgba(92, 66, 78, .55); --btn-bg: var(--champagne); --btn-fg: var(--abyss); --btn-bd: var(--champagne); --btn-fill: var(--rosewood); --btn-fill-fg: var(--ivory); }
 .btn--line { --btn-fg: var(--text); --btn-bd: rgba(51, 35, 43, .3); --btn-fill: var(--ink); --btn-fill-fg: var(--ivory); }
 .btn--line-light { --btn-fg: var(--ivory); --btn-bd: rgba(250, 245, 242, .45); --btn-fill: var(--ivory); --btn-fill-fg: var(--ink); }
 .btn--pill {
