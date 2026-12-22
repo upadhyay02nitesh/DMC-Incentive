@@ -711,7 +711,7 @@ html:not(.js) .inquiry-fab { transform: none; }
 /* ---------------------------------------------------------------------------
    Footer
    --------------------------------------------------------------------------- */
-.site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--closing); color: var(--ivory); }
+.site-footer { position: relative; isolation: isolate; overflow: hidden; background: var(--abyss); color: var(--ivory); }
 .site-footer__waves { position: absolute; left: 0; top: 0; width: calc(100% + 480px); height: 640px; z-index: -1; pointer-events: none; }
 .site-footer__waves path { fill: none; stroke: rgba(226, 184, 199, .12); stroke-width: 1; }
 .site-footer__waves path:nth-child(3n) { stroke: rgba(232, 181, 199, .16); }
