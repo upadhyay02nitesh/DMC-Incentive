@@ -740,8 +740,8 @@ html:not(.js) .inquiry-fab { transform: none; }
 
 .site-footer__grid {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
-  gap: clamp(30px, 4vw, 70px);
-  padding-block: clamp(38px, 4vw, 58px) clamp(26px, 3vw, 40px);
+  gap: clamp(28px, 3.4vw, 56px);
+  padding-block: clamp(28px, 3vw, 42px) clamp(18px, 2vw, 26px);
 }
 .site-footer__brand { flex: 1 1 300px; max-width: 380px; }
 .site-footer__cta {
@@ -779,7 +779,7 @@ html:not(.js) .inquiry-fab { transform: none; }
 .site-footer__muted { display: block; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: rgba(252, 249, 247, .42); }
 .site-footer__mail { word-break: normal; overflow-wrap: anywhere; }
 
-.site-footer__bottom { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 26px 30px; border-top: 1px solid rgba(252, 249, 247, .12); font-size: 15px; color: rgba(252, 249, 247, .82); letter-spacing: 0; }
+.site-footer__bottom { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-block: 18px 22px; border-top: 1px solid rgba(252, 249, 247, .12); font-size: 15px; color: rgba(252, 249, 247, .82); letter-spacing: 0; }
 .site-footer__totop { color: rgba(252, 249, 247, .82); }
 .site-footer__totop:hover { color: var(--gold-2); }
 @media (max-width: 1000px) {
