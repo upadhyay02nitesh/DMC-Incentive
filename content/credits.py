@@ -270,13 +270,13 @@ PHOTO_CREDITS = [
     },
     {
         "key": "island.british-virgin-islands.hero",
-        "title": "Virgin Gorda, British Virgin Islands - panoramio (16)",
-        "author": "Kevin Stroup",
-        "licence": "CC BY 3.0",
-        "licence_url": "https://creativecommons.org/licenses/by/3.0",
-        "source": "https://commons.wikimedia.org/wiki/File:Virgin_Gorda,_British_Virgin_Islands_-_panoramio_(16).jpg",
+        "title": "Virgin Gorda · The Baths",
+        "author": "P. Hughes",
+        "licence": "CC BY-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Virgin_Gorda_-_The_Baths_2.jpg",
         "changes": "cropped and resized",
-        "where": "British Virgin Islands · island page hero"
+        "where": "British Virgin Islands · island page hero (also the Connected page hero)"
     },
     {
         "key": "island.british-virgin-islands.real-1",
